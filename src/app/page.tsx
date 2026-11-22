@@ -85,21 +85,21 @@ export default function Home() {
               id="story-heading"
               className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white text-balance md:text-4xl lg:text-[2.75rem]"
             >
-              The BANFF identity, from logo to sidewall.
+              The BANFF identity, from tread to sidewall.
             </h2>
             <p className="text-base leading-relaxed text-white/65 md:text-lg">
-              BANFF branding carries through from the logo to the sidewall lettering on BANFF tyres — one consistent
-              identity on every vehicle that runs them.
+              From the tread pattern to the sidewall lettering, BANFF branding carries through every tyre — one
+              consistent identity on every vehicle that runs them.
             </p>
-            <p className="pending text-sm text-white/50">
-              [Imagery pending: tread close-ups and studio product photography for each model.]
-            </p>
+            <Button href="/tyres" variant="link" surface="dark" className="mt-2">
+              Explore the range
+            </Button>
           </div>
           <div className="grid grid-cols-6 grid-rows-[auto_auto] gap-3 md:gap-4 lg:col-span-8">
             <figure className="relative col-span-6 aspect-[16/9] overflow-hidden rounded-xl">
               <Image
-                src="/images/fleet-landcruiser.jpg"
-                alt="White SUV in BANFF livery on BANFF tyres"
+                src="/images/tyres/tread-detail.jpg"
+                alt="Close-up of a BANFF tyre tread pattern"
                 fill
                 sizes="(min-width: 1024px) 760px, 100vw"
                 className="object-cover"
@@ -116,11 +116,11 @@ export default function Home() {
             </figure>
             <figure className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-xl">
               <Image
-                src="/images/fleet-bronco.jpg"
-                alt="Close view of an orange 4x4 on BANFF tyres"
+                src="/images/tyres/x-terrain.jpg"
+                alt="BANFF X-Terrain off-road tyre on rocks"
                 fill
                 sizes="(min-width: 1024px) 380px, 50vw"
-                className="object-cover object-[30%_75%]"
+                className="object-cover"
               />
             </figure>
           </div>

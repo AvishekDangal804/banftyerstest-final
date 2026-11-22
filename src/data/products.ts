@@ -16,6 +16,8 @@ export type ProductImage = {
   alt: string;
   width: number;
   height: number;
+  /** "cover" for photos with their own background (default), "contain" for cut-outs. */
+  fit?: "cover" | "contain";
 };
 
 export type ProductFeature = {
@@ -60,73 +62,123 @@ export type Product = {
   placeholder?: boolean;
 };
 
-// PLACEHOLDER DATA — for layout purposes only.
-// Replace each entry with a real BANFF model and verified specifications before launch.
+type ModelInput = {
+  slug: string;
+  range: string;
+  name: string;
+  /** Tyre type exactly as named in the supplied product imagery. */
+  type: string;
+  summary: string;
+  application: string;
+  vehicleTypes: string[];
+  image: { file: string; alt: string; width: number; height: number };
+  featured?: boolean;
+};
+
+/**
+ * Builds a model with only the facts confirmed so far (name, type, range,
+ * photo). Features, sizes and specs stay empty until verified data arrives,
+ * so detail pages show clearly marked "pending" states for them.
+ */
+function model(input: ModelInput): Product {
+  return {
+    slug: input.slug,
+    kind: "tyre",
+    range: input.range,
+    name: input.name,
+    summary: input.summary,
+    overview: [`The ${input.name} is a BANFF ${input.type} tyre.`],
+    application: input.application,
+    vehicleTypes: input.vehicleTypes,
+    features: [],
+    sizes: [],
+    specs: [],
+    images: {
+      main: {
+        src: `/images/tyres/${input.image.file}`,
+        alt: input.image.alt,
+        width: input.image.width,
+        height: input.image.height,
+      },
+    },
+    featured: input.featured,
+  };
+}
+
+// Model names and tyre types come from the supplied BANFF product imagery.
+// Product photos are cropped from the same sheet (src: public/images/tyres).
 export const products: Product[] = [
-  {
-    slug: "placeholder-model-a",
-    kind: "tyre",
-    range: "4x4-all-terrain",
-    name: "[Model Name A]",
-    summary: "[One-sentence model summary pending verified product information]",
-    overview: [
-      "[Product overview pending. Describe what this model is designed for and who it suits, using verified BANFF product information only.]",
-    ],
-    application: "[Intended application pending]",
+  model({
+    slug: "trail-at",
+    range: "4x4-suv",
+    name: "BANFF Trail-A/T",
+    type: "all-terrain",
+    summary: "All-terrain tyre for 4x4 and SUV vehicles.",
+    application: "All terrain",
     vehicleTypes: ["4x4", "SUV"],
-    features: [
-      { title: "[Key feature 1]", description: "[Feature detail pending]" },
-      { title: "[Key feature 2]", description: "[Feature detail pending]" },
-      { title: "[Key feature 3]", description: "[Feature detail pending]" },
-    ],
-    sizes: [],
-    specs: [],
-    images: {},
+    image: { file: "trail-at.jpg", alt: "BANFF Trail-A/T all-terrain tyre on an alloy wheel", width: 682, height: 494 },
     featured: true,
-    placeholder: true,
-  },
-  {
-    slug: "placeholder-model-b",
-    kind: "tyre",
-    range: "passenger-suv",
-    name: "[Model Name B]",
-    summary: "[One-sentence model summary pending verified product information]",
-    overview: [
-      "[Product overview pending. Describe what this model is designed for and who it suits, using verified BANFF product information only.]",
-    ],
-    application: "[Intended application pending]",
-    vehicleTypes: ["SUV"],
-    features: [
-      { title: "[Key feature 1]", description: "[Feature detail pending]" },
-      { title: "[Key feature 2]", description: "[Feature detail pending]" },
-      { title: "[Key feature 3]", description: "[Feature detail pending]" },
-    ],
-    sizes: [],
-    specs: [],
-    images: {},
+  }),
+  model({
+    slug: "road-ht",
+    range: "4x4-suv",
+    name: "BANFF Road-H/T",
+    type: "highway-terrain",
+    summary: "Highway-terrain tyre for 4x4 and SUV vehicles.",
+    application: "Highway terrain",
+    vehicleTypes: ["4x4", "SUV"],
+    image: { file: "road-ht.jpg", alt: "BANFF Road-H/T highway-terrain tyre, front view of the tread", width: 676, height: 494 },
+  }),
+  model({
+    slug: "mud-mt",
+    range: "4x4-suv",
+    name: "BANFF Mud-MT",
+    type: "mud-terrain",
+    summary: "Mud-terrain tyre for 4x4 and SUV vehicles.",
+    application: "Mud terrain",
+    vehicleTypes: ["4x4", "SUV"],
+    image: { file: "mud-mt.jpg", alt: "BANFF Mud-MT mud-terrain tyre", width: 666, height: 494 },
+  }),
+  model({
+    slug: "x-terrain",
+    range: "4x4-suv",
+    name: "BANFF X-Terrain",
+    type: "off-road",
+    summary: "Off-road tyre for 4x4 and SUV vehicles.",
+    application: "Off-road",
+    vehicleTypes: ["4x4", "SUV"],
+    image: { file: "x-terrain.jpg", alt: "BANFF X-Terrain off-road tyre on rocks", width: 680, height: 444 },
+  }),
+  model({
+    slug: "touring-ls",
+    range: "passenger-touring",
+    name: "BANFF Touring L/S",
+    type: "luxury sport touring",
+    summary: "Luxury sport touring tyre for passenger cars.",
+    application: "Luxury sport touring",
+    vehicleTypes: ["Passenger cars"],
+    image: { file: "touring-ls.jpg", alt: "BANFF Touring L/S luxury sport tyre on an alloy wheel", width: 672, height: 444 },
     featured: true,
-    placeholder: true,
-  },
-  {
-    slug: "placeholder-model-c",
-    kind: "tyre",
-    range: "light-commercial",
-    name: "[Model Name C]",
-    summary: "[One-sentence model summary pending verified product information]",
-    overview: [
-      "[Product overview pending. Describe what this model is designed for and who it suits, using verified BANFF product information only.]",
-    ],
-    application: "[Intended application pending]",
-    vehicleTypes: ["Light commercial"],
-    features: [
-      { title: "[Key feature 1]", description: "[Feature detail pending]" },
-      { title: "[Key feature 2]", description: "[Feature detail pending]" },
-      { title: "[Key feature 3]", description: "[Feature detail pending]" },
-    ],
-    sizes: [],
-    specs: [],
-    images: {},
+  }),
+  model({
+    slug: "van-commercial",
+    range: "commercial",
+    name: "BANFF Van-Commercial",
+    type: "van and commercial",
+    summary: "Tyre for vans and commercial vehicles.",
+    application: "Van and commercial use",
+    vehicleTypes: ["Vans", "Commercial vehicles"],
+    image: { file: "van-commercial.jpg", alt: "BANFF Van-Commercial tyre on a steel wheel", width: 676, height: 444 },
     featured: true,
-    placeholder: true,
-  },
+  }),
+  model({
+    slug: "super-single",
+    range: "commercial",
+    name: "BANFF Super-Single",
+    type: "heavy-duty super-single",
+    summary: "Heavy-duty super-single tyre.",
+    application: "Heavy duty",
+    vehicleTypes: ["Heavy duty"],
+    image: { file: "super-single.jpg", alt: "Heavy-duty BANFF Super-Single tyre", width: 676, height: 444 },
+  }),
 ];

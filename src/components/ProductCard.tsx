@@ -26,7 +26,9 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
             alt={image.alt}
             fill
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-            className="object-contain p-8 transition-transform duration-500 group-hover:scale-105"
+            className={`transition-transform duration-500 group-hover:scale-105 ${
+              image.fit === "contain" ? "object-contain p-8" : "object-cover"
+            }`}
           />
         ) : (
           <TyrePlaceholder />

@@ -6,39 +6,36 @@ until verified information is supplied.
 
 ## 1. Product data (highest priority)
 
-Edit `src/data/products.ts` — one entry per BANFF tyre model. For each model:
+Seven models are live in `src/data/products.ts`, named from the supplied
+product sheet: Trail-A/T, Road-H/T, Mud-MT, X-Terrain, Touring L/S,
+Van-Commercial and Super-Single. Only the name, tyre type and photo are
+confirmed. For each model, supply:
 
-- [ ] Model name and URL slug
-- [ ] Range it belongs to
 - [ ] One-sentence summary + overview paragraph(s)
-- [ ] Intended application and vehicle types
+- [ ] Intended vehicles (currently inferred from the tyre type)
 - [ ] Key features (title + short description), verified only
 - [ ] Available sizes, with load index, speed rating and construction per size
 - [ ] Technical specifications (e.g. tread depth, construction, any certifications)
-- [ ] Studio product photo (transparent or white background, min. 1600px)
-- [ ] Tread pattern close-up photo
-- [ ] Optional additional gallery images
+- [ ] Tread pattern close-up for each model
+- [ ] Higher-resolution studio photos (current ones are cropped from one contact
+      sheet and upscaled 2x, roughly 340px originals)
 
-Delete the three `placeholder-model-*` entries once real models are added.
+Also confirm whether "BANFF 4x4/SUV" on the sheet is a model or a range name.
+It is used as the 4x4 & SUV range image. The unlabelled three-tyre group, the
+unlabelled single studio tyre and the tread close-up are used as brand imagery,
+not assigned to a model.
 
 ## 2. Product ranges
 
-Edit `src/data/ranges.ts`. The current ranges (4x4 & All-Terrain,
-Passenger & SUV, Light Commercial) carried over from the original scaffold and
-are **not confirmed**.
-
-- [ ] Confirm the actual BANFF ranges (add, remove or rename)
-- [ ] One-line summary and short intro for each range
-- [ ] A representative photo for each range
-- [ ] Set `confirmed: true` once verified
+`src/data/ranges.ts` groups the models into 4x4 & SUV, Passenger & Touring,
+and Commercial & Heavy Duty. That grouping is an editorial choice: confirm or
+regroup.
 
 ## 3. Photography
 
-Only one vehicle photo has been supplied. Hero slides 2 and 3, the range cards
-and the storytelling section use crops of that one image.
+Only one vehicle photo has been supplied. Hero slides 2 and 3 use crops of it.
 
 - [ ] Two or more additional high-resolution hero photos (min. 2400px wide, vehicle as subject, no text in the image)
-- [ ] Tread / sidewall detail photography
 - [ ] Optional lifestyle or on-road photography
 
 Hero slides are edited in `src/data/home.ts`.

@@ -11,7 +11,7 @@ export default function ProductGallery({ images, productName }: { images: Produc
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-grey-200 bg-grey-100">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-grey-200 bg-grey-100">
         {current ? (
           <Image
             src={current.src}
@@ -19,7 +19,7 @@ export default function ProductGallery({ images, productName }: { images: Produc
             fill
             preload
             sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-contain p-8 md:p-12"
+            className={current.fit === "contain" ? "object-contain p-8 md:p-12" : "object-cover"}
           />
         ) : (
           <TyrePlaceholder label={`${productName} — image pending`} />
@@ -38,7 +38,13 @@ export default function ProductGallery({ images, productName }: { images: Produc
                   i === active ? "border-accent-blue" : "border-grey-200 hover:border-grey-400"
                 }`}
               >
-                <Image src={img.src} alt="" fill sizes="120px" className="object-contain p-2" />
+                <Image
+                  src={img.src}
+                  alt=""
+                  fill
+                  sizes="120px"
+                  className={img.fit === "contain" ? "object-contain p-2" : "object-cover"}
+                />
               </button>
             </li>
           ))}

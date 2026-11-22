@@ -51,8 +51,8 @@ export default function AboutPage() {
           </div>
           <figure className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6">
             <Image
-              src="/images/fleet-landcruiser.jpg"
-              alt="White SUV in BANFF livery fitted with BANFF tyres"
+              src="/images/tyres/tyre-studio.jpg"
+              alt="BANFF tyre on an alloy wheel, studio shot"
               fill
               sizes="(min-width: 1024px) 600px, 100vw"
               className="object-cover"
