@@ -23,10 +23,10 @@ export default function Footer() {
           <div className="flex flex-col gap-4">
             <Image
               src="/logo.png"
-              alt="BANFF"
-              width={140}
-              height={47}
-              className="h-8 w-auto brightness-0 invert"
+              alt="BANFF Tyres & Wheels"
+              width={1397}
+              height={318}
+              className="h-10 w-auto"
             />
             <p className="max-w-xs text-sm text-white/60">
               Premium tyres built for the road ahead.

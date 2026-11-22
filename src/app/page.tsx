@@ -51,6 +51,8 @@ export default function Home() {
         description="[Supporting hero copy placeholder — awaiting approved brand copy]"
         primaryCta={{ label: "Explore Tyres", href: "/tyres" }}
         secondaryCta={{ label: "About BANFF", href: "/about" }}
+        backgroundImage="/images/hero-fleet.jpg"
+        backgroundAlt="Four 4x4 vehicles in BANFF livery fitted with BANFF tyres"
       />
 
       {/* Brand intro — light */}

@@ -31,11 +31,11 @@ export default function Header() {
         <Link href="/" className="flex items-center">
           <Image
             src="/logo.png"
-            alt="BANFF"
-            width={140}
-            height={47}
-            priority
-            className="h-9 w-auto brightness-0 invert"
+            alt="BANFF Tyres & Wheels"
+            width={1397}
+            height={318}
+            preload
+            className="h-10 w-auto md:h-12"
           />
         </Link>
 

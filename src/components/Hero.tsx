@@ -9,6 +9,7 @@ type HeroProps = {
   primaryCta: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   backgroundImage?: string;
+  backgroundAlt?: string;
 };
 
 export default function Hero({
@@ -18,6 +19,7 @@ export default function Hero({
   primaryCta,
   secondaryCta,
   backgroundImage,
+  backgroundAlt = "",
 }: HeroProps) {
   return (
     <section className="relative flex min-h-[85vh] items-center overflow-hidden bg-navy-900 pt-32">
@@ -25,12 +27,14 @@ export default function Hero({
         <>
           <Image
             src={backgroundImage}
-            alt=""
+            alt={backgroundAlt}
             fill
-            priority
-            className="object-cover opacity-50"
+            preload
+            sizes="100vw"
+            className="object-cover object-[70%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/70 to-navy-900/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/75 to-navy-900/0" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-900/70 via-transparent to-navy-900/40" />
         </>
       ) : (
         <div
