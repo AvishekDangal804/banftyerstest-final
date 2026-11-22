@@ -1,0 +1,52 @@
+import Image from "next/image";
+import { ReactNode } from "react";
+import Container from "./Container";
+import { Eyebrow } from "./SectionHeading";
+
+type PageHeroProps = {
+  eyebrow: string;
+  title: ReactNode;
+  description?: ReactNode;
+  image?: { src: string; alt: string; position?: string };
+  children?: ReactNode;
+  /** Content rendered above the eyebrow, e.g. breadcrumbs. */
+  top?: ReactNode;
+};
+
+/** Shared hero for inner pages: cinematic image band with HTML copy overlay. */
+export default function PageHero({ eyebrow, title, description, image, children, top }: PageHeroProps) {
+  return (
+    <section className="relative isolate overflow-hidden bg-navy-950 pb-16 pt-[calc(var(--spacing-header)+3.5rem)] md:pb-20 md:pt-[calc(var(--spacing-header)+5rem)] lg:pb-24">
+      {image ? (
+        <>
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            preload
+            sizes="100vw"
+            className="-z-10 object-cover opacity-60"
+            style={{ objectPosition: image.position ?? "70% 50%" }}
+          />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/30" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/70 to-transparent" />
+        </>
+      ) : (
+        <div aria-hidden className="absolute -right-1/4 top-2/3 -z-10 h-px w-[150%] -rotate-6 bg-brand-swoosh opacity-40" />
+      )}
+      <Container>
+        {top && <div className="mb-8">{top}</div>}
+        <div className="flex max-w-3xl flex-col gap-5">
+          <Eyebrow surface="dark">{eyebrow}</Eyebrow>
+          <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+          {description && (
+            <p className="max-w-2xl text-base leading-relaxed text-white/70 text-pretty md:text-lg">{description}</p>
+          )}
+          {children}
+        </div>
+      </Container>
+    </section>
+  );
+}

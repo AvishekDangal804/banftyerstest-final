@@ -1,62 +1,103 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const NAV_COLUMNS = [
-  {
-    title: "Explore",
-    links: [
-      { href: "/about", label: "About BANFF" },
-      { href: "/tyres", label: "Tyres" },
-      { href: "/wheels", label: "BANFF Wheels" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-];
+import { mainNav, site } from "@/data/site";
+import { getRanges, rangeHref } from "@/lib/products";
+import Container from "./Container";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const ranges = getRanges("tyre");
+  const { email, phone, address } = site.contact;
+  const hasContact = Boolean(email || phone || address);
+
+  const columns = [
+    { title: "Explore", links: mainNav },
+    {
+      title: "Products",
+      links: [
+        { href: "/tyres", label: "All tyres" },
+        ...ranges.map((r) => ({ href: rangeHref(r), label: r.name })),
+        { href: "/wheels", label: "BANFF Wheels (coming soon)" },
+      ],
+    },
+  ];
 
   return (
-    <footer className="bg-navy-900 pt-section-mobile md:pt-section-tablet">
-      <div className="mx-auto max-w-content px-6 pb-10 md:px-10">
-        <div className="flex flex-col gap-12 border-b border-white/10 pb-12 md:flex-row md:justify-between">
-          <div className="flex flex-col gap-4">
-            <Image
-              src="/logo.png"
-              alt="BANFF Tyres & Wheels"
-              width={1397}
-              height={318}
-              className="h-10 w-auto"
-            />
-            <p className="max-w-xs text-sm text-white/60">
-              Premium tyres built for the road ahead.
-            </p>
+    <footer className="relative bg-navy-950 text-white">
+      <div aria-hidden className="h-1 w-full bg-brand-swoosh" />
+      <Container className="pb-10 pt-16 md:pt-20">
+        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-12 md:gap-8">
+          <div className="flex flex-col gap-5 md:col-span-5 lg:col-span-4">
+            <Link href="/" aria-label="BANFF Tyres & Wheels — home" className="w-fit">
+              <Image src="/logo.png" alt="BANFF Tyres & Wheels" width={1397} height={318} sizes="220px" className="h-11 w-auto" />
+            </Link>
+            <p className="max-w-sm text-sm leading-relaxed text-white/60">{site.footerBlurb}</p>
           </div>
 
-          <div className="flex gap-16">
-            {NAV_COLUMNS.map((column) => (
-              <div key={column.title} className="flex flex-col gap-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
-                  {column.title}
-                </span>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title} className="md:col-span-3 lg:col-span-2">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">{column.title}</h2>
+              <ul className="mt-5 flex flex-col gap-3">
                 {column.links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm text-white/80 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm text-white/75 transition-colors hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
                 ))}
-              </div>
-            ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="md:col-span-12 lg:col-span-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/45">Contact</h2>
+            {hasContact ? (
+              <ul className="mt-5 flex flex-col gap-3 text-sm text-white/75">
+                {email && (
+                  <li>
+                    <a href={`mailto:${email}`} className="hover:text-white">
+                      {email}
+                    </a>
+                  </li>
+                )}
+                {phone && (
+                  <li>
+                    <a href={`tel:${phone.replace(/\s+/g, "")}`} className="hover:text-white">
+                      {phone}
+                    </a>
+                  </li>
+                )}
+                {address && <li className="whitespace-pre-line">{address}</li>}
+              </ul>
+            ) : (
+              <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
+                Questions about a BANFF tyre? Send us a product enquiry.
+              </p>
+            )}
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex min-h-11 items-center rounded-md border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              Send an enquiry
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-8 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 pt-8 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
           <span>© {year} BANFF Tyres. All rights reserved.</span>
+          {site.social.length > 0 && (
+            <ul className="flex gap-5">
+              {site.social.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-heading-src",
   display: "swap",
 });
@@ -19,8 +20,48 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "BANFF Tyres",
-  description: "Premium tyres built for the road ahead.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "BANFF Tyres | The BANFF tyre range",
+    template: "%s | BANFF Tyres",
+  },
+  description: site.description,
+  applicationName: site.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_AU",
+    url: "/",
+    title: "BANFF Tyres",
+    description: site.description,
+    images: [
+      {
+        url: site.ogImage.src,
+        width: site.ogImage.width,
+        height: site.ogImage.height,
+        alt: site.ogImage.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BANFF Tyres",
+    description: site.description,
+    images: [site.ogImage.src],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#081627",
+};
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/logo.png`,
 };
 
 export default function RootLayout({
@@ -30,14 +71,23 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-AU"
       data-scroll-behavior="smooth"
       className={`${outfit.variable} ${inter.variable}`}
     >
-      <body className="font-body">
+      <body className="flex min-h-screen flex-col overflow-x-clip font-body">
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>
   );

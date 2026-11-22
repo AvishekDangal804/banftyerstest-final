@@ -1,32 +1,52 @@
 import type { Metadata } from "next";
-import Container from "@/components/Container";
+import PageHero from "@/components/PageHero";
 import Button from "@/components/Button";
+import Section from "@/components/Section";
+import SectionHeading from "@/components/SectionHeading";
+import ProductCard from "@/components/ProductCard";
+import { getAllProducts } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "BANFF Wheels | BANFF Tyres",
-  description: "BANFF Wheels — coming soon.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "BANFF Wheels",
+  description: "BANFF Wheels is in development. Details on the range will be published here once available.",
+  path: "/wheels",
+});
 
+/**
+ * Wheels use the same product data structure as tyres (kind: "wheel").
+ * While there are none, this page shows a coming-soon state; once wheel
+ * products are added to `src/data/products.ts` they are listed here.
+ */
 export default function WheelsPage() {
+  const wheels = getAllProducts("wheel");
+
   return (
-    <section className="flex min-h-[70vh] items-center bg-navy-900 pt-32">
-      <Container>
-        <div className="flex max-w-2xl flex-col gap-6">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-green">
-            BANFF Wheels
-          </span>
-          <h1 className="font-heading text-4xl font-bold text-white md:text-5xl">
-            Coming soon
-          </h1>
-          <p className="text-white/70">
-            BANFF Wheels is in development. Details on the range will be published
-            here once available.
-          </p>
-          <Button href="/tyres" variant="primary" className="self-start">
-            Explore BANFF Tyres
+    <>
+      <PageHero
+        eyebrow="BANFF Wheels"
+        title={wheels.length ? "BANFF Wheels" : "Coming soon"}
+        description="BANFF Wheels is in development. Details on the range will be published here once available."
+        image={{ src: "/images/fleet-bronco.jpg", alt: "Orange 4x4 in BANFF livery", position: "40% 75%" }}
+      >
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button href="/tyres">Explore BANFF tyres</Button>
+          <Button href="/contact" variant="secondary" surface="dark">
+            Register interest
           </Button>
         </div>
-      </Container>
-    </section>
+      </PageHero>
+
+      {wheels.length > 0 && (
+        <Section tone="white" aria-labelledby="wheels-heading">
+          <SectionHeading id="wheels-heading" eyebrow="The range" heading="BANFF wheels" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {wheels.map((wheel) => (
+              <ProductCard key={wheel.slug} product={wheel} />
+            ))}
+          </div>
+        </Section>
+      )}
+    </>
   );
 }

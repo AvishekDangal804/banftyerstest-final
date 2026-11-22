@@ -1,52 +1,54 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Product } from "@/data/products";
+import { productHref } from "@/lib/products";
+import { ArrowIcon } from "./Button";
+import TyrePlaceholder from "./TyrePlaceholder";
 
 type ProductCardProps = {
-  slug: string;
-  name: string;
-  tagline: string;
-  features: string[];
-  image?: string;
+  product: Product;
+  rangeName?: string;
+  headingLevel?: "h2" | "h3";
 };
 
-export default function ProductCard({
-  slug,
-  name,
-  tagline,
-  features,
-  image,
-}: ProductCardProps) {
+export default function ProductCard({ product, rangeName, headingLevel: Heading = "h3" }: ProductCardProps) {
+  const image = product.images.main;
+
   return (
     <Link
-      href={`/tyres/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-lg border border-black/10 bg-white transition-shadow duration-200 hover:shadow-lg"
+      href={productHref(product)}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-grey-200 bg-white transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-grey-200 hover:shadow-[0_24px_50px_-20px_rgba(14,34,56,0.25)]"
     >
-      <div className="relative flex aspect-square items-center justify-center bg-grey-100">
+      <div className="relative aspect-[4/3] overflow-hidden bg-grey-100">
         {image ? (
-          <Image src={image} alt={name} fill className="object-contain p-8" />
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+            className="object-contain p-8 transition-transform duration-500 group-hover:scale-105"
+          />
         ) : (
-          <span className="text-xs font-semibold uppercase tracking-wide text-grey-600">
-            Image pending
+          <TyrePlaceholder />
+        )}
+        {rangeName && (
+          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink shadow-sm backdrop-blur">
+            {rangeName}
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div>
-          <h3 className="font-heading text-lg font-bold text-ink">{name}</h3>
-          <p className="text-sm text-grey-600">{tagline}</p>
+      <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
+        <div className="flex flex-col gap-2">
+          <Heading className="font-heading text-xl font-bold tracking-tight text-ink">{product.name}</Heading>
+          <p className="text-sm leading-relaxed text-grey-600">{product.summary}</p>
         </div>
-        <ul className="flex flex-col gap-1">
-          {features.slice(0, 3).map((feature) => (
-            <li key={feature} className="text-xs text-grey-600">
-              • {feature}
-            </li>
-          ))}
-        </ul>
-        <span className="mt-auto pt-2 text-sm font-semibold text-accent-blue">
+        <dl className="mt-auto border-t border-grey-200 pt-4 text-sm">
+          <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-grey-400">Application</dt>
+          <dd className="mt-1 text-ink">{product.application}</dd>
+        </dl>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue">
           View details
-          <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">
-            →
-          </span>
+          <ArrowIcon />
         </span>
       </div>
     </Link>

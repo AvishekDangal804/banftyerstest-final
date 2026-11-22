@@ -1,45 +1,90 @@
 import type { Metadata } from "next";
-import Container from "@/components/Container";
+import PageHero from "@/components/PageHero";
+import Section from "@/components/Section";
+import SectionHeading from "@/components/SectionHeading";
 import ProductCard from "@/components/ProductCard";
-import { getAllProducts } from "@/lib/products";
+import CTASection from "@/components/CTASection";
+import Button from "@/components/Button";
+import { getProductsInRange, getRanges, getTyres, rangeHref } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tyres | BANFF Tyres",
-  description: "Explore the BANFF tyre range.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Tyres",
+  description: "Explore the BANFF tyre range by category and model, with intended applications and specifications.",
+  path: "/tyres",
+});
 
 export default function TyresPage() {
-  const tyres = getAllProducts().filter((product) => product.category === "tyre");
+  const ranges = getRanges("tyre");
+  const tyres = getTyres();
 
   return (
     <>
-      <section className="flex min-h-[35vh] items-center bg-navy-900 pt-32">
-        <Container>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-green">
-            Tyres
-          </span>
-          <h1 className="mt-4 font-heading text-4xl font-bold text-white md:text-5xl">
-            The BANFF tyre range
-          </h1>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BANFF Tyres"
+        title="The BANFF tyre range"
+        description="Browse BANFF tyres by range, then open any model for its overview, available sizes and technical specifications."
+        image={{ src: "/images/fleet-wrangler.jpg", alt: "Grey 4x4 in BANFF livery on BANFF tyres", position: "75% 60%" }}
+      >
+        <nav aria-label="Tyre ranges" className="mt-4 flex flex-wrap gap-2">
+          {ranges.map((range) => (
+            <a
+              key={range.slug}
+              href={`#${range.slug}`}
+              className="rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white/85 transition-colors hover:border-white hover:text-white"
+            >
+              {range.name}
+            </a>
+          ))}
+        </nav>
+      </PageHero>
 
-      <section className="py-section-mobile md:py-section-tablet lg:py-section">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-3">
-            {tyres.map((tyre) => (
-              <ProductCard
-                key={tyre.slug}
-                slug={tyre.slug}
-                name={tyre.name}
-                tagline={tyre.tagline}
-                features={tyre.features}
-                image={tyre.image}
+      <div id="ranges" className="scroll-mt-header" />
+      {ranges.map((range, i) => {
+        const models = getProductsInRange(range.slug);
+        return (
+          <Section
+            key={range.slug}
+            id={range.slug}
+            tone={i % 2 === 0 ? "white" : "grey"}
+            aria-labelledby={`${range.slug}-heading`}
+          >
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <SectionHeading
+                id={`${range.slug}-heading`}
+                eyebrow={`${models.length} ${models.length === 1 ? "model" : "models"}`}
+                heading={range.name}
+                description={<span className={range.confirmed ? "" : "pending"}>{range.summary}</span>}
               />
-            ))}
-          </div>
-        </Container>
-      </section>
+              <Button href={rangeHref(range)} variant="link" className="shrink-0">
+                Range overview
+              </Button>
+            </div>
+            {models.length > 0 ? (
+              <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {models.map((product) => (
+                  <ProductCard key={product.slug} product={product} />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-10 text-grey-600">Models in this range will be published soon.</p>
+            )}
+          </Section>
+        );
+      })}
+
+      {tyres.length === 0 && (
+        <Section>
+          <p className="text-grey-600">BANFF tyre models will be published here soon.</p>
+        </Section>
+      )}
+
+      <CTASection
+        eyebrow="Need help choosing?"
+        title="Ask us about the right BANFF tyre for your vehicle."
+        description="Send a product enquiry with your vehicle and tyre size, and we’ll point you to the right model."
+        cta={{ label: "Send an enquiry", href: "/contact" }}
+      />
     </>
   );
 }
