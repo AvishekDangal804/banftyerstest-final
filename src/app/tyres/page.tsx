@@ -24,7 +24,7 @@ export default function TyresPage() {
         eyebrow="BANFF Tyres"
         title="The BANFF tyre range"
         description="Browse BANFF tyres by range, then open any model for its overview, available sizes and technical specifications."
-        image={{ src: "/images/fleet-wrangler.jpg", alt: "Grey 4x4 in BANFF livery on BANFF tyres", position: "75% 60%" }}
+        image={{ src: "/images/hero/tyre-navy.jpg", alt: "Passenger tyre on a dark alloy wheel against a navy background", position: "85% 50%", full: true }}
       >
         <nav aria-label="Tyre ranges" className="mt-4 flex flex-wrap gap-2">
           {ranges.map((range) => (

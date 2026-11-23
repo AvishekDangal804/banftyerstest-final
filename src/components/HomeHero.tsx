@@ -209,9 +209,11 @@ export default function HomeHero({ eyebrow, slides, primaryCta, secondaryCta, fi
         </div>
       </Container>
 
-      {/* Image panel — sits above the copy on mobile, bleeds to the right edge on desktop */}
+      {/* Image panel — 16:9 strip above the copy on mobile; on desktop the full
+          16:9 frame floats in the right-hand panel with feathered edges, so wide
+          shots (vehicles, tyre line-ups) are never cropped. */}
       <div
-        className="relative order-first h-[280px] sm:h-[400px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[54%] xl:w-[58%]"
+        className="relative order-first aspect-[16/9] max-h-[460px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:max-h-none lg:w-[56%] xl:w-[60%]"
         onTouchStart={(e) => (touchStartX.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touchStartX.current === null) return;
@@ -220,12 +222,12 @@ export default function HomeHero({ eyebrow, slides, primaryCta, secondaryCta, fi
           touchStartX.current = null;
         }}
       >
-        <div className="absolute inset-0 bg-navy-950 [mask-image:linear-gradient(to_top,transparent,black_40%)] lg:[mask-image:linear-gradient(to_right,transparent,black_32%)]">
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_top,transparent,black_38%)] lg:[mask-image:linear-gradient(to_right,transparent,black_26%)]">
           {slides.map((s, i) => (
             <div
               key={s.id}
               aria-hidden={i !== index}
-              className={`absolute inset-0 transition-opacity duration-[1000ms] ease-out ${
+              className={`absolute inset-0 overflow-hidden transition-opacity duration-[1000ms] ease-out lg:inset-x-0 lg:bottom-auto lg:top-1/2 lg:aspect-[16/9] lg:-translate-y-1/2 lg:[mask-image:linear-gradient(to_bottom,transparent,black_14%,black_86%,transparent)] ${
                 i === index ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -234,20 +236,20 @@ export default function HomeHero({ eyebrow, slides, primaryCta, secondaryCta, fi
                 alt={s.image.alt}
                 fill
                 preload={i === 0}
-                sizes="(min-width: 1024px) 58vw, 100vw"
+                sizes="(min-width: 1280px) 60vw, (min-width: 1024px) 56vw, 100vw"
                 quality={85}
                 className={`object-cover transition-transform duration-[6000ms] ease-out ${
                   s.tone === "light" ? "brightness-[.7] saturate-[.9]" : ""
-                } ${i === index ? "scale-[1.04]" : "scale-100"}`}
+                } ${i === index ? "scale-[1.03]" : "scale-100"}`}
                 style={{ objectPosition: s.position }}
               />
-              {/* Vignette keeps light studio shots from glaring against the navy panel */}
+              {/* Soft vignette blends the frame edges into the navy panel */}
               <div
                 aria-hidden
                 className={`absolute inset-0 ${
                   s.tone === "light"
                     ? "bg-[radial-gradient(ellipse_at_60%_55%,transparent_35%,rgba(8,22,39,0.75)_100%)]"
-                    : "bg-[radial-gradient(ellipse_at_55%_50%,transparent_45%,rgba(8,22,39,0.6)_100%)]"
+                    : "bg-[radial-gradient(ellipse_at_55%_50%,transparent_55%,rgba(14,34,56,0.55)_100%)]"
                 }`}
               />
             </div>
@@ -256,7 +258,7 @@ export default function HomeHero({ eyebrow, slides, primaryCta, secondaryCta, fi
       </div>
 
       {/* Accent rule along the bottom edge of the image panel */}
-      <div aria-hidden className="absolute bottom-0 right-0 z-10 hidden h-[3px] bg-brand-swoosh lg:block lg:w-[54%] xl:w-[58%]" />
+      <div aria-hidden className="absolute bottom-0 right-0 z-10 hidden h-[3px] bg-brand-swoosh lg:block lg:w-[56%] xl:w-[60%]" />
     </section>
   );
 }

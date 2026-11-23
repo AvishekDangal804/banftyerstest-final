@@ -25,16 +25,16 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["One name", "{count} tyres"],
     description:
       "The BANFF range covers 4x4 & SUV, passenger and commercial tyres, each with its own intended application.",
-    image: { src: "/images/hero-fleet.jpg", alt: "Four 4x4 vehicles in BANFF livery fitted with BANFF tyres" },
-    position: "62% 55%",
-    tone: "light",
+    image: { src: "/images/hero/hero-ute.jpg", alt: "Dark grey dual-cab 4x4 ute on all-terrain tyres in a dark studio" },
+    position: "50% 50%",
+    tone: "dark",
   },
   {
     id: "4x4",
     titleLines: ["Highway to", "mud terrain"],
     description:
       "Trail-A/T, Road-H/T, Mud-MT and X-Terrain: four tread types in the BANFF 4x4 & SUV range.",
-    image: { src: "/images/tyres/mud-mt.jpg", alt: "BANFF Mud-MT mud-terrain tyre" },
+    image: { src: "/images/hero/hero-mud.jpg", alt: "Mud-terrain tyre with mud flying off the tread" },
     position: "50% 50%",
     tone: "dark",
   },
@@ -43,8 +43,8 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["Touring to", "heavy duty"],
     description:
       "From the Touring L/S for passenger cars to the BANFF Van-Commercial and the heavy-duty Super-Single.",
-    image: { src: "/images/tyres/super-single.jpg", alt: "Heavy-duty BANFF Super-Single tyre" },
-    position: "45% 50%",
+    image: { src: "/images/hero/hero-lineup.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
+    position: "50% 50%",
     tone: "dark",
   },
 ];

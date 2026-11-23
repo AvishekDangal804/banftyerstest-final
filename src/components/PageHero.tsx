@@ -7,7 +7,7 @@ type PageHeroProps = {
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
-  image?: { src: string; alt: string; position?: string };
+  image?: { src: string; alt: string; position?: string; /** Image already dark: show at full strength. */ full?: boolean };
   children?: ReactNode;
   /** Content rendered above the eyebrow, e.g. breadcrumbs. */
   top?: ReactNode;
@@ -25,10 +25,17 @@ export default function PageHero({ eyebrow, title, description, image, children,
             fill
             preload
             sizes="100vw"
-            className="-z-10 object-cover opacity-60"
+            className={`-z-10 object-cover ${image.full ? "" : "opacity-60"}`}
             style={{ objectPosition: image.position ?? "70% 50%" }}
           />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/30" />
+          <div
+            aria-hidden
+            className={`absolute inset-0 -z-10 bg-gradient-to-r ${
+              image.full
+                ? "from-navy-950/90 via-navy-950/40 to-transparent"
+                : "from-navy-950 via-navy-950/85 to-navy-950/30"
+            }`}
+          />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/70 to-transparent" />
         </>
       ) : (
