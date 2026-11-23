@@ -129,6 +129,7 @@ export const products: Product[] = [
     application: "Highway terrain",
     vehicleTypes: ["4x4", "SUV"],
     image: { file: "/images/products/road-ht.jpg", alt: "BANFF Road-H/T highway-terrain tyre on a grey alloy wheel", width: 1200, height: 896 },
+    featured: true,
   }),
   model({
     slug: "mud-mt",
@@ -149,6 +150,7 @@ export const products: Product[] = [
     application: "Off-road",
     vehicleTypes: ["4x4", "SUV"],
     image: { file: "/images/products/x-terrain.jpg", alt: "BANFF X-Terrain off-road tyre on a bronze alloy wheel", width: 1200, height: 896 },
+    featured: true,
   }),
   model({
     slug: "touring-ls",
@@ -159,7 +161,6 @@ export const products: Product[] = [
     application: "Luxury sport touring",
     vehicleTypes: ["Passenger cars"],
     image: { file: "touring-ls.jpg", alt: "BANFF Touring L/S luxury sport tyre on an alloy wheel", width: 672, height: 444 },
-    featured: true,
   }),
   model({
     slug: "van-commercial",
@@ -170,7 +171,6 @@ export const products: Product[] = [
     application: "Van and commercial use",
     vehicleTypes: ["Vans", "Commercial vehicles"],
     image: { file: "van-commercial.jpg", alt: "BANFF Van-Commercial tyre on a steel wheel", width: 676, height: 444 },
-    featured: true,
   }),
   model({
     slug: "super-single",

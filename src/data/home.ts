@@ -43,7 +43,7 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["Touring to", "heavy duty"],
     description:
       "From the Touring L/S for passenger cars to the BANFF Van-Commercial and the heavy-duty Super-Single.",
-    image: { src: "/images/hero/hero-lineup.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
+    image: { src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
     position: "50% 50%",
     tone: "dark",
   },

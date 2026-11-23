@@ -137,45 +137,25 @@ export default function Home() {
               id="story-heading"
               className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-white text-balance md:text-4xl lg:text-[2.75rem]"
             >
-              The BANFF identity, from tread to sidewall.
+              One name, across the whole range.
             </h2>
             <p className="text-base leading-relaxed text-white/65 md:text-lg">
-              From the tread pattern to the sidewall lettering, BANFF branding carries through every tyre — one
-              consistent identity on every vehicle that runs them.
+              From passenger touring to heavy duty, every tyre in the line-up carries the BANFF name — one consistent
+              identity on every vehicle that runs them.
             </p>
             <Button href="/tyres" variant="link" surface="dark" className="mt-2">
               Explore the range
             </Button>
           </div>
-          <div className="grid grid-cols-6 grid-rows-[auto_auto] gap-3 md:gap-4 lg:col-span-8">
-            <figure className="relative col-span-6 aspect-[16/9] overflow-hidden rounded-xl">
-              <Image
-                src="/images/tyres/tread-detail.jpg"
-                alt="Close-up of a BANFF tyre tread pattern"
-                fill
-                sizes="(min-width: 1024px) 760px, 100vw"
-                className="object-cover"
-              />
-            </figure>
-            <figure className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="/images/fleet-wrangler.jpg"
-                alt="Grey 4x4 in BANFF livery showing BANFF sidewall lettering"
-                fill
-                sizes="(min-width: 1024px) 380px, 50vw"
-                className="object-cover object-[70%_60%]"
-              />
-            </figure>
-            <figure className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="/images/products/x-terrain.jpg"
-                alt="BANFF X-Terrain off-road tyre on a bronze alloy wheel"
-                fill
-                sizes="(min-width: 1024px) 380px, 50vw"
-                className="object-cover"
-              />
-            </figure>
-          </div>
+          <figure className="relative aspect-[16/9] overflow-hidden rounded-xl lg:col-span-8">
+            <Image
+              src="/images/hero/tyre-navy.jpg"
+              alt="Passenger tyre on a dark alloy wheel against a navy background"
+              fill
+              sizes="(min-width: 1280px) 800px, (min-width: 1024px) 64vw, 100vw"
+              className="object-cover object-[75%_50%]"
+            />
+          </figure>
         </div>
       </Section>
 
@@ -201,7 +181,7 @@ export default function Home() {
         description="Tell us about your vehicle or the model you’re interested in and we’ll get back to you."
         cta={{ label: "Send an enquiry", href: "/contact" }}
         secondaryCta={{ label: "Explore tyres", href: "/tyres" }}
-        image={{ src: "/images/hero-fleet.jpg", alt: "" }}
+        image={{ src: "/images/hero/cta-lineup.jpg", alt: "" }}
       />
     </>
   );
