@@ -149,16 +149,22 @@ export default function Home() {
       </Section>
 
       {/* F. Why BANFF */}
-      <Section tone="white" aria-labelledby="why-heading">
+      <Section tone="cream" aria-labelledby="why-heading">
         <SectionHeading
           id="why-heading"
           eyebrow={whyBanff.eyebrow}
           heading={whyBanff.heading}
           description={whyBanff.description}
         />
-        <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {whyBanff.points.map((point, i) => (
-            <FeatureBlock key={point.title} index={i} title={point.title} description={point.description} />
+            <FeatureBlock
+              key={point.title}
+              variant="card"
+              index={i}
+              title={point.title}
+              description={point.description}
+            />
           ))}
         </div>
       </Section>
