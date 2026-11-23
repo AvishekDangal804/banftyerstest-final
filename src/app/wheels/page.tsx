@@ -40,7 +40,7 @@ export default function WheelsPage() {
       {wheels.length > 0 && (
         <Section tone="white" aria-labelledby="wheels-heading">
           <SectionHeading id="wheels-heading" eyebrow="The range" heading="BANFF wheels" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {wheels.map((wheel) => (
               <ProductCard key={wheel.slug} product={wheel} />
             ))}

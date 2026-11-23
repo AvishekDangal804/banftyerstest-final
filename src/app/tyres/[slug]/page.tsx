@@ -80,7 +80,7 @@ export default async function TyreDetailPage({ params }: Props) {
   return (
     <>
       {/* Title band */}
-      <section className="bg-navy-950 pb-12 pt-[calc(var(--spacing-header)+2.5rem)] md:pb-16 md:pt-[calc(var(--spacing-header)+3.5rem)]">
+      <section className="bg-navy-950 pb-10 pt-[calc(var(--spacing-header)+2rem)] md:pb-12 md:pt-[calc(var(--spacing-header)+2.5rem)]">
         <Container>
           <Breadcrumbs
             items={[
@@ -147,7 +147,7 @@ export default async function TyreDetailPage({ params }: Props) {
       <Section tone="grey" aria-labelledby="features-heading">
         <SectionHeading id="features-heading" eyebrow="Key features" heading={`Why choose the ${product.name}`} />
         {product.features.length > 0 ? (
-          <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {product.features.map((feature, i) => (
               <FeatureBlock key={feature.title} index={i} title={feature.title} description={feature.description} />
             ))}
@@ -219,7 +219,7 @@ export default async function TyreDetailPage({ params }: Props) {
               View all tyres
             </Button>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} rangeName={getRangeBySlug(p.range)?.name} />
             ))}

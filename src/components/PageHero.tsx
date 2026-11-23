@@ -16,7 +16,7 @@ type PageHeroProps = {
 /** Shared hero for inner pages: cinematic image band with HTML copy overlay. */
 export default function PageHero({ eyebrow, title, description, image, children, top }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 pb-16 pt-[calc(var(--spacing-header)+3.5rem)] md:pb-20 md:pt-[calc(var(--spacing-header)+5rem)] lg:pb-24">
+    <section className="relative isolate overflow-hidden bg-navy-950 pb-12 pt-[calc(var(--spacing-header)+2.5rem)] md:pb-14 md:pt-[calc(var(--spacing-header)+3.5rem)] lg:pb-16">
       {image ? (
         <>
           <Image
