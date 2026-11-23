@@ -3,7 +3,6 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import ProductCard from "@/components/ProductCard";
-import CTASection from "@/components/CTASection";
 import Button from "@/components/Button";
 import { getProductsInRange, getRanges, getTyres, rangeHref } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
@@ -78,13 +77,6 @@ export default function TyresPage() {
           <p className="text-grey-600">BANFF tyre models will be published here soon.</p>
         </Section>
       )}
-
-      <CTASection
-        eyebrow="Need help choosing?"
-        title="Ask us about the right BANFF tyre for your vehicle."
-        description="Send a product enquiry with your vehicle and tyre size, and we’ll point you to the right model."
-        cta={{ label: "Send an enquiry", href: "/contact" }}
-      />
     </>
   );
 }

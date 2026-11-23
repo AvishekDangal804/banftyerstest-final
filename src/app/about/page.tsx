@@ -4,7 +4,6 @@ import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import FeatureBlock from "@/components/FeatureBlock";
-import CTASection from "@/components/CTASection";
 import Button from "@/components/Button";
 import { pageMetadata } from "@/lib/seo";
 
@@ -136,14 +135,6 @@ export default function AboutPage() {
           ))}
         </div>
       </Section>
-
-      <CTASection
-        eyebrow="Get in touch"
-        title="Want to know more about BANFF?"
-        description="Send us a general or product enquiry and our team will get back to you."
-        cta={{ label: "Contact BANFF", href: "/contact" }}
-        image={{ src: "/images/hero/hero-mud.jpg", alt: "" }}
-      />
     </>
   );
 }

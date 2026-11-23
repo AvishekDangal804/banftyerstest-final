@@ -6,7 +6,6 @@ import Section from "@/components/Section";
 import ProductCard from "@/components/ProductCard";
 import RangeCard from "@/components/RangeCard";
 import SectionHeading from "@/components/SectionHeading";
-import CTASection from "@/components/CTASection";
 import { getProductsInRange, getRangeBySlug, getRanges, rangeHref } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -90,13 +89,6 @@ export default async function RangePage({ params }: Props) {
           </div>
         </Section>
       )}
-
-      <CTASection
-        eyebrow="Product enquiries"
-        title={`Questions about ${range.name} tyres?`}
-        description="Send us your vehicle details or the model you’re interested in."
-        cta={{ label: "Send an enquiry", href: "/contact" }}
-      />
     </>
   );
 }
