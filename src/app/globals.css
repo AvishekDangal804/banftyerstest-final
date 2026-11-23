@@ -79,40 +79,6 @@ body {
   outline-offset: 3px;
 }
 
-/* Brand line on feature cards: a light shimmer travels along the green→blue
-   bar on a loop while the card is hovered or focused. */
-.line-run {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-accent-green) 0%,
-    var(--color-accent-blue) 25%,
-    #7fd3ff 37%,
-    var(--color-accent-blue) 50%,
-    var(--color-accent-green) 75%,
-    var(--color-accent-blue) 100%
-  );
-  background-size: 200% 100%;
-  background-position: 0% 0;
-}
-.group:hover .line-run,
-.group:focus-within .line-run {
-  animation: line-run 1.6s linear infinite;
-}
-@keyframes line-run {
-  to {
-    background-position: -200% 0;
-  }
-}
-
-/* Cards fade up as they scroll into view (where the browser supports it). */
-@supports (animation-timeline: view()) {
-  .reveal-on-scroll {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 25%;
-  }
-}
-
 /* Clearly marked content that is waiting on verified business information. */
 .pending {
   @apply italic;

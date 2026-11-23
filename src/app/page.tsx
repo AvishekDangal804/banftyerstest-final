@@ -5,7 +5,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import RangeCard from "@/components/RangeCard";
 import ProductCard from "@/components/ProductCard";
-import FeatureBlock from "@/components/FeatureBlock";
+import StepCards from "@/components/StepCards";
 import Button from "@/components/Button";
 import { heroEyebrow, heroSlides, intro, whyBanff } from "@/data/home";
 import {
@@ -156,17 +156,7 @@ export default function Home() {
           heading={whyBanff.heading}
           description={whyBanff.description}
         />
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {whyBanff.points.map((point, i) => (
-            <FeatureBlock
-              key={point.title}
-              variant="card"
-              index={i}
-              title={point.title}
-              description={point.description}
-            />
-          ))}
-        </div>
+        <StepCards steps={whyBanff.points} />
       </Section>
     </>
   );
