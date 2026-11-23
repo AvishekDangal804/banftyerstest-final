@@ -117,7 +117,7 @@ export const products: Product[] = [
     summary: "All-terrain tyre for 4x4 and SUV vehicles.",
     application: "All terrain",
     vehicleTypes: ["4x4", "SUV"],
-    image: { file: "/images/products/trail-at.jpg", alt: "BANFF Trail-A/T all-terrain tyre on a black multi-spoke alloy wheel", width: 1200, height: 896 },
+    image: { file: "/images/products/trail-at-banff.jpg", alt: "BANFF Trail-A/T all-terrain tyre with BANFF sidewall lettering on a black multi-spoke alloy wheel", width: 1448, height: 1086 },
     featured: true,
   }),
   model({
