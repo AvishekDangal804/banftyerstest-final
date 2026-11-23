@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Inter } from "next/font/google";
+import { Outfit, Inter, Barlow } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/data/site";
@@ -16,6 +16,14 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-body-src",
+  display: "swap",
+});
+
+// Heavy display face for the homepage hero headline and uppercase UI labels.
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display-src",
   display: "swap",
 });
 
@@ -73,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en-AU"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${inter.variable}`}
+      className={`${outfit.variable} ${inter.variable} ${barlow.variable}`}
     >
       <body className="flex min-h-screen flex-col overflow-x-clip font-body">
         <a

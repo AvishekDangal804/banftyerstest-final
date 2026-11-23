@@ -6,60 +6,46 @@
 
 export type HeroSlide = {
   id: string;
-  eyebrow: string;
-  title: string;
+  /** Each line renders on its own row, followed by an accent full stop. */
+  titleLines: string[];
   description: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta?: { label: string; href: string };
   image: { src: string; alt: string };
-  /** CSS object-position per breakpoint, so the vehicle stays in frame. */
-  position: { mobile: string; desktop: string };
+  /** CSS object-position, so the subject stays in frame. */
+  position: string;
+  /** Light studio photos are toned down so they sit on the navy panel. */
+  tone?: "light" | "dark";
 };
 
-// Slides 2 and 3 are crops of the single supplied fleet photo. Replace them
-// with dedicated, high-resolution photography when it is available.
+export const heroEyebrow = "BANFF Tyres & Wheels";
+
+/** `{count}` is replaced with the live number of tyre models, spelled out. */
 export const heroSlides: HeroSlide[] = [
   {
-    id: "fleet",
-    eyebrow: "BANFF Tyres",
-    title: "Tyres that carry the BANFF name.",
+    id: "range",
+    titleLines: ["One name", "{count} tyres"],
     description:
-      "Explore the BANFF tyre range: every model, its intended application and its specifications in one place.",
-    primaryCta: { label: "Explore tyres", href: "/tyres" },
-    secondaryCta: { label: "About BANFF", href: "/about" },
-    image: {
-      src: "/images/hero-fleet.jpg",
-      alt: "Four 4x4 vehicles in BANFF livery fitted with BANFF tyres",
-    },
-    position: { mobile: "62% 60%", desktop: "70% 55%" },
+      "The BANFF range covers 4x4 & SUV, passenger and commercial tyres, each with its own intended application.",
+    image: { src: "/images/hero-fleet.jpg", alt: "Four 4x4 vehicles in BANFF livery fitted with BANFF tyres" },
+    position: "62% 55%",
+    tone: "light",
   },
   {
-    id: "ranges",
-    eyebrow: "Product ranges",
-    title: "Find the right BANFF tyre for your vehicle.",
+    id: "4x4",
+    titleLines: ["Highway to", "mud terrain"],
     description:
-      "Browse BANFF tyres by range and compare the intended use, sizes and technical details of each model.",
-    primaryCta: { label: "View tyre ranges", href: "/tyres#ranges" },
-    secondaryCta: { label: "Product enquiry", href: "/contact" },
-    image: {
-      src: "/images/fleet-bronco.jpg",
-      alt: "Orange 4x4 in BANFF livery fitted with BANFF tyres",
-    },
-    position: { mobile: "45% 60%", desktop: "60% 55%" },
+      "Trail-A/T, Road-H/T, Mud-MT and X-Terrain: four tread types in the BANFF 4x4 & SUV range.",
+    image: { src: "/images/tyres/mud-mt.jpg", alt: "BANFF Mud-MT mud-terrain tyre" },
+    position: "50% 50%",
+    tone: "dark",
   },
   {
-    id: "wheels",
-    eyebrow: "Coming soon",
-    title: "BANFF Wheels is on the way.",
+    id: "commercial",
+    titleLines: ["Touring to", "heavy duty"],
     description:
-      "BANFF is developing its own wheel range. Details will be published here as soon as they are available.",
-    primaryCta: { label: "About BANFF Wheels", href: "/wheels" },
-    secondaryCta: { label: "Explore tyres", href: "/tyres" },
-    image: {
-      src: "/images/fleet-defender.jpg",
-      alt: "Green 4x4 in BANFF livery fitted with BANFF tyres",
-    },
-    position: { mobile: "62% 30%", desktop: "65% 30%" },
+      "From the Touring L/S for passenger cars to the BANFF Van-Commercial and the heavy-duty Super-Single.",
+    image: { src: "/images/tyres/super-single.jpg", alt: "Heavy-duty BANFF Super-Single tyre" },
+    position: "45% 50%",
+    tone: "dark",
   },
 ];
 

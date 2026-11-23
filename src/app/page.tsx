@@ -1,5 +1,6 @@
 import Image from "next/image";
-import HeroCarousel from "@/components/HeroCarousel";
+import HomeHero from "@/components/HomeHero";
+import HeroInfoBar, { type InfoItem } from "@/components/HeroInfoBar";
 import Section from "@/components/Section";
 import SectionHeading, { Eyebrow } from "@/components/SectionHeading";
 import RangeCard from "@/components/RangeCard";
@@ -7,16 +8,67 @@ import ProductCard from "@/components/ProductCard";
 import FeatureBlock from "@/components/FeatureBlock";
 import CTASection from "@/components/CTASection";
 import Button from "@/components/Button";
-import { heroSlides, intro, whyBanff } from "@/data/home";
-import { getFeaturedTyres, getProductsInRange, getRangeBySlug, getRanges } from "@/lib/products";
+import { heroEyebrow, heroSlides, intro, whyBanff } from "@/data/home";
+import {
+  getFeaturedTyres,
+  getProductsInRange,
+  getRangeBySlug,
+  getRanges,
+  getTyres,
+  productHref,
+  rangeHref,
+} from "@/lib/products";
+
+const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const RANGE_ICONS: Record<string, InfoItem["icon"]> = {
+  "4x4-suv": "terrain",
+  "passenger-touring": "car",
+  commercial: "truck",
+};
+
+const shortName = (name: string) => name.replace(/^BANFF\s+/, "");
 
 export default function Home() {
   const ranges = getRanges("tyre");
   const featured = getFeaturedTyres(3);
+  const tyres = getTyres();
+  const countWord = NUMBER_WORDS[tyres.length] ?? String(tyres.length);
+
+  const slides = heroSlides.map((slide) => ({
+    ...slide,
+    titleLines: slide.titleLines.map((line) => line.replace("{count}", countWord)),
+  }));
+
+  const finder = ranges.map((range) => ({
+    slug: range.slug,
+    name: range.name,
+    models: getProductsInRange(range.slug).map((p) => ({ slug: p.slug, name: p.name, href: productHref(p) })),
+  }));
+
+  const infoItems: InfoItem[] = [
+    ...ranges.map((range) => {
+      const n = getProductsInRange(range.slug).length;
+      return {
+        icon: RANGE_ICONS[range.slug] ?? "tyre",
+        title: range.name,
+        detail: `${n} BANFF ${n === 1 ? "model" : "models"}`,
+        link: { label: "View range", href: rangeHref(range) },
+      };
+    }),
+    { icon: "wheel", title: "BANFF Wheels", detail: "Coming soon", link: { label: "Learn more", href: "/wheels" } },
+  ];
 
   return (
     <>
-      <HeroCarousel slides={heroSlides} />
+      <HomeHero
+        eyebrow={heroEyebrow}
+        slides={slides}
+        primaryCta={{ label: "Explore tyres", href: "/tyres" }}
+        secondaryCta={{ label: "Product enquiry", href: "/contact" }}
+        finder={finder}
+        chips={tyres.map((p) => ({ label: shortName(p.name), href: productHref(p) }))}
+      />
+      <HeroInfoBar items={infoItems} />
 
       {/* C. Introduction */}
       <Section tone="white" aria-labelledby="intro-heading">

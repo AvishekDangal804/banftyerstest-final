@@ -26,6 +26,7 @@
 
   --font-heading: var(--font-heading-src), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
 
   --container-content: 1280px;
 
