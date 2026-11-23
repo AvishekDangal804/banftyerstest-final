@@ -149,7 +149,7 @@ export default function Home() {
       </Section>
 
       {/* F. Why BANFF */}
-      <Section tone="cream" aria-labelledby="why-heading">
+      <Section tone="white" aria-labelledby="why-heading">
         <SectionHeading
           id="why-heading"
           eyebrow={whyBanff.eyebrow}
