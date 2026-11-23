@@ -23,8 +23,30 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative bg-navy-950 text-white">
+    <footer className="relative isolate overflow-hidden bg-navy-950 text-white">
       <div aria-hidden className="h-1 w-full bg-brand-swoosh" />
+
+      {/* Tyre artwork blended into the footer: "lighten" drops the photo's dark
+          backdrop into the footer navy, and the masks feather every edge so only
+          the lit tyre remains — no visible frame. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-35 mix-blend-lighten md:w-[70%] md:opacity-60 lg:w-[52%] lg:opacity-80 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_45%),linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] [-webkit-mask-composite:source-in]"
+      >
+        <Image
+          src="/images/hero/tyre-navy.jpg"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 52vw, (min-width: 768px) 70vw, 100vw"
+          className="object-cover object-[82%_50%]"
+        />
+      </div>
+      {/* Soft navy wash keeps the footer links readable over the tyre */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_50%,rgba(8,22,39,0.85),transparent_60%)]"
+      />
+
       <Container className="pb-10 pt-16 md:pt-20">
         <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-12 md:gap-8">
           <div className="flex flex-col gap-5 md:col-span-5 lg:col-span-4">

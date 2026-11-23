@@ -150,29 +150,16 @@ export default function Home() {
 
       {/* F. Why BANFF */}
       <Section tone="white" aria-labelledby="why-heading">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col gap-8 lg:col-span-7">
-            <SectionHeading
-              id="why-heading"
-              eyebrow={whyBanff.eyebrow}
-              heading={whyBanff.heading}
-              description={whyBanff.description}
-            />
-            <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
-              {whyBanff.points.map((point, i) => (
-                <FeatureBlock key={point.title} index={i} title={point.title} description={point.description} />
-              ))}
-            </div>
-          </div>
-          <figure className="relative aspect-[16/9] overflow-hidden rounded-xl bg-navy-950 shadow-[0_30px_60px_-30px_rgba(8,22,39,0.45)] lg:col-span-5 lg:aspect-[4/5]">
-            <Image
-              src="/images/hero/tyre-navy.jpg"
-              alt="Passenger tyre on a dark alloy wheel against a navy background"
-              fill
-              sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw"
-              className="object-cover object-[80%_50%]"
-            />
-          </figure>
+        <SectionHeading
+          id="why-heading"
+          eyebrow={whyBanff.eyebrow}
+          heading={whyBanff.heading}
+          description={whyBanff.description}
+        />
+        <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {whyBanff.points.map((point, i) => (
+            <FeatureBlock key={point.title} index={i} title={point.title} description={point.description} />
+          ))}
         </div>
       </Section>
     </>
