@@ -168,8 +168,8 @@ export default function Home() {
             </figure>
             <figure className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-xl">
               <Image
-                src="/images/tyres/x-terrain.jpg"
-                alt="BANFF X-Terrain off-road tyre on rocks"
+                src="/images/products/x-terrain.jpg"
+                alt="BANFF X-Terrain off-road tyre on a bronze alloy wheel"
                 fill
                 sizes="(min-width: 1024px) 380px, 50vw"
                 className="object-cover"

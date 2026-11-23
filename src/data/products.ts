@@ -71,6 +71,7 @@ type ModelInput = {
   summary: string;
   application: string;
   vehicleTypes: string[];
+  /** File name in /images/tyres, or an absolute path such as /images/products/x.jpg. */
   image: { file: string; alt: string; width: number; height: number };
   featured?: boolean;
 };
@@ -95,7 +96,7 @@ function model(input: ModelInput): Product {
     specs: [],
     images: {
       main: {
-        src: `/images/tyres/${input.image.file}`,
+        src: input.image.file.startsWith("/") ? input.image.file : `/images/tyres/${input.image.file}`,
         alt: input.image.alt,
         width: input.image.width,
         height: input.image.height,
@@ -116,7 +117,7 @@ export const products: Product[] = [
     summary: "All-terrain tyre for 4x4 and SUV vehicles.",
     application: "All terrain",
     vehicleTypes: ["4x4", "SUV"],
-    image: { file: "trail-at.jpg", alt: "BANFF Trail-A/T all-terrain tyre on an alloy wheel", width: 682, height: 494 },
+    image: { file: "/images/products/trail-at.jpg", alt: "BANFF Trail-A/T all-terrain tyre on a black multi-spoke alloy wheel", width: 1200, height: 896 },
     featured: true,
   }),
   model({
@@ -127,7 +128,7 @@ export const products: Product[] = [
     summary: "Highway-terrain tyre for 4x4 and SUV vehicles.",
     application: "Highway terrain",
     vehicleTypes: ["4x4", "SUV"],
-    image: { file: "road-ht.jpg", alt: "BANFF Road-H/T highway-terrain tyre, front view of the tread", width: 676, height: 494 },
+    image: { file: "/images/products/road-ht.jpg", alt: "BANFF Road-H/T highway-terrain tyre on a grey alloy wheel", width: 1200, height: 896 },
   }),
   model({
     slug: "mud-mt",
@@ -137,7 +138,7 @@ export const products: Product[] = [
     summary: "Mud-terrain tyre for 4x4 and SUV vehicles.",
     application: "Mud terrain",
     vehicleTypes: ["4x4", "SUV"],
-    image: { file: "mud-mt.jpg", alt: "BANFF Mud-MT mud-terrain tyre", width: 666, height: 494 },
+    image: { file: "/images/products/mud-mt.jpg", alt: "BANFF Mud-MT mud-terrain tyre on a black beadlock-style wheel", width: 1200, height: 896 },
   }),
   model({
     slug: "x-terrain",
@@ -147,7 +148,7 @@ export const products: Product[] = [
     summary: "Off-road tyre for 4x4 and SUV vehicles.",
     application: "Off-road",
     vehicleTypes: ["4x4", "SUV"],
-    image: { file: "x-terrain.jpg", alt: "BANFF X-Terrain off-road tyre on rocks", width: 680, height: 444 },
+    image: { file: "/images/products/x-terrain.jpg", alt: "BANFF X-Terrain off-road tyre on a bronze alloy wheel", width: 1200, height: 896 },
   }),
   model({
     slug: "touring-ls",
