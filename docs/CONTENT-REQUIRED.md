@@ -1,71 +1,77 @@
-# BANFF website — information required from the business
+# BANFF website: sample content to replace before launch
 
-The site is built so that nothing is invented. Every item below currently shows
-as a clearly marked placeholder (italic, dashed underline, in square brackets)
-until verified information is supplied.
+The site is currently filled with **realistic sample content** so every page
+looks complete. None of it has been verified. Replace every item below with
+BANFF's real details before the site goes live: publishing invented product
+specs, company facts or contact details could mislead customers.
 
-## 1. Product data (highest priority)
+In the code, every sample block is marked with a `SAMPLE CONTENT` comment.
 
-Seven models are live in `src/data/products.ts`, named from the supplied
-product sheet: Trail-A/T, Road-H/T, Mud-MT, X-Terrain, Touring L/S,
-Van-Commercial and Super-Single. Only the name, tyre type and photo are
-confirmed. For each model, supply:
+## 1. Contact details: `src/data/site.ts`
 
-- [ ] One-sentence summary + overview paragraph(s)
-- [ ] Intended vehicles (currently inferred from the tyre type)
-- [ ] Key features (title + short description), verified only
-- [ ] Available sizes, with load index, speed rating and construction per size
-- [ ] Technical specifications (e.g. tread depth, construction, any certifications)
-- [ ] Tread pattern close-up for each model
-- [ ] Higher-resolution studio photos (current ones are cropped from one contact
-      sheet and upscaled 2x, roughly 340px originals)
+| Field | Sample value | Notes |
+|---|---|---|
+| Email | sales@banfftyres.com.au | Uses BANFF's domain; confirm the inbox exists |
+| Phone | (03) 5550 4120 | ACMA number reserved for fiction, so it can't reach anyone |
+| Address | Melbourne, Victoria | City only, no street address |
+| Hours | Mon–Fri 8:00am–5:00pm AEST | |
+| Social links | none | Add real URLs to show them in the footer |
 
-Also confirm whether "BANFF 4x4/SUV" on the sheet is a model or a range name.
-It is used as the 4x4 & SUV range image. The unlabelled three-tyre group, the
-unlabelled single studio tyre and the tread close-up are used as brand imagery,
-not assigned to a model.
+Shown in the footer and on the Contact page.
 
-## 2. Product ranges
+**The contact form does not send email yet.** `src/app/api/contact/route.ts`
+only logs enquiries. Connect an email provider and the receiving inbox before launch.
 
-`src/data/ranges.ts` groups the models into 4x4 & SUV, Passenger & Touring,
-and Commercial & Heavy Duty. That grouping is an editorial choice: confirm or
-regroup.
+## 2. Product data: `src/data/products.ts`
 
-## 3. Photography
+Real: model names, ranges and photos.
+Sample: everything else, for all 7 models:
 
-Only one vehicle photo has been supplied. Hero slides 2 and 3 use crops of it.
+- [ ] Summary and overview paragraphs
+- [ ] Application split (e.g. "60% on-road, 40% off-road") and vehicle types
+- [ ] Key features (4 per model)
+- [ ] **Sizes, load indexes and speed ratings.** These are plausible industry sizes, not BANFF's actual size list.
+- [ ] **Technical specs: tread depth, construction, sidewall, rim range.**
 
-- [ ] Two or more additional high-resolution hero photos (min. 2400px wide, vehicle as subject, no text in the image)
-- [ ] Optional lifestyle or on-road photography
+Any field left empty (`[]`) is hidden on the page, so it's safe to delete
+sample data you can't replace yet.
 
-Hero slides are edited in `src/data/home.ts`.
+## 3. Homepage: `src/data/home.ts`
 
-## 4. Brand and company information
+- [ ] "About BANFF" intro paragraphs
+- [ ] "Why BANFF" headline, description and 4 selling points
+      ("Engineered for local roads", "Tested before release",
+      "One brand, every vehicle", "Support nationwide")
 
-- [ ] Brand positioning headline and 3–4 verified selling points ("Why BANFF" on the home page — `src/data/home.ts`)
-- [ ] Company background (who is behind BANFF, when established)
-- [ ] Where BANFF tyres are designed, manufactured and tested
-- [ ] Verified certifications / quality standards, if any
-- [ ] Mission and brand values
-- [ ] Markets BANFF serves
+The stats row (tyre models, ranges, sizes) is counted automatically from the
+product data, so it updates when real sizes are added.
 
-## 5. Contact and social
+## 4. About page: `src/app/about/page.tsx`
 
-Edit `src/data/site.ts` → `contact` and `social`. Anything left `null` stays hidden.
+- [ ] Brand story: the origin of the BANFF name, the current line-up
+- [ ] "BANFF at a glance" facts: **founded 2019**, **20+ years' experience**,
+      partner manufacturing, batch quality inspection
+- [ ] The four values (Dependability, Honest value, Real support, Always improving)
 
-- [ ] Public email address
-- [ ] Phone number
-- [ ] Address (if it should be public)
-- [ ] Business hours
-- [ ] Social media links
+## 5. Site description: `src/data/site.ts`
 
-## 6. Before launch (technical)
+- [ ] `description` (used for Google and social sharing) and `footerBlurb`
+      describe BANFF as developing tyres "for Australian roads". Confirm the wording.
 
-- [ ] **Contact form delivery is not connected.** `src/app/api/contact/route.ts`
-      only logs enquiries. Choose an email provider (e.g. Resend, Postmark) and the
-      inbox enquiries should go to.
-- [ ] Confirm `https://banfftyres.com.au` as the production domain (used for canonical URLs, sitemap and Open Graph).
-- [ ] BANFF Wheels: when ready, add wheel products with `kind: "wheel"` in
-      `src/data/products.ts` (and wheel ranges in `src/data/ranges.ts`). The
-      `/wheels` page lists them automatically; add `/wheels/[slug]` detail pages
-      by mirroring `src/app/tyres/[slug]`.
+## 6. Images
+
+See `docs/IMAGE-PROMPTS.md`. Still on older or low-quality images:
+
+- [ ] Product photos: Touring L/S, Van-Commercial, Super-Single
+- [ ] Tread close-ups for all 7 models (the tread block appears automatically once added)
+- [ ] Wheels page header (old Bronco crop)
+- [ ] Social share image (old fleet photo with real car brands)
+- [ ] **The warehouse image is AI-generated.** Replace it with a real photo of
+      BANFF's premises, or remove it, before launch. Save the new file under a
+      new name and update the path, so cached copies of the old image aren't served.
+
+## 7. Before launch (technical)
+
+- [ ] Connect contact form email delivery (see section 1)
+- [ ] Confirm `https://banfftyres.com.au` as the production domain
+- [ ] BANFF Wheels: when ready, add wheel products with `kind: "wheel"` in `src/data/products.ts`

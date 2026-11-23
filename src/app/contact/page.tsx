@@ -54,9 +54,8 @@ export default function ContactPage() {
                   ))}
                 </dl>
               ) : (
-                <p className="pending text-sm leading-relaxed text-grey-600">
-                  [Phone, email and address pending — to be published once verified BANFF business details are
-                  supplied.]
+                <p className="text-sm leading-relaxed text-grey-600">
+                  Use the enquiry form and the BANFF team will get back to you.
                 </p>
               )}
             </div>

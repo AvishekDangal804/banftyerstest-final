@@ -10,7 +10,6 @@ import ProductGallery from "@/components/ProductGallery";
 import Section from "@/components/Section";
 import SectionHeading, { Eyebrow } from "@/components/SectionHeading";
 import SpecTable, { PendingData, SpecList } from "@/components/SpecTable";
-import TyrePlaceholder from "@/components/TyrePlaceholder";
 import type { ProductSize } from "@/data/products";
 import { site } from "@/data/site";
 import {
@@ -160,13 +159,13 @@ export default async function TyreDetailPage({ params }: Props) {
         )}
       </Section>
 
-      {/* Tread + sizes + specs */}
+      {/* Sizes + specs (with the tread close-up alongside when one exists) */}
       <Section tone="white" id="sizes" aria-labelledby="sizes-heading">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col gap-5 lg:col-span-4">
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Tread pattern</h2>
-            <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:aspect-[3/4] rounded-xl border border-grey-200 bg-grey-100">
-              {product.images.tread ? (
+          {product.images.tread && (
+            <div className="flex flex-col gap-5 lg:col-span-4">
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Tread pattern</h2>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-grey-200 bg-grey-100 sm:aspect-[16/9] lg:aspect-[3/4]">
                 <Image
                   src={product.images.tread.src}
                   alt={product.images.tread.alt}
@@ -174,32 +173,39 @@ export default async function TyreDetailPage({ params }: Props) {
                   sizes="(min-width: 1024px) 380px, 100vw"
                   className="object-cover"
                 />
-              ) : (
-                <TyrePlaceholder label="Tread image pending" />
-              )}
+              </div>
             </div>
+          )}
+
+          <div
+            className={`flex flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-7"}`}
+          >
+            <h2 id="sizes-heading" className="font-heading text-2xl font-bold tracking-tight text-ink">
+              Available sizes
+            </h2>
+            {product.sizes.length > 0 ? (
+              <SpecTable caption={`${product.name} available sizes`} columns={sizeColumns} rows={product.sizes} />
+            ) : (
+              <PendingData>Contact us for the current size list.</PendingData>
+            )}
+            <p className="text-sm text-grey-600">
+              Need a size that isn&apos;t listed?{" "}
+              <a href={enquiryHref} className="font-semibold text-accent-blue hover:text-accent-blue-dark">
+                Send us an enquiry
+              </a>
+              .
+            </p>
           </div>
 
-          <div className="flex flex-col gap-12 lg:col-span-8">
-            <div className="flex flex-col gap-5">
-              <h2 id="sizes-heading" className="font-heading text-2xl font-bold tracking-tight text-ink">
-                Available sizes
-              </h2>
-              {product.sizes.length > 0 ? (
-                <SpecTable caption={`${product.name} available sizes`} columns={sizeColumns} rows={product.sizes} />
-              ) : (
-                <PendingData>Size list pending — sizes, load indexes and speed ratings will be published once verified.</PendingData>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-5">
-              <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Technical specifications</h2>
-              {product.specs.length > 0 ? (
-                <SpecList rows={product.specs} />
-              ) : (
-                <PendingData>Technical specifications pending verified product data.</PendingData>
-              )}
-            </div>
+          <div
+            className={`flex flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-5"}`}
+          >
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Technical specifications</h2>
+            {product.specs.length > 0 ? (
+              <SpecList rows={product.specs} />
+            ) : (
+              <PendingData>Contact us for full technical specifications.</PendingData>
+            )}
           </div>
         </div>
       </Section>

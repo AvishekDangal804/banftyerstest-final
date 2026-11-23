@@ -33,6 +33,7 @@ export default function Home() {
   const featured = getFeaturedTyres(3);
   const tyres = getTyres();
   const countWord = NUMBER_WORDS[tyres.length] ?? String(tyres.length);
+  const sizeCount = tyres.reduce((sum, p) => sum + p.sizes.length, 0);
 
   const slides = heroSlides.map((slide) => ({
     ...slide,
@@ -72,16 +73,36 @@ export default function Home() {
 
       {/* C. Introduction */}
       <Section tone="white" aria-labelledby="intro-heading">
-        <div className="grid gap-10 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-5">
+        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
+          <figure className="relative order-2 aspect-[4/5] overflow-hidden rounded-xl bg-grey-100 shadow-[0_30px_60px_-30px_rgba(8,22,39,0.45)] md:order-1 md:col-span-5">
+            <Image
+              src={intro.image.src}
+              alt={intro.image.alt}
+              fill
+              sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </figure>
+          <div className="order-1 flex flex-col gap-6 md:order-2 md:col-span-7">
             <SectionHeading id="intro-heading" eyebrow={intro.eyebrow} heading={intro.heading} />
-          </div>
-          <div className="flex flex-col gap-5 text-base leading-relaxed text-grey-600 md:col-span-7 md:pt-10 md:text-lg">
-            {intro.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <p className="pending text-sm md:text-base">{intro.pending}</p>
-            <Button href="/about" variant="link" className="mt-2">
+            <div className="flex flex-col gap-5 text-base leading-relaxed text-grey-600 md:text-lg">
+              {intro.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <dl className="grid grid-cols-3 gap-4 border-y border-grey-200 py-6">
+              {[
+                { value: tyres.length, label: "Tyre models" },
+                { value: ranges.length, label: "Product ranges" },
+                { value: sizeCount, label: "Sizes available" },
+              ].map((stat) => (
+                <div key={stat.label} className="flex flex-col gap-1">
+                  <dt className="order-2 text-xs font-semibold uppercase tracking-[0.14em] text-grey-400">{stat.label}</dt>
+                  <dd className="order-1 font-display text-4xl font-extrabold text-ink md:text-5xl">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Button href="/about" variant="link">
               More about BANFF
             </Button>
           </div>
@@ -164,8 +185,8 @@ export default function Home() {
         <SectionHeading
           id="why-heading"
           eyebrow={whyBanff.eyebrow}
-          heading={<span className="pending">{whyBanff.heading}</span>}
-          description={<span className="pending">{whyBanff.description}</span>}
+          heading={whyBanff.heading}
+          description={whyBanff.description}
         />
         <div className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {whyBanff.points.map((point, i) => (

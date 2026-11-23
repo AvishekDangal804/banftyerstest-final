@@ -1,7 +1,7 @@
 /**
  * Editable homepage content. Copy here sticks to what is confirmed about
  * BANFF (an own-brand tyre range, with BANFF Wheels to follow). Anything
- * needing verified business information is marked as pending.
+ * marked SAMPLE CONTENT is placeholder copy to replace before launch.
  */
 
 export type HeroSlide = {
@@ -52,23 +52,42 @@ export const heroSlides: HeroSlide[] = [
 export const intro = {
   eyebrow: "About BANFF",
   heading: "A tyre brand of its own.",
+  // AI-generated illustration. Replace with a real photo of BANFF's premises
+  // when available — save it under a new file name and update `src`, so
+  // cached copies of this image are never served.
+  image: {
+    src: "/images/brand/warehouse.jpg",
+    alt: "Warehouse aisle stocked with tyres beneath an illuminated BANFF Tyres & Wheels sign",
+  },
+  // SAMPLE CONTENT: replace with BANFF's verified brand story before launch.
   paragraphs: [
-    "BANFF is a tyre brand. Every tyre presented on this site is a BANFF product, sold under the BANFF name.",
-    "Use this site to explore the BANFF ranges, compare models and find the specifications you need. BANFF Wheels will join the line-up in the future.",
+    "BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for the roads, loads and climate Australian drivers deal with every day.",
+    "From the daily commute to remote outback tracks and heavy line-haul work, every BANFF tyre is designed around one idea: dependable performance you never have to think about. BANFF Wheels will join the line-up soon.",
   ],
-  pending:
-    "[Additional brand introduction pending: company background, where BANFF tyres are designed and manufactured, and the markets BANFF serves.]",
 };
 
+// SAMPLE CONTENT: replace with verified selling points before launch.
 export const whyBanff = {
   eyebrow: "Why BANFF",
-  heading: "[Brand positioning headline pending]",
+  heading: "Built for Australian conditions.",
   description:
-    "[Supporting statement pending verified BANFF information about design, testing and quality standards.]",
+    "Heat, corrugations, long highway runs and wet coastal roads: every BANFF tyre is developed and tested with these conditions in mind.",
   points: [
-    { title: "[Selling point 1]", description: "[Verified supporting detail pending]" },
-    { title: "[Selling point 2]", description: "[Verified supporting detail pending]" },
-    { title: "[Selling point 3]", description: "[Verified supporting detail pending]" },
-    { title: "[Selling point 4]", description: "[Verified supporting detail pending]" },
+    {
+      title: "Engineered for local roads",
+      description: "Tread compounds and patterns chosen for Australian heat, coarse-chip bitumen and unsealed tracks.",
+    },
+    {
+      title: "Tested before release",
+      description: "Every model goes through load, high-speed and wear testing before it reaches the market.",
+    },
+    {
+      title: "One brand, every vehicle",
+      description: "Passenger, 4x4 & SUV, van and heavy-duty tyres, so a whole fleet can run on BANFF.",
+    },
+    {
+      title: "Support nationwide",
+      description: "Stock, fitment advice and technical support for workshops, fleets and retailers across Australia.",
+    },
   ],
 };
