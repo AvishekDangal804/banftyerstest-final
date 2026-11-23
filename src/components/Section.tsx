@@ -1,12 +1,11 @@
 import { ReactNode } from "react";
 import Container from "./Container";
 
-export type Tone = "white" | "grey" | "cream" | "navy" | "charcoal";
+export type Tone = "white" | "grey" | "navy" | "charcoal";
 
 const toneClasses: Record<Tone, string> = {
   white: "bg-white text-ink",
   grey: "bg-grey-50 text-ink",
-  cream: "texture-cream text-ink",
   navy: "bg-navy-900 text-white",
   charcoal: "bg-charcoal-900 text-white",
 };
