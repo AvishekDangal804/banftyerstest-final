@@ -76,8 +76,8 @@ export default function AboutPage() {
           </div>
           <figure className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6">
             <Image
-              src="/images/hero/hero-ute.jpg"
-              alt="Dark grey dual-cab 4x4 ute on all-terrain tyres in a dark studio"
+              src="/images/about/workshop.jpg"
+              alt="Stack of four BANFF tyres in a clean workshop with an SUV on a lift behind"
               fill
               sizes="(min-width: 1024px) 600px, 100vw"
               className="object-cover"

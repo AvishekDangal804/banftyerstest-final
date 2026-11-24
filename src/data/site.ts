@@ -19,10 +19,10 @@ export const site = {
   footerBlurb:
     "BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for Australian roads, with BANFF Wheels coming soon.",
   ogImage: {
-    src: "/images/hero-fleet.jpg",
-    width: 2000,
-    height: 1116,
-    alt: "Four 4x4 vehicles in BANFF livery fitted with BANFF tyres",
+    src: "/images/social/og-banff.jpg",
+    width: 1200,
+    height: 630,
+    alt: "BANFF Tyres & Wheels logo beside a line-up of BANFF tyres",
   },
   contact: {
     email: "sales@banfftyres.com.au" as string | null,

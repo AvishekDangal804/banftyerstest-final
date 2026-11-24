@@ -171,8 +171,14 @@ export const products: Product[] = [
       ALL_SEASON,
     ],
     image: {
-      file: "/images/products/road-ht.jpg",
-      alt: "BANFF Road-H/T highway-terrain tyre on a grey alloy wheel",
+      file: "/images/products/road-ht-banff.jpg",
+      alt: "BANFF Road-H/T highway-terrain tyre with BANFF sidewall lettering on a graphite five-spoke alloy wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/road-ht-tread.jpg",
+      alt: "Close-up of the BANFF Road-H/T highway tread pattern",
       width: 1200,
       height: 896,
     },
@@ -452,6 +458,12 @@ export const products: Product[] = [
       { label: "Rim diameters", value: "18–20 in" },
       { label: "Season", value: "Summer" },
     ],
+    image: {
+      file: "/images/products/sport-uhp.jpg",
+      alt: "BANFF Sport-UHP low-profile performance tyre with BANFF sidewall lettering on a gloss black alloy wheel",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "van-commercial",
@@ -487,10 +499,10 @@ export const products: Product[] = [
       ALL_SEASON,
     ],
     image: {
-      file: "van-commercial.jpg",
-      alt: "BANFF Van-Commercial tyre on a steel wheel",
-      width: 676,
-      height: 444,
+      file: "/images/products/van-commercial.jpg",
+      alt: "BANFF Van-Commercial tyre with BANFF sidewall lettering on a silver steel wheel",
+      width: 1200,
+      height: 896,
     },
   }),
   model({

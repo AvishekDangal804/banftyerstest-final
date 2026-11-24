@@ -67,15 +67,20 @@ product data, so it updates when real sizes are added.
 
 ## 6. Images
 
-See `docs/IMAGE-PROMPTS.md`. Still on older or low-quality images:
+Every tyre model now has a studio photo. Prompts for anything still to do are in `docs/IMAGE-PROMPTS.md`.
 
-- [ ] Product photos: Touring L/S, Van-Commercial, Super-Single
-- [ ] Tread close-ups for all 7 models (the tread block appears automatically once added)
-- [ ] Wheels page header (old Bronco crop)
-- [ ] Social share image (old fleet photo with real car brands)
-- [ ] **The warehouse image is AI-generated.** Replace it with a real photo of
-      BANFF's premises, or remove it, before launch. Save the new file under a
-      new name and update the path, so cached copies of the old image aren't served.
+- [ ] Passenger & Touring range card: still a crop of the hero tyre line-up.
+      (A generated sedan image was not used because it was clearly a Tesla Model S.)
+- [ ] Commercial range card: still a crop of the hero tyre line-up
+- [ ] Tread close-ups: only Road-H/T and X-Terrain have one (X-Terrain's is on
+      a dark background; a white-background version would match better)
+- [ ] Mud-MT and X-Terrain photos without BANFF lettering: improved versions
+      were generated but never received as files
+- [ ] Hero ute and mud-tyre images are 1408px; upscale 2x for sharper display
+- [ ] **AI-generated scenes must be checked or replaced before launch:** the
+      warehouse, the workshop (the SUV resembles a Porsche Cayenne) and the
+      outback ute (resembles a Ford Ranger). Use real photos where possible.
+      Save replacements under new file names so cached copies aren't served.
 
 ## 7. Before launch (technical)
 

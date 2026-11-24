@@ -27,7 +27,7 @@ export default function WheelsPage() {
         eyebrow="BANFF Wheels"
         title={wheels.length ? "BANFF Wheels" : "Coming soon"}
         description="BANFF Wheels is in development. Details on the range will be published here once available."
-        image={{ src: "/images/fleet-bronco.jpg", alt: "Orange 4x4 in BANFF livery", position: "40% 75%" }}
+        image={{ src: "/images/wheels/teaser.jpg", alt: "Alloy wheel in shadow, lit by a thin blue rim light", position: "80% 50%", full: true }}
       >
         <div className="mt-4 flex flex-wrap gap-3">
           <Button href="/tyres">Explore BANFF tyres</Button>
