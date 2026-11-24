@@ -11,13 +11,21 @@ type PageHeroProps = {
   children?: ReactNode;
   /** Content rendered above the eyebrow, e.g. breadcrumbs. */
   top?: ReactNode;
+  /** Shorter header for utility pages (e.g. Contact) so content shows sooner. */
+  compact?: boolean;
 };
 
 /** Shared hero for inner pages: cinematic image band with HTML copy overlay. */
-export default function PageHero({ eyebrow, title, description, image, children, top }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, description, image, children, top, compact = false }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 pb-12 pt-[calc(var(--spacing-header)+2.5rem)] md:pb-14 md:pt-[calc(var(--spacing-header)+3.5rem)] lg:pb-16">
-      {image ? (
+    <section
+      className={`relative isolate overflow-hidden bg-navy-950 ${
+        compact
+          ? "pb-8 pt-[calc(var(--spacing-header)+1.5rem)] md:pb-10 md:pt-[calc(var(--spacing-header)+2rem)]"
+          : "pb-12 pt-[calc(var(--spacing-header)+2.5rem)] md:pb-14 md:pt-[calc(var(--spacing-header)+3.5rem)] lg:pb-16"
+      }`}
+    >
+      {image && (
         <>
           <Image
             src={image.src}
@@ -38,14 +46,16 @@ export default function PageHero({ eyebrow, title, description, image, children,
           />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/70 to-transparent" />
         </>
-      ) : (
-        <div aria-hidden className="absolute -right-1/4 top-2/3 -z-10 h-px w-[150%] -rotate-6 bg-brand-swoosh opacity-40" />
       )}
       <Container>
         {top && <div className="mb-8">{top}</div>}
         <div className="flex max-w-3xl flex-col gap-5">
           <Eyebrow surface="dark">{eyebrow}</Eyebrow>
-          <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-white text-balance md:text-5xl lg:text-6xl">
+          <h1
+            className={`font-heading font-bold leading-[1.08] tracking-tight text-white text-balance ${
+              compact ? "text-4xl md:text-5xl" : "text-4xl md:text-5xl lg:text-6xl"
+            }`}
+          >
             {title}
           </h1>
           {description && (

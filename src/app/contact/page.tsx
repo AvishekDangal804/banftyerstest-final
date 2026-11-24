@@ -26,6 +26,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        compact
         eyebrow="Contact"
         title="Get in touch"
         description="Have a question about a BANFF tyre or the brand? Send us an enquiry using the form below."

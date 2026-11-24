@@ -100,7 +100,20 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="white" aria-labelledby="identity-heading">
+      <Section tone="white" aria-labelledby="values-heading">
+        <SectionHeading
+          id="values-heading"
+          eyebrow="What we stand for"
+          heading="The BANFF values."
+        />
+        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((value, i) => (
+            <FeatureBlock key={value.title} index={i} title={value.title} description={value.description} />
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="grey" aria-labelledby="identity-heading">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="order-2 flex items-center justify-center rounded-xl bg-navy-950 p-10 md:p-16 lg:order-1 lg:col-span-6">
             <Image
@@ -119,20 +132,6 @@ export default function AboutPage() {
               and bright blue. The same identity appears on BANFF vehicles and on the sidewall of BANFF tyres.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section tone="charcoal" aria-labelledby="values-heading">
-        <SectionHeading
-          id="values-heading"
-          surface="dark"
-          eyebrow="What we stand for"
-          heading="The BANFF values."
-        />
-        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((value, i) => (
-            <FeatureBlock key={value.title} index={i} surface="dark" title={value.title} description={value.description} />
-          ))}
         </div>
       </Section>
     </>
