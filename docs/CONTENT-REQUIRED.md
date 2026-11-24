@@ -69,9 +69,6 @@ product data, so it updates when real sizes are added.
 
 Every tyre model now has a studio photo. Prompts for anything still to do are in `docs/IMAGE-PROMPTS.md`.
 
-- [ ] Passenger & Touring range card: still a crop of the hero tyre line-up.
-      (A generated sedan image was not used because it was clearly a Tesla Model S.)
-- [ ] Commercial range card: still a crop of the hero tyre line-up
 - [ ] Tread close-ups: only Road-H/T and X-Terrain have one (X-Terrain's is on
       a dark background; a white-background version would match better)
 - [ ] Mud-MT and X-Terrain photos without BANFF lettering: improved versions
