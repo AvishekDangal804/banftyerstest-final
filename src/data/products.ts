@@ -64,22 +64,27 @@ export type Product = {
   placeholder?: boolean;
 };
 
+type ImageInput = { file: string; alt: string; width: number; height: number };
+
 type ModelInput = Omit<Product, "kind" | "images"> & {
   /** File name in /images/tyres, or an absolute path such as /images/products/x.jpg. */
-  image: { file: string; alt: string; width: number; height: number };
+  image: ImageInput;
+  /** Optional tread close-up; the detail page shows a tread block when present. */
+  tread?: ImageInput;
 };
 
-function model({ image, ...rest }: ModelInput): Product {
+const toImage = ({ file, ...rest }: ImageInput): ProductImage => ({
+  src: file.startsWith("/") ? file : `/images/tyres/${file}`,
+  ...rest,
+});
+
+function model({ image, tread, ...rest }: ModelInput): Product {
   return {
     ...rest,
     kind: "tyre",
     images: {
-      main: {
-        src: image.file.startsWith("/") ? image.file : `/images/tyres/${image.file}`,
-        alt: image.alt,
-        width: image.width,
-        height: image.height,
-      },
+      main: toImage(image),
+      ...(tread ? { tread: toImage(tread) } : {}),
     },
   };
 }
@@ -244,6 +249,12 @@ export const products: Product[] = [
     image: {
       file: "/images/products/x-terrain.jpg",
       alt: "BANFF X-Terrain off-road tyre on a bronze alloy wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/x-terrain-tread.jpg",
+      alt: "Close-up of the BANFF X-Terrain hybrid off-road tread pattern",
       width: 1200,
       height: 896,
     },

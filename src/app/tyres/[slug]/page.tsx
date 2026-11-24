@@ -163,7 +163,7 @@ export default async function TyreDetailPage({ params }: Props) {
       <Section tone="white" id="sizes" aria-labelledby="sizes-heading">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {product.images.tread && (
-            <div className="flex flex-col gap-5 lg:col-span-4">
+            <div className="flex flex-col gap-5 lg:col-span-4 lg:row-span-2">
               <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Tread pattern</h2>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-grey-200 bg-grey-100 sm:aspect-[16/9] lg:aspect-[3/4]">
                 <Image
