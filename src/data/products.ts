@@ -320,6 +320,12 @@ export const products: Product[] = [
       width: 1200,
       height: 896,
     },
+    tread: {
+      file: "/images/products/urban-suv-tread.jpg",
+      alt: "Close-up of the BANFF Urban-SUV touring tread pattern",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "sand-trek",
@@ -355,6 +361,12 @@ export const products: Product[] = [
     image: {
       file: "/images/products/sand-trek.jpg",
       alt: "BANFF Sand-Trek paddle-tread sand tyre with BANFF sidewall lettering on a white wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/sand-trek-tread.jpg",
+      alt: "Close-up of the BANFF Sand-Trek paddle tread",
       width: 1200,
       height: 896,
     },
@@ -395,6 +407,12 @@ export const products: Product[] = [
     image: {
       file: "/images/products/touring-ls.jpg",
       alt: "BANFF Touring L/S luxury sport tyre with BANFF sidewall lettering on a silver multi-spoke alloy wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/touring-ls-tread.jpg",
+      alt: "Close-up of the BANFF Touring L/S asymmetric touring tread pattern",
       width: 1200,
       height: 896,
     },
@@ -571,6 +589,12 @@ export const products: Product[] = [
       width: 1200,
       height: 896,
     },
+    tread: {
+      file: "/images/products/super-single-tread.jpg",
+      alt: "Close-up of the BANFF Super-Single straight-rib tread pattern",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "drive-hd",
@@ -616,5 +640,11 @@ export const products: Product[] = [
         height: 896,
       },
     ],
+    tread: {
+      file: "/images/products/drive-hd-tread.jpg",
+      alt: "Close-up of the BANFF Drive-HD heavy-duty drive tread pattern",
+      width: 1200,
+      height: 896,
+    },
   }),
 ];
