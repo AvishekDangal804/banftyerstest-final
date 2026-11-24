@@ -93,7 +93,7 @@ export default function AboutPage() {
           heading="Experience behind every tyre."
           description="A focused Australian team, a complete range and a quality process that checks every batch."
         />
-        <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">
+        <div className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-3">
           {facts.map((fact, i) => (
             <FeatureBlock key={fact.title} index={i} title={fact.title} description={fact.description} />
           ))}
@@ -106,7 +106,7 @@ export default function AboutPage() {
           eyebrow="What we stand for"
           heading="The BANFF values."
         />
-        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value, i) => (
             <FeatureBlock key={value.title} index={i} title={value.title} description={value.description} />
           ))}

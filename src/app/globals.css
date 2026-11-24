@@ -30,9 +30,9 @@
 
   --container-content: 1280px;
 
-  --spacing-section: 4.5rem;
-  --spacing-section-tablet: 4rem;
-  --spacing-section-mobile: 3rem;
+  --spacing-section: 2.5rem;
+  --spacing-section-tablet: 2.25rem;
+  --spacing-section-mobile: 2rem;
   --spacing-header: 5rem;
 
   --background-image-brand-swoosh: linear-gradient(90deg, #2bae4d 0%, #1e8fdb 100%);

@@ -37,18 +37,18 @@ export default function StepCards({ steps }: { steps: Step[] }) {
   const progress = ((active + 1) / count) * 100;
 
   return (
-    <div className="mt-8">
+    <div className="mt-6">
       <p className="text-sm text-grey-400">The points play through automatically. Hover or focus any point to hold it.</p>
 
       {/* Progress track */}
-      <div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-grey-200" aria-hidden>
+      <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-grey-200" aria-hidden>
         <div
           className="h-full rounded-full bg-brand-swoosh transition-[width] duration-700 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => {
           const state = i < active ? "done" : i === active ? "active" : "upcoming";
           const number = String(i + 1).padStart(2, "0");
