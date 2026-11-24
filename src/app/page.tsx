@@ -70,42 +70,54 @@ export default function Home() {
       />
       <HeroInfoBar items={infoItems} />
 
-      {/* C. Introduction */}
+      {/* C. Introduction: wide image banner with a slim stats row */}
       <Section tone="white" aria-labelledby="intro-heading">
-        <div className="grid items-center gap-10 md:grid-cols-12 md:gap-12 lg:gap-16">
-          <figure className="relative order-2 aspect-[4/5] overflow-hidden rounded-xl bg-grey-100 shadow-[0_30px_60px_-30px_rgba(8,22,39,0.45)] md:order-1 md:col-span-5">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-navy-950">
+          {/* Image: fills the right of the banner on desktop, sits on top on mobile */}
+          <div className="relative aspect-[16/9] w-full md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[68%]">
             <Image
               src={intro.image.src}
               alt={intro.image.alt}
               fill
-              sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1280px) 880px, (min-width: 768px) 68vw, 100vw"
+              className="object-cover saturate-[.7]"
+              style={{ objectPosition: intro.image.position }}
             />
-          </figure>
-          <div className="order-1 flex flex-col gap-6 md:order-2 md:col-span-7">
-            <SectionHeading id="intro-heading" eyebrow={intro.eyebrow} heading={intro.heading} />
-            <div className="flex flex-col gap-5 text-base leading-relaxed text-grey-600 md:text-lg">
-              {intro.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+            {/* Fade into the navy text panel (bottom on mobile, left on desktop) */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent md:bg-gradient-to-r md:from-navy-950 md:via-navy-950/55 md:to-navy-950/10"
+            />
+          </div>
+
+          <div className="relative flex max-w-xl flex-col gap-5 px-6 pb-8 pt-2 md:min-h-[420px] md:justify-center md:px-12 md:py-14 lg:px-14">
+            <SectionHeading id="intro-heading" surface="dark" eyebrow={intro.eyebrow} heading={intro.heading} />
+            <p className="text-base leading-relaxed text-white/75 md:text-lg">{intro.paragraphs[0]}</p>
+          </div>
+        </div>
+
+        <dl className="mt-6 grid grid-cols-2 overflow-hidden rounded-2xl border border-grey-200 md:grid-cols-4">
+          {[
+            { value: tyres.length, label: "Tyre models" },
+            { value: ranges.length, label: "Product ranges" },
+            { value: sizeCount, label: "Sizes available" },
+          ].map((stat, i) => (
+            <div
+              key={stat.label}
+              className={`flex flex-col gap-1 px-6 py-5 ${i % 2 === 1 ? "border-l border-grey-200" : ""} ${
+                i === 2 ? "border-t border-grey-200 md:border-l md:border-t-0" : ""
+              }`}
+            >
+              <dt className="order-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-grey-400">{stat.label}</dt>
+              <dd className="order-1 font-display text-3xl font-extrabold text-ink">{stat.value}</dd>
             </div>
-            <dl className="grid grid-cols-3 gap-4 border-y border-grey-200 py-6">
-              {[
-                { value: tyres.length, label: "Tyre models" },
-                { value: ranges.length, label: "Product ranges" },
-                { value: sizeCount, label: "Sizes available" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex flex-col gap-1">
-                  <dt className="order-2 text-xs font-semibold uppercase tracking-[0.14em] text-grey-400">{stat.label}</dt>
-                  <dd className="order-1 font-display text-4xl font-extrabold text-ink md:text-5xl">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
+          ))}
+          <div className="flex items-center border-l border-t border-grey-200 px-6 py-5 md:border-t-0">
             <Button href="/about" variant="link">
               More about BANFF
             </Button>
           </div>
-        </div>
+        </dl>
       </Section>
 
       {/* D. Explore ranges */}

@@ -58,6 +58,8 @@ export const intro = {
   image: {
     src: "/images/brand/warehouse.jpg",
     alt: "Warehouse aisle stocked with tyres beneath an illuminated BANFF Tyres & Wheels sign",
+    /** Crop for the wide banner: centres on the sign and aisle. */
+    position: "50% 30%",
   },
   // SAMPLE CONTENT: replace with BANFF's verified brand story before launch.
   paragraphs: [
