@@ -136,6 +136,12 @@ export const products: Product[] = [
       height: 1086,
     },
     featured: true,
+    tread: {
+      file: "/images/products/trail-at-tread.jpg",
+      alt: "Close-up of the BANFF Trail-A/T all-terrain tread pattern",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "road-ht",
@@ -218,8 +224,14 @@ export const products: Product[] = [
       ALL_SEASON,
     ],
     image: {
-      file: "/images/products/mud-mt.jpg",
-      alt: "BANFF Mud-MT mud-terrain tyre on a black beadlock-style wheel",
+      file: "/images/products/mud-mt-banff.jpg",
+      alt: "BANFF Mud-MT mud-terrain tyre with BANFF sidewall lettering on a black beadlock-style wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/mud-mt-tread.jpg",
+      alt: "Close-up of the BANFF Mud-MT mud-terrain tread pattern",
       width: 1200,
       height: 896,
     },
@@ -257,13 +269,13 @@ export const products: Product[] = [
       ALL_SEASON,
     ],
     image: {
-      file: "/images/products/x-terrain.jpg",
-      alt: "BANFF X-Terrain off-road tyre on a bronze alloy wheel",
+      file: "/images/products/x-terrain-banff.jpg",
+      alt: "BANFF X-Terrain off-road tyre with BANFF sidewall lettering on a bronze alloy wheel",
       width: 1200,
       height: 896,
     },
     tread: {
-      file: "/images/products/x-terrain-tread.jpg",
+      file: "/images/products/x-terrain-tread-white.jpg",
       alt: "Close-up of the BANFF X-Terrain hybrid off-road tread pattern",
       width: 1200,
       height: 896,
@@ -425,6 +437,12 @@ export const products: Product[] = [
       width: 1200,
       height: 896,
     },
+    tread: {
+      file: "/images/products/eco-drive-tread.jpg",
+      alt: "Close-up of the BANFF Eco-Drive economy tread pattern",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "sport-uhp",
@@ -461,6 +479,12 @@ export const products: Product[] = [
     image: {
       file: "/images/products/sport-uhp.jpg",
       alt: "BANFF Sport-UHP low-profile performance tyre with BANFF sidewall lettering on a gloss black alloy wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/sport-uhp-tread.jpg",
+      alt: "Close-up of the BANFF Sport-UHP performance tread pattern",
       width: 1200,
       height: 896,
     },
@@ -501,6 +525,12 @@ export const products: Product[] = [
     image: {
       file: "/images/products/van-commercial.jpg",
       alt: "BANFF Van-Commercial tyre with BANFF sidewall lettering on a silver steel wheel",
+      width: 1200,
+      height: 896,
+    },
+    tread: {
+      file: "/images/products/van-commercial-tread.jpg",
+      alt: "Close-up of the BANFF Van-Commercial rib tread pattern",
       width: 1200,
       height: 896,
     },
