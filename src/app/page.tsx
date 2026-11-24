@@ -86,8 +86,10 @@ export default function Home() {
             {/* Fade into the navy text panel (bottom on mobile, left on desktop) */}
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent md:bg-gradient-to-r md:from-navy-950 md:via-navy-950/55 md:to-navy-950/10"
+              className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent md:bg-gradient-to-r md:from-navy-950 md:from-10% md:via-navy-950/55 md:to-navy-950/10"
             />
+            {/* Solid strip over the image's left edge so no seam shows against the panel */}
+            <div aria-hidden className="absolute inset-y-0 -left-px hidden w-8 bg-navy-950 md:block" />
           </div>
 
           <div className="relative flex max-w-xl flex-col gap-5 px-6 pb-8 pt-2 md:min-h-[420px] md:justify-center md:px-12 md:py-14 lg:px-14">

@@ -56,10 +56,10 @@ export const intro = {
   // when available — save it under a new file name and update `src`, so
   // cached copies of this image are never served.
   image: {
-    src: "/images/brand/warehouse.jpg",
-    alt: "Warehouse aisle stocked with tyres beneath an illuminated BANFF Tyres & Wheels sign",
-    /** Crop for the wide banner: centres on the sign and aisle. */
-    position: "50% 30%",
+    src: "/images/about/workshop.jpg",
+    alt: "Stack of four BANFF tyres in a clean workshop",
+    /** Crop for the wide banner: centres on the tyre stack. */
+    position: "50% 62%",
   },
   // SAMPLE CONTENT: replace with BANFF's verified brand story before launch.
   paragraphs: [
