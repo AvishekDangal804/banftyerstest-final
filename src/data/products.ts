@@ -283,10 +283,10 @@ export const products: Product[] = [
       ALL_SEASON,
     ],
     image: {
-      file: "touring-ls.jpg",
-      alt: "BANFF Touring L/S luxury sport tyre on an alloy wheel",
-      width: 672,
-      height: 444,
+      file: "/images/products/touring-ls.jpg",
+      alt: "BANFF Touring L/S luxury sport tyre with BANFF sidewall lettering on a silver multi-spoke alloy wheel",
+      width: 1200,
+      height: 896,
     },
   }),
   model({
@@ -360,10 +360,10 @@ export const products: Product[] = [
       { label: "Retreadable", value: "Yes" },
     ],
     image: {
-      file: "super-single.jpg",
-      alt: "Heavy-duty BANFF Super-Single tyre",
-      width: 676,
-      height: 444,
+      file: "/images/products/super-single.jpg",
+      alt: "BANFF Super-Single wide-base truck tyre with BANFF sidewall lettering on a polished aluminium wheel",
+      width: 1200,
+      height: 896,
     },
   }),
 ];
