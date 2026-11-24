@@ -105,7 +105,7 @@ export default async function TyreDetailPage({ params }: Props) {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-[calc(var(--spacing-header)+1.5rem)]">
-              <ProductGallery images={gallery} productName={product.name} />
+              <ProductGallery images={gallery} />
             </div>
           </div>
           <div className="flex flex-col gap-10 lg:col-span-6">

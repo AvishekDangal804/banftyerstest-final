@@ -67,8 +67,9 @@ export type Product = {
 type ImageInput = { file: string; alt: string; width: number; height: number };
 
 type ModelInput = Omit<Product, "kind" | "images"> & {
-  /** File name in /images/tyres, or an absolute path such as /images/products/x.jpg. */
-  image: ImageInput;
+  /** File name in /images/tyres, or an absolute path such as /images/products/x.jpg.
+   *  Optional: without it, cards and detail pages show a neutral tyre graphic. */
+  image?: ImageInput;
   /** Optional tread close-up; the detail page shows a tread block when present. */
   tread?: ImageInput;
 };
@@ -83,7 +84,7 @@ function model({ image, tread, ...rest }: ModelInput): Product {
     ...rest,
     kind: "tyre",
     images: {
-      main: toImage(image),
+      ...(image ? { main: toImage(image) } : {}),
       ...(tread ? { tread: toImage(tread) } : {}),
     },
   };
@@ -261,6 +262,71 @@ export const products: Product[] = [
     featured: true,
   }),
   model({
+    slug: "urban-suv",
+    range: "4x4-suv",
+    name: "BANFF Urban-SUV",
+    summary: "Comfort-focused tyre for compact SUVs and crossovers that live in the city.",
+    overview: [
+      "The BANFF Urban-SUV is tuned for crossovers and compact SUVs that rarely leave the bitumen. It delivers a quiet, car-like ride with responsive steering for the school run, the commute and the weekend getaway.",
+      "A silica-rich compound and closed shoulder design improve wet braking and reduce road noise, while a stiffer casing supports the extra weight of an SUV.",
+    ],
+    application: "Urban SUV: 100% on-road",
+    vehicleTypes: ["Compact SUV", "Crossover"],
+    features: [
+      { title: "Closed shoulder design", description: "Reduces road noise and improves cornering stability." },
+      { title: "Silica-rich compound", description: "Shorter wet braking distances and lower rolling resistance." },
+      { title: "SUV-rated casing", description: "Supports heavier SUV loads without compromising comfort." },
+      { title: "Even-wear profile", description: "A rounded footprint spreads load for longer, more even wear." },
+    ],
+    sizes: [
+      { size: "215/60R17", loadIndex: "96", speedRating: "H", construction: "SL" },
+      { size: "225/65R17", loadIndex: "102", speedRating: "H", construction: "SL" },
+      { size: "235/55R18", loadIndex: "100", speedRating: "V", construction: "SL" },
+      { size: "235/60R18", loadIndex: "107", speedRating: "V", construction: "XL" },
+      { size: "255/55R19", loadIndex: "111", speedRating: "V", construction: "XL" },
+    ],
+    specs: [
+      { label: "Tyre type", value: "Urban SUV touring" },
+      { label: "Construction", value: "Steel-belted radial" },
+      { label: "Tread depth (new)", value: "8.5 mm" },
+      { label: "Tread pattern", value: "Asymmetric" },
+      { label: "Rim diameters", value: "17–19 in" },
+      ALL_SEASON,
+    ],
+  }),
+  model({
+    slug: "sand-trek",
+    range: "4x4-suv",
+    name: "BANFF Sand-Trek",
+    summary: "4x4 tyre for beach and sand driving, built to float on soft ground at low pressures.",
+    overview: [
+      "The BANFF Sand-Trek is made for beach runs, dune tracks and soft coastal sand. A flexible sidewall lets the tyre spread out when aired down, creating a longer footprint that floats instead of digging in.",
+      "Wide, shallow tread blocks keep traction on sand without throwing it up, and a cut-resistant compound handles the shells and rocks found on coastal tracks.",
+    ],
+    application: "Sand and beach: 50% on-road, 50% sand",
+    vehicleTypes: ["4x4", "Dual-cab ute"],
+    features: [
+      { title: "Flexible sidewall", description: "Lets the tyre spread out at low pressure for flotation on soft sand." },
+      { title: "Wide, shallow blocks", description: "Grip the surface of the sand rather than digging in." },
+      { title: "Cut-resistant compound", description: "Stands up to shells, rocks and debris on coastal tracks." },
+      { title: "Smooth highway manners", description: "Stays quiet and stable on the drive to and from the beach." },
+    ],
+    sizes: [
+      { size: "245/75R16", loadIndex: "111", speedRating: "S", construction: "SL" },
+      { size: "265/75R16", loadIndex: "116", speedRating: "S", construction: "SL" },
+      { size: "265/70R17", loadIndex: "115", speedRating: "S", construction: "SL" },
+      { size: "275/65R18", loadIndex: "116", speedRating: "S", construction: "SL" },
+    ],
+    specs: [
+      { label: "Tyre type", value: "Sand / beach 4x4" },
+      { label: "Construction", value: "Steel-belted radial, flexible sidewall" },
+      { label: "Tread depth (new)", value: "11 mm" },
+      { label: "Recommended use", value: "Low-pressure sand driving" },
+      { label: "Rim diameters", value: "16–18 in" },
+      ALL_SEASON,
+    ],
+  }),
+  model({
     slug: "touring-ls",
     range: "passenger-touring",
     name: "BANFF Touring L/S",
@@ -299,6 +365,72 @@ export const products: Product[] = [
       width: 1200,
       height: 896,
     },
+  }),
+  model({
+    slug: "eco-drive",
+    range: "passenger-touring",
+    name: "BANFF Eco-Drive",
+    summary: "Fuel-efficient everyday tyre for small and mid-size passenger cars.",
+    overview: [
+      "The BANFF Eco-Drive is designed to keep running costs low. A low-rolling-resistance compound helps save fuel, and a long-wearing tread keeps the tyre on the road for longer.",
+      "Optimised grooves and fine sipes maintain dependable grip and braking in the wet, so economy never comes at the expense of safety.",
+    ],
+    application: "Everyday economy touring",
+    vehicleTypes: ["Small cars", "Hatchbacks", "Sedans"],
+    features: [
+      { title: "Low rolling resistance", description: "A compound designed to reduce fuel use on every trip." },
+      { title: "Long-wearing tread", description: "Extra tread life for lower cost per kilometre." },
+      { title: "Wet-grip sipes", description: "Fine sipes improve braking and control on wet roads." },
+      { title: "Quiet ride", description: "Optimised pitch sequence keeps cabin noise down." },
+    ],
+    sizes: [
+      { size: "175/65R14", loadIndex: "82", speedRating: "T", construction: "SL" },
+      { size: "185/65R15", loadIndex: "88", speedRating: "H", construction: "SL" },
+      { size: "195/65R15", loadIndex: "91", speedRating: "H", construction: "SL" },
+      { size: "205/55R16", loadIndex: "91", speedRating: "V", construction: "SL" },
+      { size: "215/60R16", loadIndex: "95", speedRating: "V", construction: "SL" },
+    ],
+    specs: [
+      { label: "Tyre type", value: "Economy touring" },
+      { label: "Construction", value: "Steel-belted radial" },
+      { label: "Tread depth (new)", value: "8 mm" },
+      { label: "Tread pattern", value: "Symmetric" },
+      { label: "Rim diameters", value: "14–16 in" },
+      ALL_SEASON,
+    ],
+  }),
+  model({
+    slug: "sport-uhp",
+    range: "passenger-touring",
+    name: "BANFF Sport-UHP",
+    summary: "Ultra-high-performance tyre for sports sedans and performance cars.",
+    overview: [
+      "The BANFF Sport-UHP is built for drivers who want maximum grip and sharp, precise handling. A stiff, low-profile construction and a high-grip compound deliver confident cornering and braking at speed.",
+      "Wide outer shoulder blocks hold firm through corners, while deep circumferential grooves clear water to keep performance high in the wet.",
+    ],
+    application: "Ultra-high performance",
+    vehicleTypes: ["Performance cars", "Sports sedans"],
+    features: [
+      { title: "High-grip compound", description: "Maximises dry and wet grip for confident performance driving." },
+      { title: "Rigid outer shoulder", description: "Large shoulder blocks resist flex for precise cornering." },
+      { title: "Deep water channels", description: "Four wide grooves resist aquaplaning at high speed." },
+      { title: "Reinforced construction", description: "Low-profile casing gives immediate steering response." },
+    ],
+    sizes: [
+      { size: "225/40R18", loadIndex: "92", speedRating: "Y", construction: "XL" },
+      { size: "235/35R19", loadIndex: "91", speedRating: "Y", construction: "XL" },
+      { size: "255/35R19", loadIndex: "96", speedRating: "Y", construction: "XL" },
+      { size: "245/35R20", loadIndex: "95", speedRating: "Y", construction: "XL" },
+      { size: "275/35R20", loadIndex: "102", speedRating: "Y", construction: "XL" },
+    ],
+    specs: [
+      { label: "Tyre type", value: "Ultra-high performance" },
+      { label: "Construction", value: "Steel-belted radial, reinforced" },
+      { label: "Tread depth (new)", value: "7.5 mm" },
+      { label: "Tread pattern", value: "Asymmetric" },
+      { label: "Rim diameters", value: "18–20 in" },
+      { label: "Season", value: "Summer" },
+    ],
   }),
   model({
     slug: "van-commercial",
@@ -376,5 +508,36 @@ export const products: Product[] = [
       width: 1200,
       height: 896,
     },
+  }),
+  model({
+    slug: "drive-hd",
+    range: "commercial",
+    name: "BANFF Drive-HD",
+    summary: "Heavy-duty drive-axle tyre for trucks working regional and line-haul routes.",
+    overview: [
+      "The BANFF Drive-HD is built to put power down on heavy trucks. Deep, open shoulder blocks deliver traction on the drive axle, while a robust all-steel casing carries heavy loads mile after mile.",
+      "A deep tread and a casing designed to be retreaded give a long first life and strong value across the life of the tyre.",
+    ],
+    application: "Heavy duty: drive axle",
+    vehicleTypes: ["Heavy trucks", "Prime movers"],
+    features: [
+      { title: "Open shoulder blocks", description: "Deliver traction and grip on the drive axle in all weather." },
+      { title: "Deep tread", description: "Extra tread depth for a long first life on regional routes." },
+      { title: "All-steel casing", description: "Carries heavy axle loads over long distances." },
+      { title: "Retreadable", description: "The casing is designed to be retreaded, extending total tyre life." },
+    ],
+    sizes: [
+      { size: "11R22.5", loadIndex: "148/145", speedRating: "L", construction: "All-steel radial" },
+      { size: "295/80R22.5", loadIndex: "152/148", speedRating: "M", construction: "All-steel radial" },
+      { size: "315/80R22.5", loadIndex: "156/150", speedRating: "L", construction: "All-steel radial" },
+    ],
+    specs: [
+      { label: "Tyre type", value: "Heavy-duty drive" },
+      { label: "Construction", value: "All-steel radial" },
+      { label: "Tread depth (new)", value: "22 mm" },
+      { label: "Wheel position", value: "Drive axle" },
+      { label: "Rim diameter", value: "22.5 in" },
+      { label: "Retreadable", value: "Yes" },
+    ],
   }),
 ];

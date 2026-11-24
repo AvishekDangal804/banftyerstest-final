@@ -24,8 +24,15 @@ only logs enquiries. Connect an email provider and the receiving inbox before la
 
 ## 2. Product data: `src/data/products.ts`
 
-Real: model names, ranges and photos.
-Sample: everything else, for all 7 models:
+Real: the names and photos of the 7 models from the original product sheet
+(Trail-A/T, Road-H/T, Mud-MT, X-Terrain, Touring L/S, Van-Commercial, Super-Single).
+
+**Entirely sample: 5 extra models added to fill out the ranges:** Urban-SUV,
+Sand-Trek, Eco-Drive, Sport-UHP and Drive-HD. Their names, content and specs are
+invented. Rename them to real BANFF models, or delete them from
+`src/data/products.ts` before launch. They also have no photos yet.
+
+Sample for every model:
 
 - [ ] Summary and overview paragraphs
 - [ ] Application split (e.g. "60% on-road, 40% off-road") and vehicle types

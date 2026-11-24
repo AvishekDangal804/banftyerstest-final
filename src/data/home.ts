@@ -33,7 +33,7 @@ export const heroSlides: HeroSlide[] = [
     id: "4x4",
     titleLines: ["Highway to", "mud terrain"],
     description:
-      "Trail-A/T, Road-H/T, Mud-MT and X-Terrain: four tread types in the BANFF 4x4 & SUV range.",
+      "From Urban-SUV and Road-H/T to Trail-A/T, Mud-MT, X-Terrain and Sand-Trek: a BANFF tread for every 4x4 & SUV.",
     image: { src: "/images/hero/hero-mud.jpg", alt: "Mud-terrain tyre with mud flying off the tread" },
     position: "50% 50%",
     tone: "dark",
@@ -42,7 +42,7 @@ export const heroSlides: HeroSlide[] = [
     id: "commercial",
     titleLines: ["Touring to", "heavy duty"],
     description:
-      "From the Touring L/S for passenger cars to the BANFF Van-Commercial and the heavy-duty Super-Single.",
+      "From the Eco-Drive and Sport-UHP for passenger cars to the Van-Commercial, Super-Single and Drive-HD for commercial work.",
     image: { src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
     position: "50% 50%",
     tone: "dark",

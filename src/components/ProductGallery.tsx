@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { ProductImage } from "@/data/products";
 import TyrePlaceholder from "./TyrePlaceholder";
 
-export default function ProductGallery({ images, productName }: { images: ProductImage[]; productName: string }) {
+export default function ProductGallery({ images }: { images: ProductImage[] }) {
   const [active, setActive] = useState(0);
   const current = images[active];
 
@@ -22,7 +22,7 @@ export default function ProductGallery({ images, productName }: { images: Produc
             className={current.fit === "contain" ? "object-contain p-8 md:p-12" : "object-cover"}
           />
         ) : (
-          <TyrePlaceholder label={`${productName} — image pending`} />
+          <TyrePlaceholder label="Photo coming soon" />
         )}
       </div>
       {images.length > 1 && (

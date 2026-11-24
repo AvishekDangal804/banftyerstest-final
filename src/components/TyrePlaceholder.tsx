@@ -3,7 +3,7 @@
  * It is deliberately abstract so it is never mistaken for a real product image.
  */
 export default function TyrePlaceholder({
-  label = "Product image pending",
+  label = "Photo coming soon",
   surface = "light",
   className = "",
 }: {

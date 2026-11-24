@@ -27,9 +27,9 @@ export const ranges: ProductRange[] = [
     slug: "4x4-suv",
     kind: "tyre",
     name: "4x4 & SUV",
-    summary: "All-terrain, highway-terrain, mud-terrain and off-road tyres for 4x4 and SUV vehicles.",
+    summary: "Urban, highway, all-terrain, mud, off-road and sand tyres for 4x4s and SUVs.",
     intro:
-      "The BANFF 4x4 & SUV range covers four tread types: Trail-A/T (all terrain), Road-H/T (highway terrain), Mud-MT (mud terrain) and X-Terrain (off-road).",
+      "The BANFF 4x4 & SUV range covers six tread types: Urban-SUV, Road-H/T (highway terrain), Trail-A/T (all terrain), Mud-MT (mud terrain), X-Terrain (off-road) and Sand-Trek (sand and beach).",
     vehicleTypes: ["4x4", "SUV"],
     image: {
       src: "/images/products/mud-mt.jpg",
@@ -43,8 +43,9 @@ export const ranges: ProductRange[] = [
     slug: "passenger-touring",
     kind: "tyre",
     name: "Passenger & Touring",
-    summary: "Touring tyres for passenger cars, led by the BANFF Touring L/S (Luxury Sport).",
-    intro: "The BANFF Passenger & Touring range includes the BANFF Touring L/S (Luxury Sport).",
+    summary: "Economy, luxury touring and ultra-high-performance tyres for passenger cars.",
+    intro:
+      "The BANFF Passenger & Touring range includes the fuel-efficient Eco-Drive, the refined Touring L/S (Luxury Sport) and the high-grip Sport-UHP.",
     vehicleTypes: ["Passenger cars"],
     image: {
       src: "/images/ranges/passenger.jpg",
@@ -58,9 +59,9 @@ export const ranges: ProductRange[] = [
     slug: "commercial",
     kind: "tyre",
     name: "Commercial & Heavy Duty",
-    summary: "Tyres for vans and heavy-duty applications: Van-Commercial and Super-Single.",
+    summary: "Tyres for vans, trailers and heavy trucks: Van-Commercial, Super-Single and Drive-HD.",
     intro:
-      "The BANFF Commercial & Heavy Duty range includes the BANFF Van-Commercial tyre and the heavy-duty BANFF Super-Single.",
+      "The BANFF Commercial & Heavy Duty range includes the Van-Commercial for vans, the wide-base Super-Single for trailers and the Drive-HD for truck drive axles.",
     vehicleTypes: ["Vans", "Commercial", "Heavy duty"],
     image: {
       src: "/images/ranges/commercial.jpg",
