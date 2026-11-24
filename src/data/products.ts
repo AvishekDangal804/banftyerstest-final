@@ -72,6 +72,8 @@ type ModelInput = Omit<Product, "kind" | "images"> & {
   image?: ImageInput;
   /** Optional tread close-up; the detail page shows a tread block when present. */
   tread?: ImageInput;
+  /** Optional extra views, shown as thumbnails under the main photo. */
+  gallery?: ImageInput[];
 };
 
 const toImage = ({ file, ...rest }: ImageInput): ProductImage => ({
@@ -79,13 +81,14 @@ const toImage = ({ file, ...rest }: ImageInput): ProductImage => ({
   ...rest,
 });
 
-function model({ image, tread, ...rest }: ModelInput): Product {
+function model({ image, tread, gallery, ...rest }: ModelInput): Product {
   return {
     ...rest,
     kind: "tyre",
     images: {
       ...(image ? { main: toImage(image) } : {}),
       ...(tread ? { tread: toImage(tread) } : {}),
+      ...(gallery?.length ? { gallery: gallery.map(toImage) } : {}),
     },
   };
 }
@@ -293,6 +296,12 @@ export const products: Product[] = [
       { label: "Rim diameters", value: "17–19 in" },
       ALL_SEASON,
     ],
+    image: {
+      file: "/images/products/urban-suv.jpg",
+      alt: "BANFF Urban-SUV tyre with BANFF sidewall lettering on a black and machined two-tone alloy wheel",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "sand-trek",
@@ -325,6 +334,12 @@ export const products: Product[] = [
       { label: "Rim diameters", value: "16–18 in" },
       ALL_SEASON,
     ],
+    image: {
+      file: "/images/products/sand-trek.jpg",
+      alt: "BANFF Sand-Trek paddle-tread sand tyre with BANFF sidewall lettering on a white wheel",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "touring-ls",
@@ -398,6 +413,12 @@ export const products: Product[] = [
       { label: "Rim diameters", value: "14–16 in" },
       ALL_SEASON,
     ],
+    image: {
+      file: "/images/products/eco-drive.jpg",
+      alt: "BANFF Eco-Drive economy tyre with BANFF sidewall lettering on a silver ten-spoke alloy wheel",
+      width: 1200,
+      height: 896,
+    },
   }),
   model({
     slug: "sport-uhp",
@@ -538,6 +559,20 @@ export const products: Product[] = [
       { label: "Wheel position", value: "Drive axle" },
       { label: "Rim diameter", value: "22.5 in" },
       { label: "Retreadable", value: "Yes" },
+    ],
+    image: {
+      file: "/images/products/drive-hd.jpg",
+      alt: "BANFF Drive-HD heavy-duty drive tyre with BANFF sidewall lettering on a polished aluminium truck wheel",
+      width: 1200,
+      height: 896,
+    },
+    gallery: [
+      {
+        file: "/images/products/drive-hd-2.jpg",
+        alt: "BANFF Drive-HD heavy-duty drive tyre, alternate three-quarter view",
+        width: 1200,
+        height: 896,
+      },
     ],
   }),
 ];
