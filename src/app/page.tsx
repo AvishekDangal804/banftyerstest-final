@@ -8,7 +8,7 @@ import ProductSpotlight from "@/components/ProductSpotlight";
 import ProductGrid from "@/components/ProductGrid";
 import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
-import { hero, heroEyebrow, heroMedia, intro, whyBanff } from "@/data/home";
+import { hero, heroEyebrow, heroMedia, whyBanff } from "@/data/home";
 import {
   getFeaturedTyres,
   getProductsInRange,
@@ -23,7 +23,6 @@ export default function Home() {
   const ranges = getRanges("tyre");
   const tyres = getTyres();
   const featured = getFeaturedTyres(3);
-  const sizeCount = tyres.reduce((sum, p) => sum + p.sizes.length, 0);
   const rangeNames = Object.fromEntries(ranges.map((r) => [r.slug, r.name]));
 
   const finder = ranges.map((range) => ({
@@ -55,12 +54,6 @@ export default function Home() {
       image: img ? { src: img.src, alt: img.alt } : undefined,
     };
   });
-
-  const stats = [
-    { value: tyres.length, label: "Tyre models" },
-    { value: ranges.length, label: "Product ranges" },
-    { value: sizeCount, label: "Sizes available" },
-  ];
 
   return (
     <>
@@ -149,60 +142,6 @@ export default function Home() {
         />
         <div className="mt-8">
           <ProductGrid products={tyres} ranges={ranges.map((r) => ({ slug: r.slug, name: r.name }))} rangeNames={rangeNames} />
-        </div>
-      </Section>
-
-      {/* About BANFF: editorial */}
-      <Section tone="white" aria-labelledby="intro-heading">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <figure
-            data-reveal
-            className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-200 lg:col-span-6 lg:aspect-[5/4]"
-          >
-            <Image
-              src={intro.image.src}
-              alt={intro.image.alt}
-              fill
-              sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: intro.image.position }}
-            />
-            <span aria-hidden className="absolute bottom-0 left-0 h-1.5 w-1/3 bg-banff-red" />
-          </figure>
-
-          <div className="flex flex-col gap-7 lg:col-span-6">
-            <SectionHeading id="intro-heading" eyebrow={intro.eyebrow} heading={intro.heading} />
-            <div data-reveal className="flex flex-col gap-5">
-              <p className="font-display text-[1.5rem] font-semibold leading-[1.25] text-ink md:text-[1.75rem]">
-                {intro.paragraphs[0]}
-              </p>
-              {intro.paragraphs.slice(1).map((p) => (
-                <p key={p} className="text-base leading-relaxed text-stone-600 md:text-lg">
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            <dl data-reveal className="grid grid-cols-3 overflow-hidden rounded-2xl bg-charcoal-900 text-white">
-              {stats.map((stat, i) => (
-                <div key={stat.label} className={`flex flex-col gap-1 p-4 sm:p-5 ${i > 0 ? "border-l border-white/10" : ""}`}>
-                  <dt className="order-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/55 sm:text-[12px]">
-                    {stat.label}
-                  </dt>
-                  <dd className="order-1 font-display text-4xl font-extrabold leading-none text-white sm:text-5xl">
-                    {stat.value}
-                    <span className="text-banff-red">.</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div data-reveal>
-              <Button href="/about" variant="primary" arrow>
-                More about BANFF
-              </Button>
-            </div>
-          </div>
         </div>
       </Section>
 
