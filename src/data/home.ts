@@ -44,15 +44,26 @@ export type HeroMedia = {
   video?: { mp4: string; webm?: string };
 };
 
-// AI-generated illustration (see docs/CONTENT-REQUIRED.md). Replace with real
-// photography or the licensed hero video before launch.
+/**
+ * Homepage hero background.
+ *
+ * Current video: AI-generated placeholder (Dreamina), still carrying the
+ * "Dreamina AI" watermark. Replace it before launch:
+ *   1. Export the final watermark-free clip (no audio, 8–15 s).
+ *   2. Encode it (commands in docs/HERO-VIDEO.md) and save the three files
+ *      under NEW names, e.g. banff-hero-v2.mp4 / .webm / -poster.jpg, so
+ *      browsers never show a cached old copy.
+ *   3. Update the three paths below. Nothing else needs to change.
+ */
 export const heroMedia: HeroMedia = {
   image: {
-    src: "/images/ranges/4x4-outback.jpg",
-    alt: "Dark grey dual-cab 4x4 ute driving on a red dirt outback track at sunset",
-    position: "60% 62%",
+    // First frame of the video: the poster while it loads, and the still
+    // shown on phones, slow connections and with reduced motion.
+    src: "/images/hero/banff-hero-poster.jpg",
+    alt: "Dark dual-cab 4x4 ute kicking up red dust on an outback track at sunset",
+    position: "62% 50%",
   },
-  // video: { mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" },
+  video: { mp4: "/videos/banff-hero.mp4", webm: "/videos/banff-hero.webm" },
 };
 
 /**

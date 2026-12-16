@@ -4,20 +4,31 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { HeroMedia } from "@/data/home";
 
+/** Seconds before the end of the clip at which the loop fade starts. */
+const LOOP_FADE_S = 0.5;
+
 /**
- * Full-bleed hero background: a static image today, a looping muted video
- * once `media.video` is set in src/data/home.ts.
+ * Full-bleed hero background: a static image, or a looping muted video when
+ * `media.video` is set in src/data/home.ts.
  *
- * The image always renders first (it is the LCP element and the video's
- * poster). The video is only attached on screens ≥ 768px, with motion allowed
- * and no data saver, after the page has loaded, so it never slows the first
- * paint. Visitors can pause it at any time.
+ * - The image always renders first: it is the poster and the LCP element.
+ * - The video is only attached on screens ≥ 768px, with motion allowed and
+ *   no data saver or 2G connection, and only after the page has loaded.
+ * - The video file is never altered: the loop seam is softened in the player
+ *   by fading briefly to the poster (the clip's first frame) as it restarts.
+ * - It pauses while the hero is off-screen, and visitors can pause it.
  */
 export default function HeroBackground({ media }: { media: HeroMedia }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const userPaused = useRef(false);
   const [useVideo, setUseVideo] = useState(false);
   const [playing, setPlaying] = useState(true);
+  const [seamFade, setSeamFade] = useState(false);
+  // The video fades in once it is actually playing, over the matching poster.
+  const [ready, setReady] = useState(false);
 
+  // Decide whether this visitor gets the video.
   useEffect(() => {
     if (!media.video) return;
     const wide = window.matchMedia("(min-width: 768px)").matches;
@@ -32,21 +43,45 @@ export default function HeroBackground({ media }: { media: HeroMedia }) {
     return () => window.removeEventListener("load", start);
   }, [media.video]);
 
+  // Pause while the hero is scrolled out of view; resume when it returns.
+  useEffect(() => {
+    if (!useVideo || !wrapRef.current) return;
+    const io = new IntersectionObserver(([entry]) => {
+      const v = videoRef.current;
+      if (!v) return;
+      if (!entry.isIntersecting) v.pause();
+      else if (!userPaused.current) void v.play().catch(() => {});
+    });
+    io.observe(wrapRef.current);
+    return () => io.disconnect();
+  }, [useVideo]);
+
+  const onTimeUpdate = () => {
+    const v = videoRef.current;
+    if (!v || !v.duration) return;
+    if (v.currentTime > v.duration - LOOP_FADE_S) setSeamFade(true);
+    else if (v.currentTime < 0.6) setSeamFade(false);
+  };
+
   const toggle = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
+      userPaused.current = false;
       void v.play();
       setPlaying(true);
     } else {
+      userPaused.current = true;
       v.pause();
       setPlaying(false);
     }
   };
 
+  const hasVideo = Boolean(media.video);
+
   return (
     <>
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-black">
+      <div ref={wrapRef} aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-black">
         <Image
           src={media.image.src}
           alt=""
@@ -54,13 +89,17 @@ export default function HeroBackground({ media }: { media: HeroMedia }) {
           preload
           quality={85}
           sizes="100vw"
-          className="animate-[hero-zoom_14s_cubic-bezier(0.22,1,0.36,1)_both] object-cover"
+          // The slow zoom is for a still image only; with a video the poster must
+          // match the clip's first frame exactly so the handover is invisible.
+          className={`object-cover ${hasVideo ? "" : "animate-[hero-zoom_14s_cubic-bezier(0.22,1,0.36,1)_both]"}`}
           style={{ objectPosition: media.image.position }}
         />
         {useVideo && media.video && (
           <video
             ref={videoRef}
-            className="absolute inset-0 h-full w-full animate-[fade-in_1.2s_ease-out_both] object-cover"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+              ready && !seamFade ? "opacity-100" : "opacity-0"
+            }`}
             style={{ objectPosition: media.image.position }}
             poster={media.image.src}
             autoPlay
@@ -68,6 +107,10 @@ export default function HeroBackground({ media }: { media: HeroMedia }) {
             loop
             playsInline
             preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            onTimeUpdate={onTimeUpdate}
+            onPlaying={() => setReady(true)}
           >
             {media.video.webm && <source src={media.video.webm} type="video/webm" />}
             <source src={media.video.mp4} type="video/mp4" />
