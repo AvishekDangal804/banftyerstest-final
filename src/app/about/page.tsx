@@ -87,8 +87,8 @@ export default function AboutPage() {
             className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-stone-100 shadow-[var(--shadow-lift)] lg:col-span-6 lg:aspect-auto lg:min-h-[560px]"
           >
             <Image
-              src="/images/studio/trail-at.jpg"
-              alt="BANFF Trail-A/T all-terrain tyre with BANFF sidewall lettering on a red studio backdrop"
+              src="/images/studio/gripper-at-a33.jpg"
+              alt="BANFF Gripper A/T A33 all-terrain tyre on a red studio backdrop"
               fill
               sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
               className="object-cover"

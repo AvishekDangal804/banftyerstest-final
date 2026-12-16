@@ -32,7 +32,7 @@ export default function RangeCard({
       data-reveal
       style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties}
       className={`group relative isolate flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-charcoal-900 text-white ${
-        wide ? "aspect-[16/11] lg:aspect-[16/10]" : "aspect-[16/11] sm:aspect-[3/4] lg:aspect-[4/5]"
+        wide ? "aspect-[16/11] lg:aspect-[16/10]" : "aspect-[16/11] sm:aspect-[3/4]"
       }`}
     >
       <Image
@@ -44,7 +44,7 @@ export default function RangeCard({
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,15,17,0.95)_0%,rgba(14,15,17,0.55)_42%,transparent_72%),linear-gradient(180deg,rgba(14,15,17,0.55)_0%,transparent_28%)]" />
 
-      <span className="absolute left-5 top-5 flex items-baseline gap-2 font-display md:left-6 md:top-6">
+      <span className="absolute left-5 top-5 z-[1] flex items-baseline gap-2 font-display md:left-6 md:top-6">
         <span className="text-4xl font-extrabold leading-none md:text-[2.75rem]">{String(modelCount).padStart(2, "0")}</span>
         <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-white/75">
           {modelCount === 1 ? "model" : "models"}
@@ -52,13 +52,13 @@ export default function RangeCard({
       </span>
 
       <div className="flex flex-col p-5 md:p-6">
-        <Heading className="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] md:text-[2rem] lg:text-[2.25rem]">
+        <Heading className="font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] md:text-[2rem]">
           {range.name}
         </Heading>
         <p className="mt-2.5 hidden text-[15px] leading-relaxed text-white/75 lg:block">{range.summary}</p>
         {models.length > 0 && (
           <p className="mt-3 hidden border-t border-white/15 pt-3 font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-white/60 md:block">
-            {models.join(" · ")}
+            {models.length > 7 ? `${models.slice(0, 6).join(" · ")} + ${models.length - 6} more` : models.join(" · ")}
           </p>
         )}
         <span className="mt-4 inline-flex w-fit items-center gap-2.5 rounded-full bg-banff-red px-5 py-2.5 font-display text-[14px] font-bold uppercase tracking-[0.08em] transition-colors duration-300 group-hover:bg-banff-red-dark">

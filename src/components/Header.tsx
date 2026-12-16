@@ -190,12 +190,12 @@ export default function Header() {
                     {isTyres && (
                       <div
                         id="tyres-menu"
-                        className={`absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-300 ease-out-soft ${
+                        className={`absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-300 ease-out-soft ${
                           tyresOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
                         }`}
                       >
                         <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[var(--shadow-float)]">
-                          <ul className="grid grid-cols-3 gap-3 p-3">
+                          <ul className="grid grid-cols-4 gap-3 p-3">
                             {ranges.map((r) => (
                               <li key={r.href}>
                                 <Link
@@ -213,7 +213,7 @@ export default function Header() {
                                     />
                                   </div>
                                   <div className="px-3.5 py-3">
-                                    <span className="block font-display text-lg font-bold leading-tight text-ink">
+                                    <span className="block font-display text-[17px] font-bold leading-tight text-ink">
                                       {r.name}
                                     </span>
                                     <span className="text-xs text-stone-500">

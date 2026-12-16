@@ -60,7 +60,15 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                 className="mt-4 font-display font-extrabold uppercase leading-[0.86]"
               >
                 <span className="block text-[1.75rem] tracking-[0.06em] text-white/75 sm:text-[2.25rem] lg:text-[2.5rem]">BANFF</span>
-                <span className="block whitespace-nowrap text-[3.25rem] sm:text-[4rem] lg:text-[5.5rem]">{shortName(item.name)}</span>
+                <span
+                  className={`block whitespace-nowrap ${
+                    shortName(item.name).length > 10
+                      ? "text-[2.4rem] sm:text-[3rem] md:text-[2.6rem] lg:text-[clamp(3rem,4.6vw,4.4rem)]"
+                      : "text-[3.25rem] sm:text-[4rem] lg:text-[5.5rem]"
+                  }`}
+                >
+                  {shortName(item.name)}
+                </span>
               </h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">{item.summary}</p>
 

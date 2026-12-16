@@ -46,8 +46,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const sizeColumns: { key: keyof ProductSize & string; label: string; numeric?: boolean }[] = [
   { key: "size", label: "Size" },
   { key: "loadIndex", label: "Load index", numeric: true },
-  { key: "speedRating", label: "Speed rating", numeric: true },
-  { key: "construction", label: "Construction" },
+  { key: "speedRating", label: "Speed", numeric: true },
+  { key: "plyRating", label: "PR / Load" },
+  { key: "rim", label: "Std rim", numeric: true },
+  { key: "sectionWidth", label: "Width mm", numeric: true },
+  { key: "outerDiameter", label: "OD mm", numeric: true },
+  { key: "maxLoadKg", label: "Max load kg", numeric: true },
+  { key: "maxLoadLbs", label: "Max load lbs", numeric: true },
+  { key: "maxPressureKpa", label: "Max kPa", numeric: true },
+  { key: "maxPressurePsi", label: "Max psi", numeric: true },
   { key: "notes", label: "Notes" },
 ];
 
@@ -205,9 +212,7 @@ export default async function TyreDetailPage({ params }: Props) {
             </div>
           )}
 
-          <div
-            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-7"}`}
-          >
+          <div className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-12"}`}>
             <h2 id="sizes-heading" className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">
               Available sizes
             </h2>
@@ -215,6 +220,12 @@ export default async function TyreDetailPage({ params }: Props) {
               <SpecTable caption={`${product.name} available sizes`} columns={sizeColumns} rows={product.sizes} />
             ) : (
               <PendingData>Contact us for the current size list.</PendingData>
+            )}
+            {product.sizes.length > 0 && (
+              <p className="text-sm text-stone-500">
+                Load index and max load show single/dual figures where two are listed. Max pressure is the maximum
+                inflation pressure, not a recommended running pressure.
+              </p>
             )}
             <p className="text-sm text-stone-600">
               Need a size that isn&apos;t listed?{" "}
@@ -226,7 +237,7 @@ export default async function TyreDetailPage({ params }: Props) {
           </div>
 
           <div
-            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-5"}`}
+            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-7"}`}
           >
             <h2 className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">Technical specifications</h2>
             {product.specs.length > 0 ? (

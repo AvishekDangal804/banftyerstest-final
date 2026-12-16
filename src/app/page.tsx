@@ -40,7 +40,8 @@ export default function Home() {
     }),
   }));
 
-  const spotlight = featured.map((p) => {
+  // Only models with a product photo are spotlighted; the full grid below lists every model.
+  const spotlight = featured.filter((p) => p.images.studio ?? p.images.main).map((p) => {
     const img = p.images.studio ?? p.images.main;
     return {
       slug: p.slug,
@@ -81,7 +82,7 @@ export default function Home() {
             View all tyres
           </Button>
         </div>
-        <div className="mt-8 grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {ranges.map((range, i) => {
             const models = getProductsInRange(range.slug);
             return (
@@ -138,7 +139,7 @@ export default function Home() {
           id="grid-heading"
           eyebrow="The complete range"
           heading="Every BANFF tyre."
-          description={`All ${tyres.length} models on the same red studio backdrop. Filter by range, or open any model for its sizes and specifications.`}
+          description={`All ${tyres.length} BANFF tyre patterns. Filter by range, or open any model for its full size and specification table.`}
         />
         <div className="mt-8">
           <ProductGrid products={tyres} ranges={ranges.map((r) => ({ slug: r.slug, name: r.name }))} rangeNames={rangeNames} />

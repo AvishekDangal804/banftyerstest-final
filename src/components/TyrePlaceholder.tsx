@@ -8,17 +8,24 @@ export default function TyrePlaceholder({
   className = "",
 }: {
   label?: string;
-  surface?: "light" | "dark";
+  /** "studio" matches the red studio backdrop used for product photos. */
+  surface?: "light" | "dark" | "studio";
   className?: string;
 }) {
-  const dark = surface === "dark";
-  const stroke = dark ? "rgba(255,255,255,0.18)" : "rgba(14,34,56,0.14)";
+  const studio = surface === "studio";
+  const dark = surface === "dark" || studio;
+  const stroke = studio ? "rgba(255,255,255,0.2)" : dark ? "rgba(255,255,255,0.18)" : "rgba(14,34,56,0.14)";
+  const gap = studio ? "rgba(92,8,12,0.9)" : dark ? "#16191e" : "#eef1f4";
   const treads = Array.from({ length: 36 }, (_, i) => i * 10);
 
   return (
     <div
       className={`flex h-full w-full flex-col items-center justify-center gap-4 ${
-        dark ? "bg-charcoal-800" : "bg-gradient-to-br from-stone-100 to-stone-200/70"
+        studio
+          ? "bg-[radial-gradient(75%_85%_at_50%_36%,#c81a20_0%,#840d13_55%,#2e0407_100%)]"
+          : dark
+            ? "bg-charcoal-800"
+            : "bg-gradient-to-br from-stone-100 to-stone-200/70"
       } ${className}`}
     >
       <svg viewBox="0 0 200 200" aria-hidden className="w-2/5 max-w-[180px]">
@@ -33,7 +40,7 @@ export default function TyrePlaceholder({
             y1="4"
             x2="100"
             y2="20"
-            stroke={dark ? "#16191e" : "#eef1f4"}
+            stroke={gap}
             strokeWidth="3"
             transform={`rotate(${deg} 100 100)`}
           />
@@ -53,7 +60,9 @@ export default function TyrePlaceholder({
         ))}
       </svg>
       <span
-        className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? "text-white/45" : "text-stone-500"}`}
+        className={`text-center text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${
+          studio ? "text-white/60" : dark ? "text-white/45" : "text-stone-500"
+        }`}
       >
         {label}
       </span>

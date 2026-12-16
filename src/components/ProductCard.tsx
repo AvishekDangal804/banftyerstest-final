@@ -38,7 +38,7 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
             className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.05]"
           />
         ) : (
-          <TyrePlaceholder surface="dark" />
+          <TyrePlaceholder surface="studio" />
         )}
       </div>
 

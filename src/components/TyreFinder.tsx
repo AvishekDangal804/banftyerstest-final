@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import TyrePlaceholder from "./TyrePlaceholder";
 import { useRouter } from "next/navigation";
 import { ReactNode, useId, useMemo, useState } from "react";
 import { ArrowIcon } from "./Button";
@@ -140,7 +141,7 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
               {selected.image ? (
                 <Image src={selected.image.src} alt="" fill sizes="(min-width: 1024px) 300px, 144px" className="object-cover" />
               ) : (
-                <span className="absolute inset-0 bg-banff-red-800" />
+                <TyrePlaceholder surface="studio" label="Photo soon" />
               )}
             </div>
           )}

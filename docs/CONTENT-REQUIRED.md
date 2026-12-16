@@ -24,21 +24,13 @@ only logs enquiries. Connect an email provider and the receiving inbox before la
 
 ## 2. Product data: `src/data/products.ts`
 
-Real: the names and photos of the 7 models from the original product sheet
-(Trail-A/T, Road-H/T, Mud-MT, X-Terrain, Touring L/S, Van-Commercial, Super-Single).
+The tyre range now comes from the factory catalogue: 38 patterns and 351 sizes,
+transcribed and cross-checked. Corrections and open questions are listed in
+`docs/CATALOGUE-NOTES.md`. Please review that file with the factory.
 
-**Entirely sample: 5 extra models added to fill out the ranges:** Urban-SUV,
-Sand-Trek, Eco-Drive, Sport-UHP and Drive-HD. Their names, content and specs are
-invented. Rename them to real BANFF models, or delete them from
-`src/data/products.ts` before launch. They also have no photos yet.
-
-Sample for every model:
-
-- [ ] Summary and overview paragraphs
-- [ ] Application split (e.g. "60% on-road, 40% off-road") and vehicle types
-- [ ] Key features (4 per model)
-- [ ] **Sizes, load indexes and speed ratings.** These are plausible industry sizes, not BANFF's actual size list.
-- [ ] **Technical specs: tread depth, construction, sidewall, rim range.**
+- [ ] Confirm the factory catalogue is the current, complete BANFF range
+- [ ] Confirm the vehicle types shown for each model (derived from the catalogue category)
+- [ ] Product photos without the factory's zoom circles or sidewall branding (see section 6)
 
 Any field left empty (`[]`) is hidden on the page, so it's safe to delete
 sample data you can't replace yet.
@@ -67,12 +59,13 @@ product data, so it updates when real sizes are added.
 
 ## 6. Images
 
-Every tyre model now has a studio photo. Prompts for anything still to do are in `docs/IMAGE-PROMPTS.md`.
+Only the Gripper A/T A33 has a product photo; the other 37 models show a
+"Photo coming soon" graphic. The catalogue photos have tread close-up circles
+printed over the tyres and the factory brand on the sidewall, so they can't be used.
 
-- [ ] Tread close-ups: only Road-H/T and X-Terrain have one (X-Terrain's is on
-      a dark background; a white-background version would match better)
-- [ ] Mud-MT and X-Terrain photos without BANFF lettering: improved versions
-      were generated but never received as files
+- [ ] Ask the factory for its original, clean product renders (no circles, no sidewall
+      branding, or with BANFF branding). Save each as a 1200×1000 red-studio image at
+      `public/images/studio/<slug>.jpg` and set `studioPhoto: true` on the model.
 - [ ] Hero ute and mud-tyre images are 1408px; upscale 2x for sharper display
 - [ ] **AI-generated scenes must be checked or replaced before launch:** the
       warehouse, the workshop (the SUV resembles a Porsche Cayenne) and the

@@ -23,7 +23,7 @@ export default function ProductGallery({ images }: { images: ProductImage[] }) {
             className={`animate-[page-in_0.5s_ease-out_both] ${current.fit === "contain" ? "object-contain p-8 md:p-12" : "object-cover"}`}
           />
         ) : (
-          <TyrePlaceholder label="Photo coming soon" />
+          <TyrePlaceholder label="Photo coming soon" surface="studio" />
         )}
       </div>
       {images.length > 1 && (

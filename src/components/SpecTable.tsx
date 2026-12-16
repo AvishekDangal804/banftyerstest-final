@@ -29,6 +29,8 @@ export default function SpecTable<Row extends Record<string, string | undefined>
   rows: Row[];
 }) {
   const visible = columns.filter((col) => rows.some((row) => row[col.key]));
+  // Wide tables (the full catalogue size list) use tighter cells so more columns fit.
+  const dense = visible.length > 6;
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
@@ -36,13 +38,13 @@ export default function SpecTable<Row extends Record<string, string | undefined>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-stone-50">
           <tr>
-            {visible.map((col) => (
+            {visible.map((col, c) => (
               <th
                 key={col.key}
                 scope="col"
-                className={`px-2.5 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em] text-stone-500 ${
-                  col.numeric ? "text-right" : ""
-                }`}
+                className={`whitespace-nowrap font-display text-[11px] font-semibold uppercase text-stone-500 ${
+                  dense ? "px-2.5 py-3 tracking-[0.06em] sm:px-3 sm:py-3.5" : "px-2.5 py-3 tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em]"
+                } ${col.numeric ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] bg-stone-50" : ""}`}
               >
                 {col.label}
               </th>
@@ -51,16 +53,18 @@ export default function SpecTable<Row extends Record<string, string | undefined>
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-t border-stone-200 transition-colors hover:bg-stone-50">
+            <tr key={i} className="group/row border-t border-stone-200 transition-colors hover:bg-stone-50">
               {visible.map((col, c) => {
                 const Cell = c === 0 ? "th" : "td";
                 return (
                   <Cell
                     key={col.key}
                     scope={c === 0 ? "row" : undefined}
-                    className={`px-2.5 py-3 sm:px-5 sm:py-3.5 ${c === 0 ? "font-semibold text-ink" : "text-stone-600"} ${
-                      col.numeric ? "text-right tabular-nums" : ""
-                    }`}
+                    className={`whitespace-nowrap ${dense ? "px-2.5 py-2.5 sm:px-3 sm:py-3" : "px-2.5 py-3 sm:px-5 sm:py-3.5"} ${
+                      c === 0
+                        ? "sticky left-0 z-[1] bg-white font-semibold text-ink shadow-[1px_0_0_var(--color-stone-200)] group-hover/row:bg-stone-50"
+                        : "text-stone-600"
+                    } ${col.numeric ? "text-right tabular-nums" : ""}`}
                   >
                     {row[col.key] ?? "—"}
                   </Cell>

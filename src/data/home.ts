@@ -88,17 +88,17 @@ export const heroSlides: HeroSlide[] = [
     titleLines: ["Highway to", "mud terrain"],
     caption: "Highway to mud terrain",
     description:
-      "From Urban-SUV and Road-H/T to Trail-A/T, Mud-MT, X-Terrain and Sand-Trek: a BANFF tread for every 4x4 & SUV.",
+      "From the Gripper A/T A33 and Gripper R/T A11 to the DK365 SUV tyre: a BANFF tread for every 4x4 & SUV.",
     image: { src: "/images/hero/hero-mud.jpg", alt: "Mud-terrain tyre with mud flying off the tread" },
     position: "50% 50%",
     tone: "dark",
   },
   {
     id: "commercial",
-    titleLines: ["Touring to", "heavy duty"],
-    caption: "Touring to heavy duty",
+    titleLines: ["Touring to", "light truck"],
+    caption: "Touring to light truck",
     description:
-      "From the Eco-Drive and Sport-UHP for passenger cars to the Van-Commercial, Super-Single and Drive-HD for commercial work.",
+      "From HP and UHP tyres for passenger cars to LTR light truck and ST trailer tyres for commercial work.",
     image: { src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
     position: "50% 50%",
     tone: "dark",
@@ -120,7 +120,7 @@ export const intro = {
   // SAMPLE CONTENT: replace with BANFF's verified brand story before launch.
   paragraphs: [
     "BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for the roads, loads and climate Australian drivers deal with every day.",
-    "From the daily commute to remote outback tracks and heavy line-haul work, every BANFF tyre is designed around one idea: dependable performance you never have to think about. BANFF Wheels will join the line-up soon.",
+    "From the daily commute to remote outback tracks and light-truck work, every BANFF tyre is designed around one idea: dependable performance you never have to think about. BANFF Wheels will join the line-up soon.",
   ],
 };
 
@@ -141,7 +141,7 @@ export const whyBanff = {
     },
     {
       title: "One brand, every vehicle",
-      description: "Passenger, 4x4 & SUV, van and heavy-duty tyres, so a whole fleet can run on BANFF.",
+      description: "Passenger, 4x4 & SUV, light truck, trailer and winter tyres, so a whole fleet can run on BANFF.",
     },
     {
       title: "Support nationwide",
