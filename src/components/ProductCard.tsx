@@ -28,7 +28,7 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
       style={{ "--reveal-delay": `${(index % 4) * 70}ms` } as CSSProperties}
       className="group relative flex h-full flex-col overflow-hidden rounded-[1.15rem] border border-stone-200 bg-white transition-[box-shadow,transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-stone-300 hover:shadow-[var(--shadow-lift)]"
     >
-      <div className="relative aspect-[6/5] overflow-hidden bg-banff-red-800">
+      <div className="relative aspect-[6/5] overflow-hidden bg-stone-200">
         {image ? (
           <Image
             src={image.src}

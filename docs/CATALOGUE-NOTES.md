@@ -53,5 +53,5 @@ catalogue page. Every row was also checked automatically:
 - **Ranges.** SUV + AT → 4x4 & SUV; HP + UHP + Taxi → Passenger & Touring;
   LTR + ST → Light Truck & Commercial; Winter → Winter.
 - **Photos.** Only the Gripper A/T A33 photo is clear of the catalogue's zoom
-  circles. It is shown on the red studio backdrop. Its top edge is cut off in
+  circles. It is shown on the light stone studio backdrop. Its top edge is cut off in
   the catalogue, so it is framed as a close-up.

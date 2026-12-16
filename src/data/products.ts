@@ -72,7 +72,7 @@ export type Product = {
   specs: SpecRow[];
   images: {
     main?: ProductImage;
-    /** The tyre cut out and placed on BANFF's red studio backdrop. Used on cards and showcases. */
+    /** The tyre cut out and placed on BANFF's light stone studio backdrop. Used on cards and showcases. */
     studio?: ProductImage;
     tread?: ProductImage;
     gallery?: ProductImage[];
@@ -84,12 +84,12 @@ export type Product = {
 
 type ModelInput = Omit<Product, "kind" | "images"> & {
   /**
-   * True when /images/studio/<slug>.jpg exists. Without it, cards and detail
+   * True when /images/catalogue/<slug>.jpg exists. Without it, cards and detail
    * pages show a neutral "Photo coming soon" graphic.
    *
    * Most catalogue photos have tread close-up circles printed over the tyre and
    * the factory's brand on the sidewall, so they cannot be used. To add a photo:
-   * save a 1200×1000 red-studio image as public/images/studio/<slug>.jpg and set
+   * save a 1200×1000 image on the stone studio backdrop as public/images/catalogue/<slug>.jpg and set
    * studioPhoto: true.
    */
   studioPhoto?: boolean;
@@ -98,8 +98,8 @@ type ModelInput = Omit<Product, "kind" | "images"> & {
 function model({ studioPhoto, ...rest }: ModelInput): Product {
   const studio: ProductImage | undefined = studioPhoto
     ? {
-        src: `/images/studio/${rest.slug}.jpg`,
-        alt: `${rest.name} tyre on a red studio backdrop`,
+        src: `/images/catalogue/${rest.slug}.jpg`,
+        alt: `${rest.name} tyre on a light studio backdrop`,
         width: 1200,
         height: 1000,
       }

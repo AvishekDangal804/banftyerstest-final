@@ -5,7 +5,6 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import RangeCard from "@/components/RangeCard";
 import ProductSpotlight from "@/components/ProductSpotlight";
-import ProductGrid from "@/components/ProductGrid";
 import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
 import { hero, heroEyebrow, heroMedia, whyBanff } from "@/data/home";
@@ -131,20 +130,9 @@ export default function Home() {
         </Link>
       </Section>
 
-      {/* Featured spotlight, then every model */}
+      {/* Featured spotlight (the full list lives on /tyres) */}
       <ProductSpotlight items={spotlight} />
 
-      <Section tone="stone" id="all-tyres" aria-labelledby="grid-heading">
-        <SectionHeading
-          id="grid-heading"
-          eyebrow="The complete range"
-          heading="Every BANFF tyre."
-          description={`All ${tyres.length} BANFF tyre patterns. Filter by range, or open any model for its full size and specification table.`}
-        />
-        <div className="mt-8">
-          <ProductGrid products={tyres} ranges={ranges.map((r) => ({ slug: r.slug, name: r.name }))} rangeNames={rangeNames} />
-        </div>
-      </Section>
 
       {/* Why BANFF: charcoal band */}
       <Section tone="charcoal" aria-labelledby="why-heading">

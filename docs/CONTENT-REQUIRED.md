@@ -64,8 +64,8 @@ Only the Gripper A/T A33 has a product photo; the other 37 models show a
 printed over the tyres and the factory brand on the sidewall, so they can't be used.
 
 - [ ] Ask the factory for its original, clean product renders (no circles, no sidewall
-      branding, or with BANFF branding). Save each as a 1200×1000 red-studio image at
-      `public/images/studio/<slug>.jpg` and set `studioPhoto: true` on the model.
+      branding, or with BANFF branding). Save each as a 1200×1000 image on the stone studio backdrop at
+      `public/images/catalogue/<slug>.jpg` and set `studioPhoto: true` on the model.
 - [ ] Hero ute and mud-tyre images are 1408px; upscale 2x for sharper display
 - [ ] **AI-generated scenes must be checked or replaced before launch:** the
       warehouse, the workshop (the SUV resembles a Porsche Cayenne) and the
