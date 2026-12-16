@@ -9,7 +9,6 @@ import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
 import { hero, heroEyebrow, heroMedia, whyBanff } from "@/data/home";
 import {
-  getFeaturedTyres,
   getProductsInRange,
   getRanges,
   getTyres,
@@ -21,7 +20,6 @@ const shortName = (name: string) => name.replace(/^BANFF\s+/, "");
 export default function Home() {
   const ranges = getRanges("tyre");
   const tyres = getTyres();
-  const featured = getFeaturedTyres(3);
   const rangeNames = Object.fromEntries(ranges.map((r) => [r.slug, r.name]));
 
   const finder = ranges.map((range) => ({
@@ -39,8 +37,13 @@ export default function Home() {
     }),
   }));
 
-  // Only models with a product photo are spotlighted; the full grid below lists every model.
-  const spotlight = featured.filter((p) => p.images.studio ?? p.images.main).map((p) => {
+  // Spotlight every photographed model (featured ones first), not just a fixed
+  // "featured" trio — so a newly-photographed model appears here automatically.
+  // The full grid below still lists every model, photographed or not.
+  const photographed = tyres
+    .filter((p) => p.images.studio ?? p.images.main)
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  const spotlight = photographed.slice(0, 3).map((p) => {
     const img = p.images.studio ?? p.images.main;
     return {
       slug: p.slug,

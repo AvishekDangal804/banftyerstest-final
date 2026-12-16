@@ -47,9 +47,13 @@ const shortName = (name: string) => name.replace(/^BANFF\s+/, "");
 export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
   const router = useRouter();
   const id = useId();
-  const [rangeSlug, setRangeSlug] = useState(ranges[0]?.slug ?? "");
+
+  // Open on a range/model that has a real photo, so the preview never starts
+  // on the "Photo soon" placeholder while most models still lack photography.
+  const initialRange = ranges.find((r) => r.models.some((m) => m.image)) ?? ranges[0];
+  const [rangeSlug, setRangeSlug] = useState(initialRange?.slug ?? "");
   const models = useMemo(() => ranges.find((r) => r.slug === rangeSlug)?.models ?? [], [ranges, rangeSlug]);
-  const [modelSlug, setModelSlug] = useState(models[0]?.slug ?? "");
+  const [modelSlug, setModelSlug] = useState((models.find((m) => m.image) ?? models[0])?.slug ?? "");
   const selected = models.find((m) => m.slug === modelSlug) ?? models[0];
 
   if (ranges.length === 0) return null;
