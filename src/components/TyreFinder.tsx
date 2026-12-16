@@ -56,30 +56,30 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
   return (
     <form
       aria-labelledby={`${id}-title`}
-      className="rounded-[1.75rem] border border-stone-200 bg-white p-5 shadow-[var(--shadow-float)] sm:p-7 lg:p-8"
+      className="rounded-[1.5rem] border border-white/10 bg-charcoal-900 p-5 text-white shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-7"
       onSubmit={(e) => {
         e.preventDefault();
         if (selected) router.push(selected.href);
       }}
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-        <h2 id={`${id}-title`} className="font-display text-[1.75rem] font-bold leading-none tracking-[-0.01em] text-ink sm:text-[2rem]">
+        <h2 id={`${id}-title`} className="font-display text-2xl font-extrabold uppercase leading-none tracking-[0.01em] sm:text-[1.75rem]">
           Find your BANFF tyre<span className="text-banff-red">.</span>
         </h2>
-        <p className="text-sm text-stone-500">Choose a range, then a model.</p>
+        <p className="text-sm text-white/55">Choose a range, then a model.</p>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-6">
         {/* Step 1: range */}
         <fieldset className="lg:col-span-4">
-          <legend className="mb-3 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-stone-500">
+          <legend className="mb-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-white/55">
             <span className="text-banff-red">01</span> · Range
           </legend>
           <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
             {ranges.map((r) => (
               <label
                 key={r.slug}
-                className="group relative flex cursor-pointer flex-col items-start gap-2 rounded-2xl border border-stone-200 bg-stone-50 p-3 transition-[background-color,border-color,box-shadow] duration-300 hover:border-stone-300 has-[:checked]:border-charcoal-900 has-[:checked]:bg-white has-[:checked]:shadow-[var(--shadow-card)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2 sm:p-4 lg:flex-row lg:items-center lg:gap-4"
+                className="group relative flex cursor-pointer flex-col items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-[background-color,border-color] duration-300 hover:border-white/25 has-[:checked]:border-banff-red has-[:checked]:bg-banff-red/12 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-charcoal-900 lg:flex-row lg:items-center lg:gap-3.5"
               >
                 <input
                   type="radio"
@@ -92,14 +92,14 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
                   }}
                   className="sr-only"
                 />
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-200/70 text-stone-600 transition-colors group-has-[:checked]:bg-banff-red group-has-[:checked]:text-white lg:h-10 lg:w-10">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors group-has-[:checked]:bg-banff-red group-has-[:checked]:text-white">
                   <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
                     {RANGE_ICONS[r.slug] ?? <circle cx="12" cy="12" r="8" />}
                   </svg>
                 </span>
                 <span className="flex min-w-0 flex-col">
-                  <span className="font-display text-[15px] font-bold leading-tight text-ink sm:text-lg">{r.name}</span>
-                  <span className="text-xs text-stone-500">
+                  <span className="font-display text-[15px] font-bold leading-tight sm:text-[17px]">{r.name}</span>
+                  <span className="text-xs text-white/50">
                     {r.models.length} {r.models.length === 1 ? "model" : "models"}
                   </span>
                 </span>
@@ -110,14 +110,14 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
 
         {/* Step 2: model */}
         <fieldset className="lg:col-span-5">
-          <legend className="mb-3 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-stone-500">
+          <legend className="mb-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-white/55">
             <span className="text-banff-red">02</span> · Model
           </legend>
           <div key={rangeSlug} className="grid animate-fade-up grid-cols-2 gap-2 [animation-duration:0.45s]">
             {models.map((m) => (
               <label
                 key={m.slug}
-                className="flex h-12 cursor-pointer items-center justify-between gap-2 rounded-xl border border-stone-200 px-4 text-[15px] font-semibold text-stone-600 transition-[background-color,border-color,color] duration-200 hover:border-stone-300 hover:text-ink has-[:checked]:border-charcoal-900 has-[:checked]:bg-charcoal-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2"
+                className="flex h-12 cursor-pointer items-center rounded-xl border border-white/12 px-4 text-[15px] font-semibold text-white/80 transition-[background-color,border-color,color] duration-200 hover:border-white/30 hover:text-white has-[:checked]:border-white has-[:checked]:bg-white has-[:checked]:text-ink has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-charcoal-900"
               >
                 <input
                   type="radio"
@@ -134,27 +134,31 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
         </fieldset>
 
         {/* Preview + action */}
-        <div className="flex flex-col gap-4 rounded-2xl bg-stone-100 p-4 sm:flex-row sm:items-center lg:col-span-3 lg:flex-col lg:items-stretch lg:p-5">
+        <div className="flex overflow-hidden rounded-2xl bg-black lg:col-span-3 lg:flex-col">
           {selected && (
-            <div key={selected.slug} className="flex animate-fade-up items-center gap-4 [animation-duration:0.45s] lg:flex-col lg:items-start">
-              <div className="relative aspect-square w-20 shrink-0 overflow-hidden rounded-xl bg-white sm:w-24 lg:aspect-[4/3] lg:w-full">
-                {selected.image && (
-                  <Image src={selected.image.src} alt="" fill sizes="(min-width: 1024px) 260px, 96px" className="object-cover" />
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="font-display text-xl font-bold leading-tight text-ink">{selected.name}</p>
-                <p className="mt-1 text-sm leading-snug text-stone-600">{selected.application}</p>
-              </div>
+            <div key={selected.slug} className="relative aspect-square w-28 shrink-0 animate-[fade-in_0.4s_ease-out_both] sm:w-36 lg:aspect-[6/4] lg:w-full">
+              {selected.image ? (
+                <Image src={selected.image.src} alt="" fill sizes="(min-width: 1024px) 300px, 144px" className="object-cover" />
+              ) : (
+                <span className="absolute inset-0 bg-banff-red-800" />
+              )}
             </div>
           )}
-          <button
-            type="submit"
-            className="group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2.5 rounded-full bg-charcoal-900 px-6 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-charcoal-700 sm:ml-auto sm:w-auto lg:ml-0 lg:mt-auto lg:w-full"
-          >
-            View tyre
-            <ArrowIcon />
-          </button>
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 p-4">
+            {selected && (
+              <div key={selected.slug} className="animate-[fade-in_0.4s_ease-out_both]">
+                <p className="font-display text-xl font-bold leading-tight">{selected.name}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-white/60">{selected.application}</p>
+              </div>
+            )}
+            <button
+              type="submit"
+              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-banff-red px-5 font-display text-[15px] font-bold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-banff-red-dark"
+            >
+              View tyre
+              <ArrowIcon />
+            </button>
+          </div>
         </div>
       </div>
     </form>

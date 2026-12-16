@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import { body, display } from "./fonts";
-import { site } from "@/data/site";
+import { logo, site } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -48,7 +48,7 @@ const orgJsonLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/logo.png`,
+  logo: `${site.url}${logo.onLight}`,
 };
 
 export default function RootLayout({

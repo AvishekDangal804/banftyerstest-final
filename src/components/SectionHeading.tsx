@@ -60,14 +60,14 @@ export default function SectionHeading({
   const alignClass = align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
 
   return (
-    <div data-reveal className={`flex max-w-3xl flex-col gap-5 ${alignClass} ${className}`}>
+    <div data-reveal className={`flex max-w-3xl flex-col gap-4 ${alignClass} ${className}`}>
       {eyebrow && <Eyebrow surface={surface}>{eyebrow}</Eyebrow>}
       <Tag
         id={id}
-        className={`font-display font-bold leading-[0.98] tracking-[-0.015em] text-balance ${
+        className={`font-display font-extrabold uppercase leading-[0.95] tracking-[-0.005em] text-balance ${
           size === "lg"
-            ? "text-[2.6rem] sm:text-5xl lg:text-[4.25rem]"
-            : "text-[2.25rem] sm:text-[2.75rem] lg:text-[3.5rem]"
+            ? "text-[2.6rem] sm:text-5xl lg:text-[4rem]"
+            : "text-[2.25rem] sm:text-[2.75rem] lg:text-[3.35rem]"
         } ${isDark ? "text-white" : "text-ink"}`}
       >
         {typeof heading === "string" ? <RedStop>{heading}</RedStop> : heading}

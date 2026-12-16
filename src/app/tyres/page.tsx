@@ -67,7 +67,7 @@ export default function TyresPage() {
               </Button>
             </div>
             {models.length > 0 ? (
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+              <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
                 {models.map((product, j) => (
                   <ProductCard key={product.slug} index={j} product={product} />
                 ))}

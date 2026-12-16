@@ -24,6 +24,42 @@ export type HeroSlide = {
 
 export const heroEyebrow = "BANFF Tyres & Wheels";
 
+/** Homepage hero copy. Each headline line ends with a red full stop. */
+export const hero = {
+  headline: ["Built for the road", "Ready for anything"],
+  subheadline: "Confidence in every terrain.",
+  /** `{count}` is replaced with the live number of tyre models. */
+  lead: "Explore the BANFF tyre range: {count} models across 4x4 & SUV, passenger and commercial, each with its own intended application.",
+};
+
+export type HeroMedia = {
+  /** Always required: shown on its own, and used as the video's poster and fallback. */
+  image: { src: string; alt: string; /** CSS object-position so the vehicle stays in frame. */ position: string };
+  /**
+   * Optional background video. To switch the hero to video, add the files to
+   * /public/videos and fill this in; nothing else needs to change. The video
+   * only plays on larger screens with motion allowed and no data saver; everyone
+   * else sees `image`.
+   */
+  video?: { mp4: string; webm?: string };
+};
+
+// AI-generated illustration (see docs/CONTENT-REQUIRED.md). Replace with real
+// photography or the licensed hero video before launch.
+export const heroMedia: HeroMedia = {
+  image: {
+    src: "/images/ranges/4x4-outback.jpg",
+    alt: "Dark grey dual-cab 4x4 ute driving on a red dirt outback track at sunset",
+    position: "60% 62%",
+  },
+  // video: { mp4: "/videos/hero.mp4", webm: "/videos/hero.webm" },
+};
+
+/**
+ * The previous three-slide hero carousel. Not shown while the hero uses a single
+ * background image or video; kept so the slides can be restored if needed.
+ */
+
 /** `{count}` is replaced with the live number of tyre models, spelled out. */
 export const heroSlides: HeroSlide[] = [
   {

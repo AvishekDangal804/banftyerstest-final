@@ -24,8 +24,8 @@ export default function PageHero({ eyebrow, title, description, image, children,
     <section
       className={`relative isolate overflow-hidden bg-stone-50 ${
         compact
-          ? "pb-12 pt-[calc(var(--spacing-header)+2rem)] md:pb-16 md:pt-[calc(var(--spacing-header)+3rem)]"
-          : "pb-14 pt-[calc(var(--spacing-header)+2rem)] md:pb-20 md:pt-[calc(var(--spacing-header)+3rem)]"
+          ? "pb-10 pt-[calc(var(--spacing-header)+1.75rem)] md:pb-12 md:pt-[calc(var(--spacing-header)+2.5rem)]"
+          : "pb-12 pt-[calc(var(--spacing-header)+1.75rem)] md:pb-14 md:pt-[calc(var(--spacing-header)+2.5rem)]"
       }`}
     >
       <Container>
@@ -36,8 +36,8 @@ export default function PageHero({ eyebrow, title, description, image, children,
               <Eyebrow>{eyebrow}</Eyebrow>
             </div>
             <h1
-              className={`animate-fade-up font-display font-bold leading-[0.95] tracking-[-0.02em] text-ink text-balance [animation-delay:60ms] ${
-                compact ? "text-5xl md:text-6xl" : "text-[3rem] sm:text-6xl lg:text-[4.75rem]"
+              className={`animate-fade-up font-display font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-ink text-balance [animation-delay:60ms] ${
+                compact ? "text-5xl md:text-6xl" : "text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"
               }`}
             >
               {typeof title === "string" ? <RedStop>{title}</RedStop> : title}
@@ -52,7 +52,7 @@ export default function PageHero({ eyebrow, title, description, image, children,
 
           {image && (
             <div className="lg:col-span-6">
-              <div className="animate-fade-up relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-charcoal-900 shadow-[var(--shadow-lift)] [animation-delay:120ms] lg:aspect-[5/4]">
+              <div className="animate-fade-up relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-charcoal-900 shadow-[var(--shadow-lift)] [animation-delay:120ms] lg:aspect-[4/3]">
                 <Image
                   src={image.src}
                   alt={image.alt}

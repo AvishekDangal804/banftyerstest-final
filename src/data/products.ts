@@ -56,6 +56,8 @@ export type Product = {
   specs: SpecRow[];
   images: {
     main?: ProductImage;
+    /** The same tyre photo, cut out and re-lit on BANFF's red studio backdrop. Used on cards and showcases. */
+    studio?: ProductImage;
     tread?: ProductImage;
     gallery?: ProductImage[];
   };
@@ -81,12 +83,37 @@ const toImage = ({ file, ...rest }: ImageInput): ProductImage => ({
   ...rest,
 });
 
+/**
+ * Models with a red-studio version of their main photo in /images/studio/<slug>.jpg.
+ * These are the original product photos with the background replaced; the tyre,
+ * wheel and sidewall lettering are unchanged.
+ */
+const STUDIO_PHOTOS = new Set([
+  "trail-at",
+  "road-ht",
+  "mud-mt",
+  "x-terrain",
+  "urban-suv",
+  "sand-trek",
+  "touring-ls",
+  "eco-drive",
+  "sport-uhp",
+  "van-commercial",
+  "super-single",
+  "drive-hd",
+]);
+
 function model({ image, tread, gallery, ...rest }: ModelInput): Product {
+  const studio: ProductImage | undefined =
+    image && STUDIO_PHOTOS.has(rest.slug)
+      ? { src: `/images/studio/${rest.slug}.jpg`, alt: `${image.alt}, on a red studio backdrop`, width: 1200, height: 1000 }
+      : undefined;
   return {
     ...rest,
     kind: "tyre",
     images: {
       ...(image ? { main: toImage(image) } : {}),
+      ...(studio ? { studio } : {}),
       ...(tread ? { tread: toImage(tread) } : {}),
       ...(gallery?.length ? { gallery: gallery.map(toImage) } : {}),
     },

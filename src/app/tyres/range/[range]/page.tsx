@@ -69,7 +69,7 @@ export default async function RangePage({ params }: Props) {
       <Section tone="white" aria-labelledby="models-heading">
         <SectionHeading id="models-heading" eyebrow={range.name} heading="Models in this range." />
         {models.length > 0 ? (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
             {models.map((product, i) => (
               <ProductCard key={product.slug} index={i} product={product} />
             ))}
@@ -83,7 +83,7 @@ export default async function RangePage({ params }: Props) {
         <Section tone="stone" aria-labelledby="other-ranges-heading">
           <SectionHeading id="other-ranges-heading" eyebrow="Keep exploring" heading="Other BANFF tyre ranges." />
           <div
-            className={`mt-10 grid gap-5 md:grid-cols-2 md:gap-6 lg:mt-12 ${otherRanges.length > 2 ? "lg:grid-cols-3" : ""}`}
+            className={`mt-8 grid gap-3 md:grid-cols-2 md:gap-4 ${otherRanges.length > 2 ? "lg:grid-cols-3" : ""}`}
           >
             {otherRanges.map((r, i) => (
               <RangeCard
@@ -91,6 +91,7 @@ export default async function RangePage({ params }: Props) {
                 range={r}
                 index={i}
                 modelCount={getProductsInRange(r.slug).length}
+                models={getProductsInRange(r.slug).map((p) => p.name.replace(/^BANFF\s+/, ""))}
                 wide={otherRanges.length <= 2}
               />
             ))}

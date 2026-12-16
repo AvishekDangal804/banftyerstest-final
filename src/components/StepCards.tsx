@@ -26,25 +26,26 @@ const ICONS: ReactNode[] = [
 ];
 
 /**
- * "Why BANFF" benefit blocks: four cards that rise into view one after
- * another, each with a line icon and a red rule that draws in on reveal.
+ * "Why BANFF" benefit blocks for the charcoal band: four cards that rise into
+ * view one after another, each with a red line icon and a red rule that
+ * draws in on reveal.
  */
 export default function StepCards({ steps }: { steps: Step[] }) {
   return (
-    <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
+    <ol className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:mt-12 lg:grid-cols-4">
       {steps.map((step, i) => (
         <li
           key={step.title}
           data-reveal
           style={{ "--reveal-delay": `${i * 110}ms` } as CSSProperties}
-          className="group/benefit relative flex flex-col overflow-hidden rounded-[1.5rem] border border-stone-200 bg-white p-7 transition-[box-shadow,transform] duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] lg:p-8"
+          className="group/benefit relative flex flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 transition-[background-color,transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07] lg:p-7"
         >
           <span
             aria-hidden
             className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-banff-red transition-transform delay-500 duration-1000 ease-out-soft group-[.is-revealed]/benefit:scale-x-100"
           />
           <div className="flex items-start justify-between">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-100 text-ink transition-colors duration-500 group-hover/benefit:bg-banff-red group-hover/benefit:text-white">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-banff-red/15 text-banff-red transition-colors duration-500 group-hover/benefit:bg-banff-red group-hover/benefit:text-white">
               <svg
                 aria-hidden
                 viewBox="0 0 24 24"
@@ -58,14 +59,14 @@ export default function StepCards({ steps }: { steps: Step[] }) {
                 {ICONS[i % ICONS.length]}
               </svg>
             </span>
-            <span className="font-display text-sm font-semibold tabular-nums text-stone-400">
+            <span className="font-display text-sm font-semibold tabular-nums text-white/35">
               {String(i + 1).padStart(2, "0")}
             </span>
           </div>
-          <h3 className="mt-10 font-display text-[1.65rem] font-bold leading-[1.02] tracking-[-0.01em] text-ink">
+          <h3 className="mt-8 font-display text-[1.6rem] font-bold uppercase leading-[1] text-white">
             {step.title}
           </h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-stone-600">{step.description}</p>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/65">{step.description}</p>
         </li>
       ))}
     </ol>

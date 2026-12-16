@@ -9,6 +9,19 @@
 
 export type NavLink = { href: string; label: string };
 
+/**
+ * BANFF Tyres logo. `onDark` is the supplied artwork (white wordmark, red
+ * swoosh and speed lines); `onLight` is the same artwork with the white
+ * lettering set in charcoal for white backgrounds. Red parts are unchanged.
+ */
+export const logo = {
+  onDark: "/brand/banff-tyres-logo-white.png",
+  onLight: "/brand/banff-tyres-logo-dark.png",
+  width: 1640,
+  height: 459,
+  alt: "BANFF Tyres",
+} as const;
+
 export const site = {
   name: "BANFF Tyres",
   shortName: "BANFF",
@@ -19,10 +32,10 @@ export const site = {
   footerBlurb:
     "BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for Australian roads, with BANFF Wheels coming soon.",
   ogImage: {
-    src: "/images/social/og-banff.jpg",
+    src: "/images/social/og-banff-tyres.jpg",
     width: 1200,
     height: 630,
-    alt: "BANFF Tyres & Wheels logo beside a line-up of BANFF tyres",
+    alt: "BANFF Tyres logo beside three BANFF 4x4 tyres on a red studio backdrop",
   },
   contact: {
     email: "sales@banfftyres.com.au" as string | null,

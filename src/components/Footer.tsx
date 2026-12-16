@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { mainNav, site } from "@/data/site";
+import { logo, mainNav, site } from "@/data/site";
 import { getProductsInRange, getRanges, rangeHref } from "@/lib/products";
 import { ArrowIcon } from "./Button";
 import Container from "./Container";
@@ -19,8 +19,8 @@ export default function Footer() {
         <Container className="pb-10 pt-16 md:pt-20">
           <div className="grid gap-12 md:grid-cols-12 md:gap-8">
             <div className="flex flex-col gap-6 md:col-span-12 lg:col-span-4">
-              <Link href="/" aria-label="BANFF Tyres & Wheels — home" className="w-fit">
-                <Image src="/logo.png" alt="BANFF Tyres & Wheels" width={1397} height={318} sizes="220px" className="h-10 w-auto" />
+              <Link href="/" aria-label="BANFF Tyres — home" className="w-fit">
+                <Image src={logo.onDark} alt={logo.alt} width={logo.width} height={logo.height} sizes="230px" className="h-14 w-auto" />
               </Link>
               <p className="max-w-sm text-[15px] leading-relaxed text-white/60">{site.footerBlurb}</p>
             </div>

@@ -2,10 +2,10 @@
 
 /*
  * BANFF design system
- * Light, warm and confident: white and warm stone-grey surfaces, charcoal
- * type, and BANFF red used sparingly for actions, active states and the
- * full stop on headlines. Charcoal is reserved for the footer and small
- * moments of contrast, so the site never reads as a dark theme.
+ * Premium automotive with a bold red studio: white and warm stone-grey
+ * surfaces carry most of the site, charcoal and black give contrast in the
+ * hero and feature bands, and BANFF red marks actions, accents and the
+ * deep-red product studio. Roughly 60% light, 25% charcoal, 15% red.
  */
 @theme {
   /* Surfaces: white + warm stone greys */
@@ -28,6 +28,10 @@
   --color-banff-red: #d71920;
   --color-banff-red-dark: #b0131a;
   --color-banff-red-50: #fcefee;
+  --color-banff-red-800: #8e0f14;
+  --color-banff-red-900: #5c080c;
+  --color-banff-red-950: #2e0407;
+  --color-black: #0e0f11;
 
   /* Logo green, used only for success states */
   --color-banff-green: #2bae4d;
@@ -38,10 +42,11 @@
 
   --container-content: 1320px;
 
-  --spacing-section: 7rem;
-  --spacing-section-tablet: 5.5rem;
-  --spacing-section-mobile: 4rem;
-  --spacing-header: 5rem;
+  /* Compact, connected rhythm: sections sit close together. */
+  --spacing-section: 5rem;
+  --spacing-section-tablet: 4.25rem;
+  --spacing-section-mobile: 3.5rem;
+  --spacing-header: 4.5rem;
 
   --shadow-card: 0 1px 2px rgba(27, 29, 32, 0.04), 0 8px 24px -12px rgba(27, 29, 32, 0.12);
   --shadow-lift: 0 2px 4px rgba(27, 29, 32, 0.04), 0 28px 60px -28px rgba(27, 29, 32, 0.32);
@@ -69,6 +74,24 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 

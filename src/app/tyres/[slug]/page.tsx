@@ -57,8 +57,9 @@ export default async function TyreDetailPage({ params }: Props) {
   if (!product) notFound();
 
   const range = getRangeBySlug(product.range);
-  const related = getRelatedProducts(product, 3);
-  const gallery = [product.images.main, ...(product.images.gallery ?? [])].filter(
+  const related = getRelatedProducts(product, 4);
+  // Red studio shot first, then the original photo and any extra views.
+  const gallery = [product.images.studio, product.images.main, ...(product.images.gallery ?? [])].filter(
     (img): img is NonNullable<typeof img> => Boolean(img),
   );
   const enquiryHref = `/contact?product=${encodeURIComponent(product.slug)}`;
@@ -240,7 +241,7 @@ export default async function TyreDetailPage({ params }: Props) {
               View all tyres
             </Button>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {related.map((p, i) => (
               <ProductCard key={p.slug} index={i} product={p} rangeName={getRangeBySlug(p.range)?.name} />
             ))}

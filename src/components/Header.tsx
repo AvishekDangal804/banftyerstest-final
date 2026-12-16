@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { mainNav } from "@/data/site";
+import { logo, mainNav } from "@/data/site";
 import { getProductsInRange, getRanges, rangeHref } from "@/lib/products";
 import { ArrowIcon } from "./Button";
 import Container from "./Container";
@@ -80,6 +80,8 @@ export default function Header() {
   };
 
   const solid = scrolled || menuOpen || tyresOpen;
+  // On the homepage the header sits over the dark hero photo until it turns solid.
+  const overlay = pathname === "/" && !solid;
 
   return (
     <>
@@ -87,19 +89,31 @@ export default function Header() {
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
           solid
             ? "border-b border-stone-200 bg-white/90 shadow-[0_10px_30px_-20px_rgba(27,29,32,0.25)] backdrop-blur-xl"
+            : overlay
+            ? "border-b border-white/10 bg-gradient-to-b from-black/55 to-transparent"
             : "border-b border-transparent bg-transparent"
         }`}
       >
         <Container className="flex h-header items-center justify-between gap-6">
-          <Link href="/" className="flex shrink-0 items-center" aria-label="BANFF Tyres & Wheels — home">
+          <Link href="/" className="relative flex shrink-0 items-center" aria-label="BANFF Tyres — home">
             <Image
-              src="/logo-dark.png"
-              alt="BANFF Tyres & Wheels"
-              width={1397}
-              height={318}
+              src={logo.onLight}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
               preload
               sizes="200px"
-              className="h-9 w-auto md:h-10"
+              className={`h-10 w-auto transition-opacity duration-300 md:h-12 ${overlay ? "opacity-0" : "opacity-100"}`}
+            />
+            <Image
+              src={logo.onDark}
+              alt=""
+              aria-hidden
+              width={logo.width}
+              height={logo.height}
+              preload
+              sizes="200px"
+              className={`absolute inset-0 h-10 w-auto transition-opacity duration-300 md:h-12 ${overlay ? "opacity-100" : "opacity-0"}`}
             />
           </Link>
 
@@ -120,7 +134,13 @@ export default function Header() {
                         href={link.href}
                         aria-current={active ? "page" : undefined}
                         className={`relative block px-4 py-2.5 text-[15px] font-medium transition-colors ${
-                          active ? "text-ink" : "text-stone-600 hover:text-ink"
+                          overlay
+                            ? active
+                              ? "text-white"
+                              : "text-white/75 hover:text-white"
+                            : active
+                              ? "text-ink"
+                              : "text-stone-600 hover:text-ink"
                         } ${isTyres ? "pr-1.5" : ""}`}
                       >
                         {link.label}
@@ -138,7 +158,9 @@ export default function Header() {
                           aria-expanded={tyresOpen}
                           aria-controls="tyres-menu"
                           onClick={() => setTyresOpen((o) => !o)}
-                          className="mr-2 inline-flex h-8 w-6 items-center justify-center text-stone-500 hover:text-ink"
+                          className={`mr-2 inline-flex h-8 w-6 items-center justify-center ${
+                            overlay ? "text-white/70 hover:text-white" : "text-stone-500 hover:text-ink"
+                          }`}
                         >
                           <svg
                             aria-hidden
@@ -220,7 +242,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="group hidden h-11 items-center gap-2 rounded-full bg-banff-red px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors duration-300 hover:bg-banff-red-dark sm:inline-flex"
+              className="group hidden h-11 items-center gap-2 rounded-full bg-banff-red px-5 font-display text-[15px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors duration-300 hover:bg-banff-red-dark sm:inline-flex"
             >
               Product enquiry
               <ArrowIcon className="h-3.5 w-3.5" />
@@ -228,7 +250,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
+              className={`-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden ${overlay ? "text-white" : "text-ink"}`}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}

@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import FeatureBlock from "@/components/FeatureBlock";
 import Button from "@/components/Button";
+import { logo } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -49,9 +50,11 @@ export default function AboutPage() {
         title="A tyre brand of its own."
         description="BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for Australian roads, and backs them with real, local support."
         image={{
-          src: "/images/brand/warehouse.jpg",
-          alt: "Warehouse aisle stocked with tyres beneath an illuminated BANFF Tyres & Wheels sign",
-          position: "50% 30%",
+          // The warehouse photo (/images/brand/warehouse.jpg) shows the previous logo on its
+          // sign, so it is not used until it is replaced.
+          src: "/images/about/workshop.jpg",
+          alt: "Stack of four BANFF tyres in a clean workshop with an SUV on a lift behind",
+          position: "50% 60%",
         }}
       />
 
@@ -84,8 +87,8 @@ export default function AboutPage() {
             className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-stone-100 shadow-[var(--shadow-lift)] lg:col-span-6 lg:aspect-auto lg:min-h-[560px]"
           >
             <Image
-              src="/images/about/workshop.jpg"
-              alt="Stack of four BANFF tyres in a clean workshop with an SUV on a lift behind"
+              src="/images/studio/trail-at.jpg"
+              alt="BANFF Trail-A/T all-terrain tyre with BANFF sidewall lettering on a red studio backdrop"
               fill
               sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
               className="object-cover"
@@ -126,10 +129,10 @@ export default function AboutPage() {
             className="order-2 flex aspect-[16/10] items-center justify-center rounded-[1.75rem] bg-charcoal-950 p-10 md:p-16 lg:order-1 lg:col-span-6"
           >
             <Image
-              src="/logo.png"
-              alt="The BANFF Tyres & Wheels logo"
-              width={1397}
-              height={318}
+              src={logo.onDark}
+              alt="The BANFF Tyres logo"
+              width={logo.width}
+              height={logo.height}
               sizes="(min-width: 1024px) 480px, 80vw"
               className="h-auto w-full max-w-md"
             />
@@ -137,8 +140,9 @@ export default function AboutPage() {
           <div className="order-1 flex flex-col gap-6 lg:order-2 lg:col-span-6">
             <SectionHeading id="identity-heading" eyebrow="Identity" heading="One mark, from logo to sidewall." />
             <p data-reveal className="text-base leading-relaxed text-stone-600 md:text-lg">
-              The BANFF mark pairs a tyre tread with the BANFF &ldquo;B&rdquo;, finished in the brand&apos;s navy, green
-              and bright blue. The same identity appears on BANFF vehicles and on the sidewall of BANFF tyres.
+              The BANFF Tyres mark sets the BANFF wordmark in bold italic capitals, with a red swoosh above and twin
+              red speed lines beside the word &ldquo;Tyres&rdquo;. BANFF red carries through this website as the
+              brand&apos;s accent colour.
             </p>
           </div>
         </div>
