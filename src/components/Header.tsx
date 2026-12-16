@@ -27,6 +27,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [tyresOpen, setTyresOpen] = useState(false);
   const closeTimer = useRef<number | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -43,16 +44,28 @@ export default function Header() {
     setTyresOpen(false);
   }
 
-  // Lock page scroll and allow Escape while the mobile menu is open.
+  // While the mobile menu is open: lock page scroll, allow Escape, keep keyboard
+  // focus inside the menu (the page behind is made inert), and return focus
+  // to the menu button when it closes.
   useEffect(() => {
     if (!menuOpen) return;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
+    const behind = [document.getElementById("main"), document.querySelector("body > footer"), ...document.querySelectorAll("body > section")];
+    behind.forEach((el) => el?.setAttribute("inert", ""));
+    // Move focus into the menu once its fade-in transition has finished.
+    const focusTimer = window.setTimeout(() => {
+      document.querySelector<HTMLAnchorElement>("#mobile-menu a")?.focus({ preventScroll: true });
+    }, 320);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
+    const toggleButton = menuButtonRef.current;
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = overflow;
+      behind.forEach((el) => el?.removeAttribute("inert"));
       window.removeEventListener("keydown", onKey);
+      toggleButton?.focus({ preventScroll: true });
     };
   }, [menuOpen]);
 
@@ -249,6 +262,7 @@ export default function Header() {
             </Link>
 
             <button
+              ref={menuButtonRef}
               type="button"
               className={`-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden ${overlay ? "text-white" : "text-ink"}`}
               aria-expanded={menuOpen}

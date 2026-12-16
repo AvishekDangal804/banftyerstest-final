@@ -42,7 +42,7 @@ export function buttonClasses(
       surface === "dark" ? "text-white hover:text-white/75" : "text-ink hover:text-banff-red"
     }`;
   }
-  const base = `group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold tracking-[0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98] ${
+  const base = `group inline-flex items-center justify-center gap-2.5 rounded-full font-display font-bold uppercase tracking-[0.08em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98] ${
     size === "lg" ? "h-14 px-8 text-base" : "h-12 px-6 text-[15px]"
   }`;
   if (variant === "accent") {

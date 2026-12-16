@@ -42,7 +42,7 @@ export default function RangeCard({
         sizes={sizes ?? (wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 1320px) 430px, (min-width: 640px) 33vw, 100vw")}
         className="-z-10 object-cover transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.06]"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,15,17,0.95)_0%,rgba(14,15,17,0.55)_42%,transparent_72%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(14,15,17,0.95)_0%,rgba(14,15,17,0.55)_42%,transparent_72%),linear-gradient(180deg,rgba(14,15,17,0.55)_0%,transparent_28%)]" />
 
       <span className="absolute left-5 top-5 flex items-baseline gap-2 font-display md:left-6 md:top-6">
         <span className="text-4xl font-extrabold leading-none md:text-[2.75rem]">{String(modelCount).padStart(2, "0")}</span>

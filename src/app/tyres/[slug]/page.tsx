@@ -101,8 +101,14 @@ export default async function TyreDetailPage({ params }: Props) {
             <div className="flex flex-col gap-8 lg:col-span-5 lg:pt-4">
               <div className="animate-fade-up flex flex-col gap-5 [animation-delay:80ms]">
                 {range && <Eyebrow>{range.name}</Eyebrow>}
-                <h1 className="font-display text-[3rem] font-bold leading-[0.92] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.5rem]">
-                  {product.name}
+                <h1 className="font-display font-extrabold uppercase leading-[0.92] tracking-[-0.005em] text-ink">
+                  {/* Full model name, with "BANFF" on its own line so the model never breaks at its hyphen */}
+                  <span className="block text-[1.6rem] tracking-[0.06em] text-stone-500 sm:text-[2rem]">
+                    {product.name.startsWith("BANFF ") ? "BANFF" : ""}
+                  </span>
+                  <span className="block whitespace-nowrap text-[2.6rem] sm:text-6xl lg:text-[clamp(2.75rem,4.3vw,3.9rem)]">
+                    {product.name.replace(/^BANFF\s+/, "")}
+                  </span>
                 </h1>
                 <p className={`text-lg leading-relaxed text-stone-600 md:text-xl ${pending}`}>{product.summary}</p>
               </div>

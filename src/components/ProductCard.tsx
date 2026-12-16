@@ -56,11 +56,12 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
         <p className="mt-1.5 hidden text-[14px] leading-relaxed text-stone-600 sm:line-clamp-2">
           {product.summary}
         </p>
-        <dl className="mt-auto hidden border-t border-stone-200 pt-2.5 text-[13.5px] sm:mt-3 sm:block">
+        <div className="mt-auto">
+        <dl className="hidden border-t border-stone-200 pt-2.5 text-[13.5px] sm:mt-3 sm:block">
           <dt className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-stone-500">Application</dt>
           <dd className="mt-0.5 text-ink">{product.application}</dd>
         </dl>
-        <div className="mt-auto flex items-center justify-between pt-3 sm:mt-3 sm:pt-0">
+        <div className="flex items-center justify-between pt-3 sm:mt-3 sm:pt-0">
           <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink sm:text-[14.5px]">
             View details
             <span aria-hidden className="text-banff-red transition-transform duration-300 group-hover:translate-x-1">
@@ -77,6 +78,7 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
               <path d="m4 7 8 6 8-6" />
             </svg>
           </Link>
+        </div>
         </div>
       </div>
     </article>

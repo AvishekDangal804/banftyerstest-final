@@ -38,14 +38,14 @@ export default function StepCards({ steps }: { steps: Step[] }) {
           key={step.title}
           data-reveal
           style={{ "--reveal-delay": `${i * 110}ms` } as CSSProperties}
-          className="group/benefit relative flex flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 transition-[background-color,transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07] lg:p-7"
+          className="group/benefit relative flex flex-col overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-6 transition-[background-color,transform,border-color] duration-500 ease-out-soft hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07] max-sm:p-5 lg:p-7"
         >
           <span
             aria-hidden
             className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-banff-red transition-transform delay-500 duration-1000 ease-out-soft group-[.is-revealed]/benefit:scale-x-100"
           />
           <div className="flex items-start justify-between">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-banff-red/15 text-banff-red transition-colors duration-500 group-hover/benefit:bg-banff-red group-hover/benefit:text-white">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14 bg-banff-red/15 text-banff-red transition-colors duration-500 group-hover/benefit:bg-banff-red group-hover/benefit:text-white">
               <svg
                 aria-hidden
                 viewBox="0 0 24 24"
@@ -63,7 +63,7 @@ export default function StepCards({ steps }: { steps: Step[] }) {
               {String(i + 1).padStart(2, "0")}
             </span>
           </div>
-          <h3 className="mt-8 font-display text-[1.6rem] font-bold uppercase leading-[1] text-white">
+          <h3 className="mt-5 font-display text-[1.45rem] font-bold uppercase leading-[1] text-white sm:mt-8 sm:text-[1.6rem]">
             {step.title}
           </h3>
           <p className="mt-3 text-[15px] leading-relaxed text-white/65">{step.description}</p>
