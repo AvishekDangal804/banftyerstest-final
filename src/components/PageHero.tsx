@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { ReactNode } from "react";
 import Container from "./Container";
-import { Eyebrow } from "./SectionHeading";
+import { Eyebrow, RedStop } from "./SectionHeading";
 
 type PageHeroProps = {
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
-  image?: { src: string; alt: string; position?: string; /** Image already dark: show at full strength. */ full?: boolean };
+  image?: { src: string; alt: string; position?: string; /** Kept for compatibility; images always show at full strength. */ full?: boolean };
   children?: ReactNode;
   /** Content rendered above the eyebrow, e.g. breadcrumbs. */
   top?: ReactNode;
@@ -15,53 +15,56 @@ type PageHeroProps = {
   compact?: boolean;
 };
 
-/** Shared hero for inner pages: cinematic image band with HTML copy overlay. */
+/**
+ * Shared hero for inner pages: warm stone band with large display type on
+ * the left and, when an image is given, a framed photograph on the right.
+ */
 export default function PageHero({ eyebrow, title, description, image, children, top, compact = false }: PageHeroProps) {
   return (
     <section
-      className={`relative isolate overflow-hidden bg-navy-950 ${
+      className={`relative isolate overflow-hidden bg-stone-50 ${
         compact
-          ? "pb-8 pt-[calc(var(--spacing-header)+1.5rem)] md:pb-10 md:pt-[calc(var(--spacing-header)+2rem)]"
-          : "pb-12 pt-[calc(var(--spacing-header)+2.5rem)] md:pb-14 md:pt-[calc(var(--spacing-header)+3.5rem)] lg:pb-16"
+          ? "pb-12 pt-[calc(var(--spacing-header)+2rem)] md:pb-16 md:pt-[calc(var(--spacing-header)+3rem)]"
+          : "pb-14 pt-[calc(var(--spacing-header)+2rem)] md:pb-20 md:pt-[calc(var(--spacing-header)+3rem)]"
       }`}
     >
-      {image && (
-        <>
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            preload
-            sizes="100vw"
-            className={`-z-10 object-cover ${image.full ? "" : "opacity-60"}`}
-            style={{ objectPosition: image.position ?? "70% 50%" }}
-          />
-          <div
-            aria-hidden
-            className={`absolute inset-0 -z-10 bg-gradient-to-r ${
-              image.full
-                ? "from-navy-950/90 via-navy-950/40 to-transparent"
-                : "from-navy-950 via-navy-950/85 to-navy-950/30"
-            }`}
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/70 to-transparent" />
-        </>
-      )}
       <Container>
-        {top && <div className="mb-8">{top}</div>}
-        <div className="flex max-w-3xl flex-col gap-5">
-          <Eyebrow surface="dark">{eyebrow}</Eyebrow>
-          <h1
-            className={`font-heading font-bold leading-[1.08] tracking-tight text-white text-balance ${
-              compact ? "text-4xl md:text-5xl" : "text-4xl md:text-5xl lg:text-6xl"
-            }`}
-          >
-            {title}
-          </h1>
-          {description && (
-            <p className="max-w-2xl text-base leading-relaxed text-white/70 text-pretty md:text-lg">{description}</p>
+        {top && <div className="mb-8 md:mb-10">{top}</div>}
+        <div className={`grid items-center gap-10 ${image ? "lg:grid-cols-12 lg:gap-14" : ""}`}>
+          <div className={`flex flex-col gap-6 ${image ? "lg:col-span-6" : "max-w-4xl"}`}>
+            <div className="animate-fade-up">
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </div>
+            <h1
+              className={`animate-fade-up font-display font-bold leading-[0.95] tracking-[-0.02em] text-ink text-balance [animation-delay:60ms] ${
+                compact ? "text-5xl md:text-6xl" : "text-[3rem] sm:text-6xl lg:text-[4.75rem]"
+              }`}
+            >
+              {typeof title === "string" ? <RedStop>{title}</RedStop> : title}
+            </h1>
+            {description && (
+              <p className="animate-fade-up max-w-2xl text-base leading-relaxed text-stone-600 text-pretty [animation-delay:120ms] md:text-lg">
+                {description}
+              </p>
+            )}
+            {children && <div className="animate-fade-up [animation-delay:180ms]">{children}</div>}
+          </div>
+
+          {image && (
+            <div className="lg:col-span-6">
+              <div className="animate-fade-up relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-charcoal-900 shadow-[var(--shadow-lift)] [animation-delay:120ms] lg:aspect-[5/4]">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  preload
+                  sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: image.position ?? "60% 50%" }}
+                />
+              </div>
+            </div>
           )}
-          {children}
         </div>
       </Container>
     </section>

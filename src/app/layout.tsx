@@ -1,31 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Inter, Barlow } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
+import { body, display } from "./fonts";
 import { site } from "@/data/site";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-heading-src",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body-src",
-  display: "swap",
-});
-
-// Heavy display face for the homepage hero headline and uppercase UI labels.
-const barlow = Barlow({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display-src",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -61,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#081627",
+  themeColor: "#ffffff",
 };
 
 const orgJsonLd = {
@@ -81,12 +60,17 @@ export default function RootLayout({
     <html
       lang="en-AU"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${inter.variable} ${barlow.variable}`}
+      className={`${display.variable} ${body.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Enables scroll-reveal styles only when JavaScript runs. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-screen flex-col overflow-x-clip font-body">
         <a
           href="#main"
-          className="sr-only z-[60] rounded-md bg-white px-4 py-2 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] rounded-full bg-charcoal-900 px-5 py-2.5 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
@@ -95,6 +79,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <RevealObserver />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>
     </html>

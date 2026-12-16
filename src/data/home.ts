@@ -6,9 +6,15 @@
 
 export type HeroSlide = {
   id: string;
-  /** Each line renders on its own row, followed by an accent full stop. */
+  /**
+   * Each line renders on its own row, followed by a red full stop. The first
+   * slide's lines are the homepage headline ("One name. Twelve tyres.") and
+   * its description is the lead paragraph beside the carousel.
+   */
   titleLines: string[];
   description: string;
+  /** Short caption shown on the photo while this slide is visible. */
+  caption: string;
   image: { src: string; alt: string };
   /** CSS object-position, so the subject stays in frame. */
   position: string;
@@ -23,6 +29,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "range",
     titleLines: ["One name", "{count} tyres"],
+    caption: "4x4 & SUV, passenger and commercial",
     description:
       "The BANFF range covers 4x4 & SUV, passenger and commercial tyres, each with its own intended application.",
     image: { src: "/images/hero/hero-ute.jpg", alt: "Dark grey dual-cab 4x4 ute on all-terrain tyres in a dark studio" },
@@ -32,6 +39,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "4x4",
     titleLines: ["Highway to", "mud terrain"],
+    caption: "Highway to mud terrain",
     description:
       "From Urban-SUV and Road-H/T to Trail-A/T, Mud-MT, X-Terrain and Sand-Trek: a BANFF tread for every 4x4 & SUV.",
     image: { src: "/images/hero/hero-mud.jpg", alt: "Mud-terrain tyre with mud flying off the tread" },
@@ -41,6 +49,7 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "commercial",
     titleLines: ["Touring to", "heavy duty"],
+    caption: "Touring to heavy duty",
     description:
       "From the Eco-Drive and Sport-UHP for passenger cars to the Van-Commercial, Super-Single and Drive-HD for commercial work.",
     image: { src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },

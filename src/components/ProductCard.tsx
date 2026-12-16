@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Product } from "@/data/products";
 import { productHref } from "@/lib/products";
 import { ArrowIcon } from "./Button";
@@ -9,24 +10,28 @@ type ProductCardProps = {
   product: Product;
   rangeName?: string;
   headingLevel?: "h2" | "h3";
+  /** Position in a grid, used to stagger the scroll reveal. */
+  index?: number;
 };
 
-export default function ProductCard({ product, rangeName, headingLevel: Heading = "h3" }: ProductCardProps) {
+export default function ProductCard({ product, rangeName, headingLevel: Heading = "h3", index = 0 }: ProductCardProps) {
   const image = product.images.main;
 
   return (
     <Link
       href={productHref(product)}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-grey-200 bg-white transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-grey-200 hover:shadow-[0_24px_50px_-20px_rgba(14,34,56,0.25)]"
+      data-reveal
+      style={{ "--reveal-delay": `${(index % 3) * 90}ms` } as CSSProperties}
+      className="group flex h-full flex-row overflow-hidden rounded-[1.25rem] border border-stone-200 bg-white transition-[box-shadow,border-color] duration-500 ease-out-soft hover:border-stone-300 hover:shadow-[var(--shadow-lift)] sm:flex-col"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-grey-100">
+      <div className="relative min-h-40 w-[38%] shrink-0 overflow-hidden bg-stone-100 sm:aspect-[4/3] sm:min-h-0 sm:w-auto">
         {image ? (
           <Image
             src={image.src}
             alt={image.alt}
             fill
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-            className={`transition-transform duration-500 group-hover:scale-105 ${
+            sizes="(min-width: 1320px) 420px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 40vw"
+            className={`transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.045] ${
               image.fit === "contain" ? "object-contain p-8" : "object-cover"
             }`}
           />
@@ -34,23 +39,32 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
           <TyrePlaceholder />
         )}
         {rangeName && (
-          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink shadow-sm backdrop-blur">
+          <span className="absolute left-4 top-4 hidden rounded-full bg-white/95 px-3 py-1 font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-ink shadow-sm sm:block">
             {rangeName}
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
-        <div className="flex flex-col gap-2">
-          <Heading className="font-heading text-xl font-bold tracking-tight text-ink">{product.name}</Heading>
-          <p className="text-sm leading-relaxed text-grey-600">{product.summary}</p>
+      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:gap-4 sm:p-6 lg:p-7">
+        <div className="flex flex-col gap-1.5 sm:gap-2">
+          <Heading className="font-display text-xl font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[1.65rem]">
+            {product.name}
+          </Heading>
+          <p className="line-clamp-2 text-sm leading-relaxed text-stone-600 sm:line-clamp-none sm:text-[15px]">
+            {product.summary}
+          </p>
         </div>
-        <dl className="mt-auto border-t border-grey-200 pt-4 text-sm">
-          <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-grey-400">Application</dt>
+        <dl className="mt-auto border-t border-stone-200 pt-3 text-sm sm:pt-4">
+          <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Application</dt>
           <dd className="mt-1 text-ink">{product.application}</dd>
         </dl>
-        <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent-blue">
-          View details
-          <ArrowIcon />
+        <span className="flex items-center justify-between text-sm font-semibold text-ink sm:text-[15px]">
+          <span className="transition-colors duration-300 group-hover:text-banff-red">View details</span>
+          <span
+            aria-hidden
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-stone-300 transition-[background-color,border-color,color] duration-300 group-hover:border-banff-red group-hover:bg-banff-red group-hover:text-white sm:inline-flex"
+          >
+            <ArrowIcon className="group-hover:translate-x-0" />
+          </span>
         </span>
       </div>
     </Link>

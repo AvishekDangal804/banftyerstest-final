@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
@@ -21,31 +22,37 @@ export default function TyresPage() {
     <>
       <PageHero
         eyebrow="BANFF Tyres"
-        title="The BANFF tyre range"
+        title="The BANFF tyre range."
         description="Browse BANFF tyres by range, then open any model for its overview, available sizes and technical specifications."
-        image={{ src: "/images/hero/tyre-navy.jpg", alt: "Passenger tyre on a dark alloy wheel against a navy background", position: "85% 50%", full: true }}
+        image={{ src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre", position: "50% 55%" }}
       >
-        <nav aria-label="Tyre ranges" className="mt-4 flex flex-wrap gap-2">
-          {ranges.map((range) => (
-            <a
-              key={range.slug}
-              href={`#${range.slug}`}
-              className="rounded-full border border-white/25 px-4 py-2 text-sm font-medium text-white/85 transition-colors hover:border-white hover:text-white"
-            >
-              {range.name}
-            </a>
-          ))}
+        <nav aria-label="Tyre ranges" className="mt-2 flex flex-wrap gap-2">
+          {ranges.map((range) => {
+            const n = getProductsInRange(range.slug).length;
+            return (
+              <a
+                key={range.slug}
+                href={`#${range.slug}`}
+                className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-stone-300 bg-white pl-2 pr-4 text-sm font-semibold text-ink transition-colors duration-300 hover:border-charcoal-900"
+              >
+                <span className="relative h-7 w-7 overflow-hidden rounded-full bg-stone-200">
+                  <Image src={range.image.src} alt="" fill sizes="28px" className="object-cover" />
+                </span>
+                {range.name}
+                <span className="text-xs font-medium text-stone-500">{n}</span>
+              </a>
+            );
+          })}
         </nav>
       </PageHero>
 
-      <div id="ranges" className="scroll-mt-header" />
       {ranges.map((range, i) => {
         const models = getProductsInRange(range.slug);
         return (
           <Section
             key={range.slug}
             id={range.slug}
-            tone={i % 2 === 0 ? "white" : "grey"}
+            tone={i % 2 === 0 ? "white" : "stone"}
             aria-labelledby={`${range.slug}-heading`}
           >
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -60,13 +67,13 @@ export default function TyresPage() {
               </Button>
             </div>
             {models.length > 0 ? (
-              <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {models.map((product) => (
-                  <ProductCard key={product.slug} product={product} />
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+                {models.map((product, j) => (
+                  <ProductCard key={product.slug} index={j} product={product} />
                 ))}
               </div>
             ) : (
-              <p className="mt-10 text-grey-600">Models in this range will be published soon.</p>
+              <p className="mt-10 text-stone-600">Models in this range will be published soon.</p>
             )}
           </Section>
         );
@@ -74,7 +81,7 @@ export default function TyresPage() {
 
       {tyres.length === 0 && (
         <Section>
-          <p className="text-grey-600">BANFF tyre models will be published here soon.</p>
+          <p className="text-stone-600">BANFF tyre models will be published here soon.</p>
         </Section>
       )}
     </>

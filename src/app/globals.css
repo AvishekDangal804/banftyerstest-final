@@ -1,43 +1,56 @@
 @import "tailwindcss";
 
+/*
+ * BANFF design system
+ * Light, warm and confident: white and warm stone-grey surfaces, charcoal
+ * type, and BANFF red used sparingly for actions, active states and the
+ * full stop on headlines. Charcoal is reserved for the footer and small
+ * moments of contrast, so the site never reads as a dark theme.
+ */
 @theme {
-  /* Brand — navy is primary, green + bright blue are accents */
-  --color-navy-950: #081627;
-  --color-navy-900: #0e2238;
-  --color-navy-800: #142c47;
-  --color-navy-700: #1a3550;
-  --color-ink: #0e2238;
+  /* Surfaces: white + warm stone greys */
+  --color-stone-50: #f8f7f4;
+  --color-stone-100: #f2f0ec;
+  --color-stone-200: #e7e3dd;
+  --color-stone-300: #d8d3cb;
+  --color-stone-400: #aaa49b;
+  --color-stone-500: #857f76;
+  --color-stone-600: #645f58;
 
-  /* Charcoal — premium dark sections that are not brand navy */
-  --color-charcoal-950: #0f1114;
-  --color-charcoal-900: #16191e;
-  --color-charcoal-800: #1f232a;
+  /* Charcoal: type and the footer */
+  --color-charcoal-950: #121315;
+  --color-charcoal-900: #1b1d20;
+  --color-charcoal-800: #25282c;
+  --color-charcoal-700: #393c41;
+  --color-ink: #1b1d20;
 
-  /* Neutrals */
-  --color-grey-50: #f7f8fa;
-  --color-grey-100: #f1f3f6;
-  --color-grey-200: #e3e7ec;
-  --color-grey-400: #9aa3ad;
-  --color-grey-600: #5c6670;
+  /* BANFF red: selective accent */
+  --color-banff-red: #d71920;
+  --color-banff-red-dark: #b0131a;
+  --color-banff-red-50: #fcefee;
 
-  --color-accent-green: #2bae4d;
-  --color-accent-blue: #1e8fdb;
-  --color-accent-blue-dark: #1879bb;
+  /* Logo green, used only for success states */
+  --color-banff-green: #2bae4d;
 
-  --font-heading: var(--font-heading-src), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-src), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display-src), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
 
-  --container-content: 1280px;
+  --container-content: 1320px;
 
-  --spacing-section: 2.5rem;
-  --spacing-section-tablet: 2.25rem;
-  --spacing-section-mobile: 2rem;
+  --spacing-section: 7rem;
+  --spacing-section-tablet: 5.5rem;
+  --spacing-section-mobile: 4rem;
   --spacing-header: 5rem;
 
-  --background-image-brand-swoosh: linear-gradient(90deg, #2bae4d 0%, #1e8fdb 100%);
+  --shadow-card: 0 1px 2px rgba(27, 29, 32, 0.04), 0 8px 24px -12px rgba(27, 29, 32, 0.12);
+  --shadow-lift: 0 2px 4px rgba(27, 29, 32, 0.04), 0 28px 60px -28px rgba(27, 29, 32, 0.32);
+  --shadow-float: 0 30px 80px -30px rgba(27, 29, 32, 0.35);
 
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-page-in: page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes progress {
     from {
@@ -51,11 +64,24 @@
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @keyframes page-in {
+    /* Starts just above zero opacity so the browser still counts the first
+       paint for Largest Contentful Paint. */
+    from {
+      opacity: 0.01;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 }
@@ -65,18 +91,39 @@ html {
 }
 
 body {
-  @apply bg-white text-ink antialiased;
+  @apply bg-white font-body text-ink antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
 
 ::selection {
-  background: var(--color-accent-blue);
+  background: var(--color-banff-red);
   color: white;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-blue);
+  outline: 2px solid var(--color-banff-red);
   outline-offset: 3px;
+}
+
+/* Scroll reveal. Content stays visible without JavaScript: the hidden state
+   only applies once the <html> element has the `js` class. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
 }
 
 /* Clearly marked content that is waiting on verified business information. */
@@ -89,6 +136,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

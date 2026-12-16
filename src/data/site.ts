@@ -35,7 +35,7 @@ export const site = {
 
 export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
-  { href: "/tyres", label: "Tyres" },
   { href: "/about", label: "About BANFF" },
+  { href: "/tyres", label: "Tyres" },
   { href: "/contact", label: "Contact" },
 ];

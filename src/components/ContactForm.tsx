@@ -8,7 +8,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 type ProductOption = { slug: string; name: string };
 
 const inputClass =
-  "w-full rounded-md border border-grey-200 bg-white px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-grey-400 focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/20 md:text-sm";
+  "w-full rounded-xl border border-stone-300 bg-white px-4 py-3.5 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-stone-400 hover:border-stone-400 focus:border-charcoal-900 focus:ring-4 focus:ring-stone-200 md:text-[15px]";
 
 export default function ContactForm({ products = [] }: { products?: ProductOption[] }) {
   const searchParams = useSearchParams();
@@ -46,13 +46,13 @@ export default function ContactForm({ products = [] }: { products?: ProductOptio
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col gap-3 rounded-xl border border-accent-green/30 bg-accent-green/5 p-8">
-        <span className="font-heading text-xl font-bold text-ink">Thank you — your enquiry has been sent.</span>
-        <p className="text-sm text-grey-600">We&apos;ll be in touch shortly.</p>
+      <div role="status" className="flex flex-col gap-3 rounded-2xl border border-banff-green/30 bg-banff-green/5 p-8">
+        <span className="font-display text-2xl font-bold text-ink">Thank you — your enquiry has been sent.</span>
+        <p className="text-sm text-stone-600">We&apos;ll be in touch shortly.</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-2 w-fit text-sm font-semibold text-accent-blue hover:text-accent-blue-dark"
+          className="mt-2 w-fit text-sm font-semibold text-ink underline underline-offset-4 hover:text-banff-red"
         >
           Send another enquiry
         </button>
@@ -71,7 +71,7 @@ export default function ContactForm({ products = [] }: { products?: ProductOptio
         {products.length > 0 && (
           <div className="flex flex-col gap-2">
             <label htmlFor="product" className="text-sm font-semibold text-ink">
-              Product of interest <span className="font-normal text-grey-400">(optional)</span>
+              Product of interest <span className="font-normal text-stone-500">(optional)</span>
             </label>
             <select id="product" name="product" defaultValue={initialProduct} className={inputClass} key={initialProduct}>
               <option value="">General enquiry</option>
@@ -98,7 +98,7 @@ export default function ContactForm({ products = [] }: { products?: ProductOptio
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="rounded-xl bg-banff-red-50 px-4 py-3 text-sm text-banff-red-dark">
           {error ?? "Something went wrong sending your message. Please try again."}
         </p>
       )}
@@ -106,7 +106,7 @@ export default function ContactForm({ products = [] }: { products?: ProductOptio
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent-blue px-8 text-sm font-semibold text-white transition-colors hover:bg-accent-blue-dark disabled:opacity-60 sm:w-fit"
+        className="mt-2 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-banff-red px-9 text-base font-semibold text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors hover:bg-banff-red-dark disabled:opacity-60 sm:w-fit"
       >
         {status === "submitting" ? "Sending…" : "Send enquiry"}
       </button>
@@ -132,7 +132,7 @@ function Field({
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={name} className="text-sm font-semibold text-ink">
-        {label} {optional && <span className="font-normal text-grey-400">(optional)</span>}
+        {label} {optional && <span className="font-normal text-stone-500">(optional)</span>}
       </label>
       <input id={name} name={name} type={type} required={required} autoComplete={autoComplete} className={inputClass} />
     </div>

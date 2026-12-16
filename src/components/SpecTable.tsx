@@ -3,7 +3,7 @@ import { ReactNode } from "react";
 /** Labelled empty state used wherever verified data has not been supplied yet. */
 export function PendingData({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-grey-200 bg-grey-50 px-5 py-6 text-sm text-grey-600">
+    <div className="rounded-2xl border border-dashed border-stone-200 bg-stone-50 px-5 py-6 text-sm text-stone-600">
       <span className="pending">{children}</span>
     </div>
   );
@@ -31,16 +31,16 @@ export default function SpecTable<Row extends Record<string, string | undefined>
   const visible = columns.filter((col) => rows.some((row) => row[col.key]));
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-grey-200">
-      <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+    <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+      <table className="w-full min-w-[340px] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="bg-grey-50">
+        <thead className="bg-stone-50">
           <tr>
             {visible.map((col) => (
               <th
                 key={col.key}
                 scope="col"
-                className={`px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-grey-600 ${
+                className={`px-2.5 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em] text-stone-500 ${
                   col.numeric ? "text-right" : ""
                 }`}
               >
@@ -51,14 +51,14 @@ export default function SpecTable<Row extends Record<string, string | undefined>
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-t border-grey-200">
+            <tr key={i} className="border-t border-stone-200 transition-colors hover:bg-stone-50">
               {visible.map((col, c) => {
                 const Cell = c === 0 ? "th" : "td";
                 return (
                   <Cell
                     key={col.key}
                     scope={c === 0 ? "row" : undefined}
-                    className={`px-5 py-3.5 ${c === 0 ? "font-semibold text-ink" : "text-grey-600"} ${
+                    className={`px-2.5 py-3 sm:px-5 sm:py-3.5 ${c === 0 ? "font-semibold text-ink" : "text-stone-600"} ${
                       col.numeric ? "text-right tabular-nums" : ""
                     }`}
                   >
@@ -77,10 +77,10 @@ export default function SpecTable<Row extends Record<string, string | undefined>
 /** Two-column label / value list for technical specifications. */
 export function SpecList({ rows }: { rows: { label: string; value: string }[] }) {
   return (
-    <dl className="divide-y divide-grey-200 rounded-lg border border-grey-200">
+    <dl className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
       {rows.map((row) => (
-        <div key={row.label} className="grid grid-cols-2 gap-4 px-5 py-3.5 text-sm">
-          <dt className="text-grey-600">{row.label}</dt>
+        <div key={row.label} className="grid grid-cols-2 gap-4 px-4 py-3.5 text-sm sm:px-6 sm:py-4 sm:text-[15px]">
+          <dt className="text-stone-600">{row.label}</dt>
           <dd className="text-right font-semibold text-ink">{row.value}</dd>
         </div>
       ))}

@@ -11,7 +11,7 @@ export default function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-grey-200 bg-grey-100">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100">
         {current ? (
           <Image
             src={current.src}
@@ -19,7 +19,8 @@ export default function ProductGallery({ images }: { images: ProductImage[] }) {
             fill
             preload
             sizes="(min-width: 1024px) 560px, 100vw"
-            className={current.fit === "contain" ? "object-contain p-8 md:p-12" : "object-cover"}
+            key={current.src}
+            className={`animate-[page-in_0.5s_ease-out_both] ${current.fit === "contain" ? "object-contain p-8 md:p-12" : "object-cover"}`}
           />
         ) : (
           <TyrePlaceholder label="Photo coming soon" />
@@ -34,8 +35,8 @@ export default function ProductGallery({ images }: { images: ProductImage[] }) {
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1}: ${img.alt}`}
                 aria-pressed={i === active}
-                className={`relative block aspect-square w-full overflow-hidden rounded-lg border bg-grey-100 transition-colors ${
-                  i === active ? "border-accent-blue" : "border-grey-200 hover:border-grey-400"
+                className={`relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-stone-100 transition-colors ${
+                  i === active ? "border-charcoal-900" : "border-transparent hover:border-stone-300"
                 }`}
               >
                 <Image

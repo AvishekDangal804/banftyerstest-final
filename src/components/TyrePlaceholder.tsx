@@ -18,7 +18,7 @@ export default function TyrePlaceholder({
   return (
     <div
       className={`flex h-full w-full flex-col items-center justify-center gap-4 ${
-        dark ? "bg-charcoal-800" : "bg-gradient-to-br from-grey-100 to-grey-200/70"
+        dark ? "bg-charcoal-800" : "bg-gradient-to-br from-stone-100 to-stone-200/70"
       } ${className}`}
     >
       <svg viewBox="0 0 200 200" aria-hidden className="w-2/5 max-w-[180px]">
@@ -53,7 +53,7 @@ export default function TyrePlaceholder({
         ))}
       </svg>
       <span
-        className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? "text-white/45" : "text-grey-400"}`}
+        className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${dark ? "text-white/45" : "text-stone-500"}`}
       >
         {label}
       </span>

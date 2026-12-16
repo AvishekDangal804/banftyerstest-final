@@ -25,13 +25,15 @@ export default function WheelsPage() {
     <>
       <PageHero
         eyebrow="BANFF Wheels"
-        title={wheels.length ? "BANFF Wheels" : "Coming soon"}
+        title={wheels.length ? "BANFF Wheels." : "Coming soon."}
         description="BANFF Wheels is in development. Details on the range will be published here once available."
-        image={{ src: "/images/wheels/teaser.jpg", alt: "Alloy wheel in shadow, lit by a thin blue rim light", position: "80% 50%", full: true }}
+        image={{ src: "/images/wheels/teaser.jpg", alt: "Alloy wheel in shadow, lit by a thin blue rim light", position: "78% 50%" }}
       >
         <div className="mt-4 flex flex-wrap gap-3">
-          <Button href="/tyres">Explore BANFF tyres</Button>
-          <Button href="/contact" variant="secondary" surface="dark">
+          <Button href="/tyres" arrow>
+            Explore BANFF tyres
+          </Button>
+          <Button href="/contact" variant="secondary">
             Register interest
           </Button>
         </div>
@@ -39,10 +41,10 @@ export default function WheelsPage() {
 
       {wheels.length > 0 && (
         <Section tone="white" aria-labelledby="wheels-heading">
-          <SectionHeading id="wheels-heading" eyebrow="The range" heading="BANFF wheels" />
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {wheels.map((wheel) => (
-              <ProductCard key={wheel.slug} product={wheel} />
+          <SectionHeading id="wheels-heading" eyebrow="The range" heading="BANFF wheels." />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+            {wheels.map((wheel, i) => (
+              <ProductCard key={wheel.slug} index={i} product={wheel} />
             ))}
           </div>
         </Section>

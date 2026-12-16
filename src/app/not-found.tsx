@@ -10,13 +10,16 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageHero
+      compact
       eyebrow="404"
       title="We couldn’t find that page."
       description="The page may have moved, or the link may be incorrect."
     >
       <div className="mt-4 flex flex-wrap gap-3">
-        <Button href="/">Back to home</Button>
-        <Button href="/tyres" variant="secondary" surface="dark">
+        <Button href="/" arrow>
+          Back to home
+        </Button>
+        <Button href="/tyres" variant="secondary">
           Explore tyres
         </Button>
       </div>

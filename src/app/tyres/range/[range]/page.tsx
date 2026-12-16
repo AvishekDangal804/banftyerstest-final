@@ -54,37 +54,45 @@ export default async function RangePage({ params }: Props) {
         description={<span className={range.confirmed ? "" : "pending"}>{range.intro}</span>}
         image={{ src: range.image.src, alt: range.image.alt, position: "60% 55%" }}
       >
-        <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+        <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-4 border-t border-stone-300 pt-6">
           <div>
-            <dt className="text-white/50">Models</dt>
-            <dd className="font-heading text-lg font-semibold text-white">{models.length}</dd>
+            <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Models</dt>
+            <dd className="mt-1 font-display text-4xl font-bold leading-none text-ink">{models.length}</dd>
           </div>
           <div>
-            <dt className="text-white/50">Vehicle types</dt>
-            <dd className="font-heading text-lg font-semibold text-white">{range.vehicleTypes.join(" · ")}</dd>
+            <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Vehicle types</dt>
+            <dd className="mt-1 font-display text-4xl font-bold leading-none text-ink">{range.vehicleTypes.join(" · ")}</dd>
           </div>
         </dl>
       </PageHero>
 
       <Section tone="white" aria-labelledby="models-heading">
-        <SectionHeading id="models-heading" eyebrow={range.name} heading="Models in this range" />
+        <SectionHeading id="models-heading" eyebrow={range.name} heading="Models in this range." />
         {models.length > 0 ? (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {models.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+            {models.map((product, i) => (
+              <ProductCard key={product.slug} index={i} product={product} />
             ))}
           </div>
         ) : (
-          <p className="mt-8 text-grey-600">Models in this range will be published soon.</p>
+          <p className="mt-8 text-stone-600">Models in this range will be published soon.</p>
         )}
       </Section>
 
       {otherRanges.length > 0 && (
-        <Section tone="grey" aria-labelledby="other-ranges-heading">
-          <SectionHeading id="other-ranges-heading" eyebrow="Keep exploring" heading="Other BANFF tyre ranges" />
-          <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-            {otherRanges.map((r) => (
-              <RangeCard key={r.slug} range={r} modelCount={getProductsInRange(r.slug).length} />
+        <Section tone="stone" aria-labelledby="other-ranges-heading">
+          <SectionHeading id="other-ranges-heading" eyebrow="Keep exploring" heading="Other BANFF tyre ranges." />
+          <div
+            className={`mt-10 grid gap-5 md:grid-cols-2 md:gap-6 lg:mt-12 ${otherRanges.length > 2 ? "lg:grid-cols-3" : ""}`}
+          >
+            {otherRanges.map((r, i) => (
+              <RangeCard
+                key={r.slug}
+                range={r}
+                index={i}
+                modelCount={getProductsInRange(r.slug).length}
+                wide={otherRanges.length <= 2}
+              />
             ))}
           </div>
         </Section>

@@ -79,8 +79,8 @@ export default async function TyreDetailPage({ params }: Props) {
 
   return (
     <>
-      {/* Title band */}
-      <section className="bg-navy-950 pb-10 pt-[calc(var(--spacing-header)+2rem)] md:pb-12 md:pt-[calc(var(--spacing-header)+2.5rem)]">
+      {/* Product showcase */}
+      <section className="bg-stone-50 pb-section-mobile pt-[calc(var(--spacing-header)+1.5rem)] md:pb-section-tablet md:pt-[calc(var(--spacing-header)+2.5rem)] lg:pb-24">
         <Container>
           <Breadcrumbs
             items={[
@@ -90,64 +90,85 @@ export default async function TyreDetailPage({ params }: Props) {
               { label: product.name, href: productHref(product) },
             ]}
           />
-          <div className="mt-8 flex max-w-3xl flex-col gap-4">
-            {range && <Eyebrow surface="dark">{range.name}</Eyebrow>}
-            <h1 className="font-heading text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl">
-              {product.name}
-            </h1>
-            <p className={`max-w-2xl text-base leading-relaxed text-white/70 md:text-lg ${pending}`}>{product.summary}</p>
+          <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-14">
+            <div className="animate-fade-up lg:col-span-7">
+              <div className="lg:sticky lg:top-[calc(var(--spacing-header)+1.5rem)]">
+                <ProductGallery images={gallery} />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-8 lg:col-span-5 lg:pt-4">
+              <div className="animate-fade-up flex flex-col gap-5 [animation-delay:80ms]">
+                {range && <Eyebrow>{range.name}</Eyebrow>}
+                <h1 className="font-display text-[3rem] font-bold leading-[0.92] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.5rem]">
+                  {product.name}
+                </h1>
+                <p className={`text-lg leading-relaxed text-stone-600 md:text-xl ${pending}`}>{product.summary}</p>
+              </div>
+
+              <dl className="animate-fade-up grid overflow-hidden rounded-2xl border border-stone-200 bg-white [animation-delay:140ms] sm:grid-cols-2">
+                {[
+                  { label: "Tyre category", value: range?.name ?? "—" },
+                  { label: "Intended vehicles", value: product.vehicleTypes.join(", ") || "—" },
+                  { label: "Application", value: product.application, wide: true },
+                ].map((item, i) => (
+                  <div
+                    key={item.label}
+                    className={`p-5 ${item.wide ? "border-t border-stone-200 sm:col-span-2" : ""} ${
+                      i === 1 ? "border-t border-stone-200 sm:border-l sm:border-t-0" : ""
+                    }`}
+                  >
+                    <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">{item.label}</dt>
+                    <dd className="mt-1.5 font-semibold text-ink">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="animate-fade-up flex flex-wrap gap-3 [animation-delay:200ms]">
+                <Button href={enquiryHref} variant="accent" arrow>
+                  Enquire about this tyre
+                </Button>
+                <Button href="#sizes" variant="secondary">
+                  Sizes &amp; specifications
+                </Button>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* Gallery + overview */}
+      {/* Overview */}
       <Section tone="white" aria-labelledby="overview-heading">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
-            <div className="lg:sticky lg:top-[calc(var(--spacing-header)+1.5rem)]">
-              <ProductGallery images={gallery} />
-            </div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
+            <SectionHeading id="overview-heading" eyebrow="Overview" heading={`About the ${product.name}.`} />
           </div>
-          <div className="flex flex-col gap-10 lg:col-span-6">
-            <div className="flex flex-col gap-5">
-              <h2 id="overview-heading" className="font-heading text-2xl font-bold tracking-tight text-ink md:text-3xl">
-                Overview
-              </h2>
-              {product.overview.map((p) => (
-                <p key={p} className={`text-base leading-relaxed text-grey-600 md:text-lg ${pending}`}>
-                  {p}
-                </p>
-              ))}
-            </div>
-
-            <dl className="grid gap-px overflow-hidden rounded-xl border border-grey-200 bg-grey-200 sm:grid-cols-2">
-              {[
-                { label: "Tyre category", value: range?.name ?? "—" },
-                { label: "Intended vehicles", value: product.vehicleTypes.join(", ") || "—" },
-                { label: "Application", value: product.application, wide: true },
-              ].map((item) => (
-                <div key={item.label} className={`bg-white p-5 ${item.wide ? "sm:col-span-2" : ""}`}>
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-grey-400">{item.label}</dt>
-                  <dd className="mt-1.5 font-semibold text-ink">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="flex flex-wrap gap-3">
-              <Button href={enquiryHref}>Enquire about this tyre</Button>
-              <Button href="#sizes" variant="secondary">
-                Sizes &amp; specifications
-              </Button>
-            </div>
+          <div data-reveal className="flex flex-col gap-6 lg:col-span-7 lg:pt-10">
+            {product.overview.map((p, i) => (
+              <p
+                key={p}
+                className={`${
+                  i === 0
+                    ? "font-display text-2xl font-semibold leading-snug text-ink md:text-[1.75rem]"
+                    : "text-base leading-relaxed text-stone-600 md:text-lg"
+                } ${pending}`}
+              >
+                {p}
+              </p>
+            ))}
           </div>
         </div>
       </Section>
 
       {/* Key features */}
-      <Section tone="grey" aria-labelledby="features-heading">
-        <SectionHeading id="features-heading" eyebrow="Key features" heading={`Why choose the ${product.name}`} />
+      <Section tone="stone" aria-labelledby="features-heading">
+        <SectionHeading id="features-heading" eyebrow="Key features" heading={`Why choose the ${product.name}.`} />
         {product.features.length > 0 ? (
-          <div className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-14 ${
+              product.features.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            }`}
+          >
             {product.features.map((feature, i) => (
               <FeatureBlock key={feature.title} index={i} title={feature.title} description={feature.description} />
             ))}
@@ -163,9 +184,9 @@ export default async function TyreDetailPage({ params }: Props) {
       <Section tone="white" id="sizes" aria-labelledby="sizes-heading">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {product.images.tread && (
-            <div className="flex flex-col gap-5 lg:col-span-4 lg:row-span-2">
-              <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Tread pattern</h2>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-grey-200 bg-grey-100 sm:aspect-[16/9] lg:aspect-[3/4]">
+            <div className="flex min-w-0 flex-col gap-5 lg:col-span-4 lg:row-span-2">
+              <h2 className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">Tread pattern</h2>
+              <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100 sm:aspect-[16/9] lg:aspect-[3/4]">
                 <Image
                   src={product.images.tread.src}
                   alt={product.images.tread.alt}
@@ -178,9 +199,9 @@ export default async function TyreDetailPage({ params }: Props) {
           )}
 
           <div
-            className={`flex flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-7"}`}
+            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-7"}`}
           >
-            <h2 id="sizes-heading" className="font-heading text-2xl font-bold tracking-tight text-ink">
+            <h2 id="sizes-heading" className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">
               Available sizes
             </h2>
             {product.sizes.length > 0 ? (
@@ -188,9 +209,9 @@ export default async function TyreDetailPage({ params }: Props) {
             ) : (
               <PendingData>Contact us for the current size list.</PendingData>
             )}
-            <p className="text-sm text-grey-600">
+            <p className="text-sm text-stone-600">
               Need a size that isn&apos;t listed?{" "}
-              <a href={enquiryHref} className="font-semibold text-accent-blue hover:text-accent-blue-dark">
+              <a href={enquiryHref} className="font-semibold text-ink underline decoration-banff-red decoration-2 underline-offset-4 hover:text-banff-red">
                 Send us an enquiry
               </a>
               .
@@ -198,9 +219,9 @@ export default async function TyreDetailPage({ params }: Props) {
           </div>
 
           <div
-            className={`flex flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-5"}`}
+            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-5"}`}
           >
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-ink">Technical specifications</h2>
+            <h2 className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">Technical specifications</h2>
             {product.specs.length > 0 ? (
               <SpecList rows={product.specs} />
             ) : (
@@ -212,16 +233,16 @@ export default async function TyreDetailPage({ params }: Props) {
 
       {/* Related */}
       {related.length > 0 && (
-        <Section tone="grey" aria-labelledby="related-heading">
+        <Section tone="stone" aria-labelledby="related-heading">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading id="related-heading" eyebrow="Keep exploring" heading="More BANFF tyres" />
+            <SectionHeading id="related-heading" eyebrow="Keep exploring" heading="More BANFF tyres." />
             <Button href="/tyres" variant="link" className="shrink-0">
               View all tyres
             </Button>
           </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} rangeName={getRangeBySlug(p.range)?.name} />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+            {related.map((p, i) => (
+              <ProductCard key={p.slug} index={i} product={p} rangeName={getRangeBySlug(p.range)?.name} />
             ))}
           </div>
         </Section>

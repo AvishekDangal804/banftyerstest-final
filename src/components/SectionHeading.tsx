@@ -7,26 +7,41 @@ type SectionHeadingProps = {
   surface?: "light" | "dark";
   align?: "left" | "center";
   as?: "h1" | "h2";
+  size?: "md" | "lg";
   id?: string;
   className?: string;
 };
 
+/** Small uppercase label with a red tick, used above headings. */
 export function Eyebrow({
   children,
   surface = "light",
+  className = "",
 }: {
   children: ReactNode;
   surface?: "light" | "dark";
+  className?: string;
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] ${
-        surface === "dark" ? "text-accent-green" : "text-accent-blue"
-      }`}
+      className={`inline-flex items-center gap-3 font-display text-[13px] font-semibold uppercase tracking-[0.2em] ${
+        surface === "dark" ? "text-white/70" : "text-stone-600"
+      } ${className}`}
     >
-      <span aria-hidden className="h-px w-8 bg-brand-swoosh" />
+      <span aria-hidden className="h-[3px] w-5 bg-banff-red" />
       {children}
     </span>
+  );
+}
+
+/** Adds BANFF's red full stop to a heading that ends with one. */
+export function RedStop({ children }: { children: string }) {
+  if (!children.endsWith(".")) return <>{children}</>;
+  return (
+    <>
+      {children.slice(0, -1)}
+      <span className="text-banff-red">.</span>
+    </>
   );
 }
 
@@ -37,6 +52,7 @@ export default function SectionHeading({
   surface = "light",
   align = "left",
   as: Tag = "h2",
+  size = "md",
   id,
   className = "",
 }: SectionHeadingProps) {
@@ -44,20 +60,22 @@ export default function SectionHeading({
   const alignClass = align === "center" ? "items-center text-center mx-auto" : "items-start text-left";
 
   return (
-    <div className={`flex max-w-3xl flex-col gap-5 ${alignClass} ${className}`}>
+    <div data-reveal className={`flex max-w-3xl flex-col gap-5 ${alignClass} ${className}`}>
       {eyebrow && <Eyebrow surface={surface}>{eyebrow}</Eyebrow>}
       <Tag
         id={id}
-        className={`font-heading text-3xl font-bold leading-[1.1] tracking-tight text-balance md:text-4xl lg:text-[2.75rem] ${
-          isDark ? "text-white" : "text-ink"
-        }`}
+        className={`font-display font-bold leading-[0.98] tracking-[-0.015em] text-balance ${
+          size === "lg"
+            ? "text-[2.6rem] sm:text-5xl lg:text-[4.25rem]"
+            : "text-[2.25rem] sm:text-[2.75rem] lg:text-[3.5rem]"
+        } ${isDark ? "text-white" : "text-ink"}`}
       >
-        {heading}
+        {typeof heading === "string" ? <RedStop>{heading}</RedStop> : heading}
       </Tag>
       {description && (
         <p
           className={`max-w-2xl text-base leading-relaxed text-pretty md:text-lg ${
-            isDark ? "text-white/70" : "text-grey-600"
+            isDark ? "text-white/70" : "text-stone-600"
           }`}
         >
           {description}
