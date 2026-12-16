@@ -118,7 +118,8 @@ export default function HeroBackground({ media }: { media: HeroMedia }) {
         )}
         {/* Readability: dark wash from the left (copy) and the bottom (finder) */}
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,15,17,0.9)_0%,rgba(14,15,17,0.62)_34%,rgba(14,15,17,0.1)_66%,transparent_100%)] max-md:bg-[linear-gradient(90deg,rgba(14,15,17,0.75)_0%,rgba(14,15,17,0.35)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(14,15,17,0.95)_0%,rgba(14,15,17,0.3)_30%,transparent_55%),linear-gradient(180deg,rgba(0,0,0,0.55)_0%,transparent_20%)]" />
+        {/* Solid charcoal along the bottom edge (behind the docked tyre finder), fading up into the picture */}
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(14,15,17,1)_0%,rgba(14,15,17,1)_12%,rgba(14,15,17,0.55)_26%,rgba(14,15,17,0.15)_42%,transparent_58%),linear-gradient(180deg,rgba(0,0,0,0.55)_0%,transparent_20%)]" />
       </div>
       {/* Screen readers get the image's description once, as text */}
       <span className="sr-only">{media.image.alt}</span>

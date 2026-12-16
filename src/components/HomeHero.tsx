@@ -38,7 +38,7 @@ export default function HomeHero({
     <>
       <section
         aria-labelledby="hero-heading"
-        className="relative isolate flex min-h-[640px] flex-col justify-end bg-black pt-header text-white sm:min-h-[720px] lg:h-[100svh] lg:max-h-[940px] lg:min-h-[760px]"
+        className="relative isolate flex min-h-[640px] flex-col justify-end bg-black pt-header text-white sm:min-h-[720px] lg:h-[min(56.4vw,100svh)] lg:min-h-[700px]"
       >
         <HeroBackground media={media} />
 
