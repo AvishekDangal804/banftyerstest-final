@@ -43,9 +43,9 @@
   --container-content: 1320px;
 
   /* Compact, connected rhythm: sections sit close together. */
-  --spacing-section: 5rem;
-  --spacing-section-tablet: 4.25rem;
-  --spacing-section-mobile: 3.5rem;
+  --spacing-section: 3.5rem;
+  --spacing-section-tablet: 3rem;
+  --spacing-section-mobile: 2.5rem;
   --spacing-header: 4.5rem;
 
   --shadow-card: 0 1px 2px rgba(27, 29, 32, 0.04), 0 8px 24px -12px rgba(27, 29, 32, 0.12);

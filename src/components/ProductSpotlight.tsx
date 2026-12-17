@@ -34,7 +34,7 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative isolate overflow-hidden bg-black py-14 text-white md:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-black py-10 text-white md:py-12 lg:py-14"
     >
       <div
         aria-hidden

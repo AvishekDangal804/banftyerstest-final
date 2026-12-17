@@ -151,51 +151,56 @@ export default async function TyreDetailPage({ params }: Props) {
         </Container>
       </section>
 
-      {/* Overview */}
+      {/* Overview + key features, side by side (no half-empty bands) */}
       <Section tone="white" aria-labelledby="overview-heading">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+          <div className="flex flex-col gap-6 lg:col-span-5">
             <SectionHeading id="overview-heading" eyebrow="Overview" heading={`About the ${product.name}.`} />
-          </div>
-          <div data-reveal className="flex flex-col gap-6 lg:col-span-7 lg:pt-10">
             {product.overview.map((p, i) => (
               <p
                 key={p}
+                data-reveal
                 className={`${
                   i === 0
-                    ? "font-display text-2xl font-semibold leading-snug text-ink md:text-[1.75rem]"
-                    : "text-base leading-relaxed text-stone-600 md:text-lg"
+                    ? "font-display text-xl font-semibold leading-snug text-ink md:text-[1.4rem]"
+                    : "text-base leading-relaxed text-stone-600"
                 } ${pending}`}
               >
                 {p}
               </p>
             ))}
           </div>
+          <div className="lg:col-span-7">
+            <h3 className="font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-stone-500">
+              Key features
+            </h3>
+            {product.features.length > 0 ? (
+              <div
+                className={`mt-5 grid gap-x-8 gap-y-8 ${
+                  product.features.length % 2 === 0 ? "sm:grid-cols-2" : ""
+                }`}
+              >
+                {product.features.map((feature, i) => (
+                  <FeatureBlock
+                    key={feature.title}
+                    index={i}
+                    title={feature.title}
+                    description={feature.description}
+                    headingLevel="h4"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-5">
+                <PendingData>Key features pending verified product information.</PendingData>
+              </div>
+            )}
+          </div>
         </div>
       </Section>
 
-      {/* Key features */}
-      <Section tone="stone" aria-labelledby="features-heading">
-        <SectionHeading id="features-heading" eyebrow="Key features" heading={`Why choose the ${product.name}.`} />
-        {product.features.length > 0 ? (
-          <div
-            className={`mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-14 ${
-              product.features.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-            }`}
-          >
-            {product.features.map((feature, i) => (
-              <FeatureBlock key={feature.title} index={i} title={feature.title} description={feature.description} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10">
-            <PendingData>Key features pending verified product information.</PendingData>
-          </div>
-        )}
-      </Section>
-
       {/* Sizes + specs (with the tread close-up alongside when one exists) */}
-      <Section tone="white" id="sizes" aria-labelledby="sizes-heading">
+      <Section tone="stone" id="sizes" aria-labelledby="sizes-heading">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {product.images.tread && (
             <div className="flex min-w-0 flex-col gap-5 lg:col-span-4 lg:row-span-2">
@@ -251,7 +256,7 @@ export default async function TyreDetailPage({ params }: Props) {
 
       {/* Related */}
       {related.length > 0 && (
-        <Section tone="stone" aria-labelledby="related-heading">
+        <Section tone="white" aria-labelledby="related-heading">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading id="related-heading" eyebrow="Keep exploring" heading="More BANFF tyres." />
             <Button href="/tyres" variant="link" className="shrink-0">
