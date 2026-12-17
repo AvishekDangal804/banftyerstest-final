@@ -88,9 +88,7 @@ export default function HomeHero({
       {/* Finder overlaps the hero's bottom edge */}
       <div className="relative z-10 -mt-24 sm:-mt-28 lg:-mt-32">
         <Container>
-          <div className="mx-auto max-w-[1080px]">
-            <TyreFinder ranges={finder} />
-          </div>
+          <TyreFinder ranges={finder} />
         </Container>
       </div>
     </>
