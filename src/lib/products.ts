@@ -27,8 +27,19 @@ export function getRangeBySlug(slug: string, kind: ProductKind = "tyre"): Produc
   return ranges.find((r) => r.slug === slug && r.kind === kind);
 }
 
+/** True when the product has a photo (not the "Photo coming soon" graphic). */
+export function hasPhoto(product: Product): boolean {
+  return Boolean(product.images.studio ?? product.images.main);
+}
+
+/**
+ * Models in a range, photographed ones first. Within each group the
+ * catalogue order from products.ts is kept (Array.prototype.sort is stable).
+ */
 export function getProductsInRange(rangeSlug: string): Product[] {
-  return products.filter((p) => p.range === rangeSlug);
+  return products
+    .filter((p) => p.range === rangeSlug)
+    .sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)));
 }
 
 export function getRelatedProducts(product: Product, limit = 3): Product[] {
