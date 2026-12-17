@@ -24,7 +24,7 @@ export default function TyresPage() {
         eyebrow="BANFF Tyres"
         title="The BANFF tyre range."
         description="Browse BANFF tyres by range, then open any model for its overview, available sizes and technical specifications."
-        image={{ src: "/images/catalogue/gripper-at-a33.jpg", alt: "BANFF Gripper A/T A33 all-terrain tyre on a light studio backdrop", position: "50% 40%" }}
+        image={{ src: "/images/showcase/hero-all-terrain.jpg", alt: "BANFF all-terrain tyre on a light studio backdrop", position: "50% 50%" }}
       >
         <nav aria-label="Tyre ranges" className="mt-2 flex flex-wrap gap-2">
           {ranges.map((range) => {

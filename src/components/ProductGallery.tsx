@@ -11,7 +11,7 @@ export default function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100">
+      <div className="relative aspect-[6/5] overflow-hidden rounded-[1.5rem] bg-stone-100">
         {current ? (
           <Image
             src={current.src}

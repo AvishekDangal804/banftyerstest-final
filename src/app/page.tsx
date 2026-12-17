@@ -38,7 +38,7 @@ export default function Home() {
     }),
   }));
 
-  // Spotlight every photographed model (featured ones first), not just a fixed
+  // Spotlight models with a photo (featured ones first), not just a fixed
   // "featured" trio — so a newly-photographed model appears here automatically.
   // The full grid below still lists every model, photographed or not.
   const photographed = tyres

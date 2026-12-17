@@ -84,11 +84,11 @@ export default function AboutPage() {
           </div>
           <figure
             data-reveal
-            className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-stone-100 shadow-[var(--shadow-lift)] lg:col-span-6 lg:aspect-auto lg:min-h-[560px]"
+            className="relative aspect-[4/3] self-center overflow-hidden rounded-[1.75rem] bg-stone-100 shadow-[var(--shadow-lift)] lg:col-span-6"
           >
             <Image
-              src="/images/catalogue/gripper-at-a33.jpg"
-              alt="BANFF Gripper A/T A33 all-terrain tyre on a light studio backdrop"
+              src="/images/showcase/hero-all-terrain.jpg"
+              alt="BANFF all-terrain tyre on a light studio backdrop"
               fill
               sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
               className="object-cover"

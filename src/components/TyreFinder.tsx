@@ -141,7 +141,7 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
         {/* Preview + action */}
         <div className="flex overflow-hidden rounded-2xl bg-black lg:col-span-3 lg:flex-col">
           {selected && (
-            <div key={selected.slug} className="relative aspect-square w-28 shrink-0 animate-[fade-in_0.4s_ease-out_both] sm:w-36 lg:aspect-[6/4] lg:w-full">
+            <div key={selected.slug} className="relative aspect-square w-28 shrink-0 animate-[fade-in_0.4s_ease-out_both] sm:w-36 lg:aspect-[6/5] lg:w-full">
               {selected.image ? (
                 <Image src={selected.image.src} alt="" fill sizes="(min-width: 1024px) 300px, 144px" className="object-cover" />
               ) : (

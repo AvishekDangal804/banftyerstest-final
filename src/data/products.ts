@@ -24,6 +24,8 @@ export type ProductImage = {
   height: number;
   /** "cover" for photos with their own background (default), "contain" for cut-outs. */
   fit?: "cover" | "contain";
+  /** A stand-in BANFF tyre photo, not this exact model. The product page says so under the image. */
+  representative?: boolean;
 };
 
 export type ProductFeature = {
@@ -95,7 +97,61 @@ type ModelInput = Omit<Product, "kind" | "images"> & {
   studioPhoto?: boolean;
 };
 
+/**
+ * Stand-in photos (BANFF-branded tyres from the original product imagery),
+ * matched to each model by tyre type, used until the model has its own
+ * photo. Files are in public/images/showcase/. Remove a model's entry once
+ * its real photo is added with studioPhoto: true.
+ */
+const REPRESENTATIVE: Record<string, string> = {
+  // 4x4 & SUV
+  // (the catalogue photo of the A33 has its top cut off, so it is not used)
+  "gripper-at-a33": "all-terrain",
+  dk365: "suv",
+  "gripper-rt-a11": "mud",
+  dk301: "all-terrain",
+  dk306: "off-road",
+  dk309: "highway",
+  dk788: "mud",
+  // Passenger & Touring: UHP
+  dk718: "performance",
+  dk728: "performance",
+  dk798: "performance",
+  dk769: "performance",
+  dk518: "performance",
+  // Passenger & Touring: HP and taxi
+  dk569: "touring",
+  dk558: "economy",
+  dk108: "touring",
+  dk109: "economy",
+  dk318: "touring",
+  dk308: "economy",
+  dk316: "touring",
+  dk169: "economy",
+  dk298: "touring",
+  dk778: "economy",
+  // Light Truck & Commercial
+  dk768: "light-truck",
+  dk868: "highway",
+  dk256: "light-truck",
+  dk259: "highway",
+  dk205: "light-truck",
+  dk206: "highway",
+  dk207: "light-truck",
+  dk208: "highway",
+  dk218: "light-truck",
+  dk219: "highway",
+  dk228: "light-truck",
+  dk688: "light-truck",
+  // Winter
+  dk606: "touring",
+  dk609: "economy",
+  dk669: "light-truck",
+  dk679: "suv",
+};
+
 function model({ studioPhoto, ...rest }: ModelInput): Product {
+  const stand = REPRESENTATIVE[rest.slug];
   const studio: ProductImage | undefined = studioPhoto
     ? {
         src: `/images/catalogue/${rest.slug}.jpg`,
@@ -103,7 +159,15 @@ function model({ studioPhoto, ...rest }: ModelInput): Product {
         width: 1200,
         height: 1000,
       }
-    : undefined;
+    : stand
+      ? {
+          src: `/images/showcase/${stand}.jpg`,
+          alt: `BANFF tyre on a light studio backdrop (representative image for the ${rest.name})`,
+          width: 1200,
+          height: 1000,
+          representative: true,
+        }
+      : undefined;
   return { ...rest, kind: "tyre", images: studio ? { studio } : {} };
 }
 
@@ -518,7 +582,6 @@ export const products: Product[] = [
       { label: "Sizes listed", value: "45" },
       { label: "Performance focus", value: "Off-road, Handling, Braking, Drainage" },
     ],
-    studioPhoto: true,
     featured: true,
   }),
   model({

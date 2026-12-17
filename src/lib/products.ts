@@ -27,9 +27,10 @@ export function getRangeBySlug(slug: string, kind: ProductKind = "tyre"): Produc
   return ranges.find((r) => r.slug === slug && r.kind === kind);
 }
 
-/** True when the product has a photo (not the "Photo coming soon" graphic). */
+/** True when the product has its own photo (not a stand-in image or the "Photo coming soon" graphic). */
 export function hasPhoto(product: Product): boolean {
-  return Boolean(product.images.studio ?? product.images.main);
+  const img = product.images.studio ?? product.images.main;
+  return Boolean(img && !img.representative);
 }
 
 /**
