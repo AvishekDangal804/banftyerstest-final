@@ -82,9 +82,9 @@ export const ranges: ProductRange[] = [
       "The BANFF Winter range includes four patterns designed for grip and braking on ice and snow: DK606 and DK609 for passenger cars, DK679 for SUVs and DK669 for light trucks.",
     vehicleTypes: ["Passenger cars", "SUV", "Light trucks"],
     image: {
-      src: "/images/ranges/winter-snow.jpg",
-      alt: "Snow falling against a dark background",
-      width: 928,
+      src: "/images/ranges/winter-road.jpg",
+      alt: "Car tyre driving through fresh snow on an icy road at dusk",
+      width: 864,
       height: 1152,
     },
     confirmed: true,

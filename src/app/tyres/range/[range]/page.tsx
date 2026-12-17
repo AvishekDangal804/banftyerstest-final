@@ -91,7 +91,6 @@ export default async function RangePage({ params }: Props) {
                 range={r}
                 index={i}
                 modelCount={getProductsInRange(r.slug).length}
-                models={getProductsInRange(r.slug).map((p) => p.name.replace(/^BANFF\s+/, ""))}
                 wide={otherRanges.length <= 2}
               />
             ))}

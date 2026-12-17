@@ -16,8 +16,6 @@ import {
   productHref,
 } from "@/lib/products";
 
-const shortName = (name: string) => name.replace(/^BANFF\s+/, "");
-
 export default function Home() {
   const ranges = getRanges("tyre");
   const tyres = getTyres();
@@ -94,7 +92,6 @@ export default function Home() {
                 range={range}
                 index={i}
                 modelCount={models.length}
-                models={models.map((p) => shortName(p.name))}
               />
             );
           })}
