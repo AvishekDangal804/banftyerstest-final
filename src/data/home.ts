@@ -149,3 +149,54 @@ export const whyBanff = {
     },
   ],
 };
+
+/**
+ * Homepage photo grid: eight BANFF-branded tyre photos (from the original
+ * product imagery), shown as a visual introduction to the ranges.
+ *
+ * DEMO IMAGERY: these photos are not of the catalogue models, so they are
+ * deliberately not labelled with model names. Replace them with photos of
+ * real catalogue tyres when the factory supplies clean images.
+ */
+export const showcase = [
+  {
+    label: "4x4 & SUV",
+    href: "/tyres/range/4x4-suv",
+    image: { src: "/images/showcase/all-terrain.jpg", alt: "All-terrain tyre with BANFF sidewall lettering on a black alloy wheel" },
+  },
+  {
+    label: "Passenger & Touring",
+    href: "/tyres/range/passenger-touring",
+    image: { src: "/images/showcase/touring.jpg", alt: "Passenger tyre with BANFF sidewall lettering on a silver multi-spoke alloy wheel" },
+  },
+  {
+    label: "4x4 & SUV",
+    href: "/tyres/range/4x4-suv",
+    image: { src: "/images/showcase/off-road.jpg", alt: "Off-road tyre with BANFF sidewall lettering on a bronze alloy wheel" },
+  },
+  {
+    label: "Light Truck & Commercial",
+    href: "/tyres/range/commercial",
+    image: { src: "/images/showcase/light-truck.jpg", alt: "Light truck tyre with BANFF sidewall lettering on a silver steel wheel" },
+  },
+  {
+    label: "4x4 & SUV",
+    href: "/tyres/range/4x4-suv",
+    image: { src: "/images/showcase/mud.jpg", alt: "Off-road tyre with chunky tread and BANFF sidewall lettering on a black beadlock-style wheel" },
+  },
+  {
+    label: "Passenger & Touring",
+    href: "/tyres/range/passenger-touring",
+    image: { src: "/images/showcase/performance.jpg", alt: "Low-profile tyre with BANFF sidewall lettering on a gloss black alloy wheel" },
+  },
+  {
+    label: "4x4 & SUV",
+    href: "/tyres/range/4x4-suv",
+    image: { src: "/images/showcase/highway.jpg", alt: "Highway tyre with BANFF sidewall lettering on a graphite five-spoke alloy wheel" },
+  },
+  {
+    label: "Passenger & Touring",
+    href: "/tyres/range/passenger-touring",
+    image: { src: "/images/showcase/economy.jpg", alt: "Passenger tyre with BANFF sidewall lettering on a silver ten-spoke alloy wheel" },
+  },
+];

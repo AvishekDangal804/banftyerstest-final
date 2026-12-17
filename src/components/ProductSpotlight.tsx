@@ -34,11 +34,11 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
   return (
     <section
       aria-labelledby="spotlight-heading"
-      className="relative isolate overflow-hidden bg-banff-red-900 py-14 text-white md:py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-black py-14 text-white md:py-16 lg:py-20"
     >
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(120%_140%_at_25%_40%,#b3141b_0%,#8e0f14_35%,#5c080c_75%,#2e0407_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(120%_140%_at_25%_40%,#30333a_0%,#1d1f24_45%,#0e0f11_100%)]"
       />
       <Container>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14">
@@ -51,7 +51,7 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
           </div>
 
           <div className="flex flex-col">
-            <Eyebrow surface="dark" className="[&>span:first-child]:bg-white">
+            <Eyebrow surface="dark">
               Featured model · {item.rangeName}
             </Eyebrow>
             <div key={item.slug} className="animate-fade-up [animation-duration:0.5s]">
@@ -59,7 +59,7 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                 id="spotlight-heading"
                 className="mt-4 font-display font-extrabold uppercase leading-[0.86]"
               >
-                <span className="block text-[1.75rem] tracking-[0.06em] text-white/75 sm:text-[2.25rem] lg:text-[2.5rem]">BANFF</span>
+                <span className="block text-[1.75rem] tracking-[0.06em] text-banff-red sm:text-[2.25rem] lg:text-[2.5rem]">BANFF</span>
                 <span
                   className={`block whitespace-nowrap ${
                     shortName(item.name).length > 10

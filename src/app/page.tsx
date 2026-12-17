@@ -7,7 +7,8 @@ import RangeCard from "@/components/RangeCard";
 import ProductSpotlight from "@/components/ProductSpotlight";
 import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
-import { hero, heroEyebrow, heroMedia, whyBanff } from "@/data/home";
+import { hero, heroEyebrow, heroMedia, showcase, whyBanff } from "@/data/home";
+import HomeShowcase from "@/components/HomeShowcase";
 import {
   getProductsInRange,
   getRanges,
@@ -136,6 +137,21 @@ export default function Home() {
       {/* Featured spotlight (the full list lives on /tyres) */}
       <ProductSpotlight items={spotlight} />
 
+      {/* Tyre photo grid: two rows of four on desktop */}
+      <Section tone="white" aria-labelledby="showcase-heading">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            id="showcase-heading"
+            eyebrow="The BANFF line-up"
+            heading="Tyres for every vehicle."
+            description={`${tyres.length} tyre patterns across ${ranges.length} ranges, from passenger cars to light trucks.`}
+          />
+          <Button href="/tyres" variant="link" className="shrink-0">
+            View all tyres
+          </Button>
+        </div>
+        <HomeShowcase items={showcase} />
+      </Section>
 
       {/* Why BANFF: charcoal band */}
       <Section tone="charcoal" aria-labelledby="why-heading">
