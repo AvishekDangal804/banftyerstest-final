@@ -69,7 +69,7 @@ export default async function RangePage({ params }: Props) {
       <Section tone="white" aria-labelledby="models-heading">
         <SectionHeading id="models-heading" eyebrow={range.name} heading="Models in this range." />
         {models.length > 0 ? (
-          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {models.map((product, i) => (
               <ProductCard key={product.slug} index={i} product={product} />
             ))}
