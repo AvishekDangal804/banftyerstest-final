@@ -164,7 +164,7 @@ export default function AboutPage() {
       </section>
 
       {/* At a glance: image cards */}
-      <Section tone="stone" aria-labelledby="facts-heading">
+      <Section tone="stone" aria-labelledby="facts-heading" className="!pb-10 md:!pb-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeading id="facts-heading" eyebrow="BANFF at a glance" heading="Experience behind every tyre." />
@@ -200,7 +200,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Who BANFF is for */}
-      <Section tone="white" aria-labelledby="trade-heading">
+      <Section tone="white" aria-labelledby="trade-heading" className="!pt-10 !pb-10 md:!pt-12 md:!pb-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <SectionHeading id="trade-heading" eyebrow="For the trade" heading="Built for the Australian tyre trade." />
@@ -252,7 +252,7 @@ export default function AboutPage() {
       </Section>
 
       {/* Values */}
-      <Section tone="stone" aria-labelledby="values-heading">
+      <Section tone="stone" aria-labelledby="values-heading" className="!pt-10 md:!pt-12">
         <SectionHeading id="values-heading" eyebrow="What we stand for" heading="The BANFF values." />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {values.map((value, i) => (
