@@ -4,10 +4,13 @@ import { usePathname } from "next/navigation";
 import Button from "./Button";
 import Container from "./Container";
 
-/** Enquiry prompt above the footer. Hidden on the Contact page, which is the form itself. */
+/**
+ * Enquiry prompt above the footer. Hidden on the Contact page, which is the
+ * form itself, and on About, which ends with its own partner call to action.
+ */
 export default function FooterCta() {
   const pathname = usePathname();
-  if (pathname === "/contact") return null;
+  if (pathname === "/contact" || pathname === "/about") return null;
 
   return (
     <section aria-labelledby="footer-cta-heading" className="relative isolate overflow-hidden bg-banff-red text-white">
