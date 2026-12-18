@@ -21,6 +21,9 @@ const ranges = getRanges("tyre").map((r) => ({
   count: getProductsInRange(r.slug).length,
 }));
 
+/** Routes whose hero is a dark full-bleed photo. */
+const DARK_HERO_PATHS = ["/", "/about"];
+
 export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -93,8 +96,9 @@ export default function Header() {
   };
 
   const solid = scrolled || menuOpen || tyresOpen;
-  // On the homepage the header sits over the dark hero photo until it turns solid.
-  const overlay = pathname === "/" && !solid;
+  // Pages with a dark full-bleed hero photo: the header sits over it (white
+  // logo and links) until it turns solid.
+  const overlay = DARK_HERO_PATHS.includes(pathname) && !solid;
 
   return (
     <>
