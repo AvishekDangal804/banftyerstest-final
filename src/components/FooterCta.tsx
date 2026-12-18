@@ -15,24 +15,24 @@ export default function FooterCta() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(90%_160%_at_85%_50%,#e8333a_0%,#d71920_40%,#a8121a_100%)]"
       />
-      <Container className="py-8 md:py-9">
+      <Container className="py-6 md:py-9">
         <div data-reveal className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <h2
               id="footer-cta-heading"
-              className="font-display text-[1.75rem] font-extrabold uppercase leading-[1] text-balance sm:text-[2.1rem]"
+              className="font-display text-[1.4rem] font-extrabold uppercase leading-[1] text-balance sm:text-[1.7rem]"
             >
               Need help choosing a BANFF tyre?
             </h2>
-            <p className="max-w-xl text-[15px] leading-relaxed text-white/85 md:text-base">
+            <p className="max-w-2xl text-[12.5px] leading-relaxed text-white/85 md:text-[13px]">
               Tell us your vehicle and current tyre size, and the BANFF team will point you to the right model.
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Button href="/contact" variant="primary" surface="dark" arrow>
+          <div className="flex shrink-0 flex-wrap gap-2.5">
+            <Button href="/contact" variant="primary" surface="dark" arrow className="h-10! px-5! text-[12.5px]!">
               Product enquiry
             </Button>
-            <Button href="/tyres" variant="secondary" surface="dark">
+            <Button href="/tyres" variant="secondary" surface="dark" className="h-10! px-5! text-[12.5px]!">
               Explore tyres
             </Button>
           </div>
