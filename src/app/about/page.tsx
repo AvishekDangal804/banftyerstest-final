@@ -23,7 +23,6 @@ export const metadata: Metadata = pageMetadata({
  */
 const photos = {
   hero: { src: "/images/about/hero-warehouse.jpg", alt: "Rows of new tyres stacked on racking in a tyre distribution warehouse" },
-  story: { src: "/images/showcase/hero-all-terrain.jpg", alt: "BANFF all-terrain tyre on a light studio backdrop" },
   owned: { src: "/images/about/distribution.jpg", alt: "Pallets of new tyres ready for dispatch at a distribution depot" },
   manufacturing: { src: "/images/about/production.jpg", alt: "Green tyres moving along a tyre production line" },
   quality: { src: "/images/about/inspection.jpg", alt: "Technician inspecting the tread of a new tyre" },
@@ -166,9 +165,11 @@ export default function AboutPage() {
 
       {/* Story */}
       <Section tone="white" aria-labelledby="brand-heading">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col gap-7 lg:col-span-6">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             <SectionHeading id="brand-heading" eyebrow="Our story" heading="Named for country that tests everything." />
+          </div>
+          <div className="flex flex-col gap-7 lg:col-span-7 lg:pt-9">
             <div data-reveal className="flex flex-col gap-5 border-l-[3px] border-banff-red pl-6">
               <p className="font-display text-2xl font-semibold leading-snug text-ink md:text-[1.75rem]">
                 The BANFF name comes from rugged alpine country, the kind of terrain that demands grip, durability and
@@ -194,18 +195,6 @@ export default function AboutPage() {
               </Link>
             </div>
           </div>
-          <figure
-            data-reveal
-            className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100 shadow-[var(--shadow-lift)] lg:col-span-6"
-          >
-            <Image
-              src={photos.story.src}
-              alt={photos.story.alt}
-              fill
-              sizes="(min-width: 1320px) 620px, (min-width: 1024px) 48vw, 100vw"
-              className="object-cover"
-            />
-          </figure>
         </div>
       </Section>
 
