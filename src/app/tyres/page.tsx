@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
  * Ranges that show only two rows of tyres here, with a "View all" link to
  * the range page for the rest.
  */
-const PREVIEW_RANGES = new Set(["passenger-touring"]);
+const PREVIEW_RANGES = new Set(["passenger-touring", "commercial"]);
 /** 8 cards = two rows of 4 on desktop; from tablet down, 6 (two rows of 3, or three rows of 2 on phones). */
 const PREVIEW_DESKTOP = 8;
 const PREVIEW_SMALL = 6;
