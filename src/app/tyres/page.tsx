@@ -14,6 +14,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/tyres",
 });
 
+/**
+ * Ranges that show only two rows of tyres here, with a "View all" link to
+ * the range page for the rest.
+ */
+const PREVIEW_RANGES = new Set(["passenger-touring"]);
+/** 8 cards = two rows of 4 on desktop; from tablet down, 6 (two rows of 3, or three rows of 2 on phones). */
+const PREVIEW_DESKTOP = 8;
+const PREVIEW_SMALL = 6;
+
 export default function TyresPage() {
   const ranges = getRanges("tyre");
   const tyres = getTyres();
@@ -48,6 +57,8 @@ export default function TyresPage() {
 
       {ranges.map((range, i) => {
         const models = getProductsInRange(range.slug);
+        const preview = PREVIEW_RANGES.has(range.slug) && models.length > PREVIEW_DESKTOP;
+        const shown = preview ? models.slice(0, PREVIEW_DESKTOP) : models;
         return (
           <Section
             key={range.slug}
@@ -67,11 +78,29 @@ export default function TyresPage() {
               </Button>
             </div>
             {models.length > 0 ? (
-              <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-                {models.map((product, j) => (
-                  <ProductCard key={product.slug} index={j} product={product} />
-                ))}
-              </div>
+              <>
+                <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+                  {shown.map((product, j) =>
+                    preview && j >= PREVIEW_SMALL ? (
+                      <div key={product.slug} className="hidden lg:contents">
+                        <ProductCard index={j} product={product} />
+                      </div>
+                    ) : (
+                      <ProductCard key={product.slug} index={j} product={product} />
+                    ),
+                  )}
+                </div>
+                {preview && (
+                  <div className="mt-8 flex justify-center">
+                    <Button href={rangeHref(range)} variant="secondary" arrow>
+                      <span>
+                        View all {models.length}
+                        <span className="hidden sm:inline"> {range.name}</span> tyres
+                      </span>
+                    </Button>
+                  </div>
+                )}
+              </>
             ) : (
               <p className="mt-10 text-stone-600">Models in this range will be published soon.</p>
             )}
