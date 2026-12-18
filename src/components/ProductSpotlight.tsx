@@ -43,9 +43,20 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
       <Container>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14">
           <div data-reveal className="overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
-            <div key={item.slug} className="relative aspect-[6/5] animate-[fade-in_0.5s_ease-out_both]">
-              {item.image && (
-                <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 1320px) 620px, (min-width: 768px) 48vw, 100vw" className="object-cover" />
+            {/* Every featured image stays mounted and cross-fades, so switching on hover is smooth with no reload flicker. */}
+            <div className="relative aspect-[6/5]">
+              {items.map((it, i) =>
+                it.image ? (
+                  <Image
+                    key={it.slug}
+                    src={it.image.src}
+                    alt={i === active ? it.image.alt : ""}
+                    aria-hidden={i !== active}
+                    fill
+                    sizes="(min-width: 1320px) 620px, (min-width: 768px) 48vw, 100vw"
+                    className={`object-cover transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
+                  />
+                ) : null,
               )}
             </div>
           </div>
@@ -111,6 +122,10 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                     type="button"
                     aria-pressed={i === active}
                     onClick={() => setActive(i)}
+                    onPointerEnter={(e) => {
+                      // Mouse: switch on hover, no click needed. Touch still uses tap.
+                      if (e.pointerType === "mouse") setActive(i);
+                    }}
                     className={`flex flex-col items-start gap-2 rounded-xl border p-1.5 text-left transition-colors duration-300 sm:flex-row sm:items-center sm:gap-3 sm:p-2 ${
                       i === active ? "border-white/70 bg-black/30" : "border-transparent bg-black/15 hover:bg-black/25"
                     }`}

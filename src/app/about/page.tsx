@@ -163,41 +163,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Story */}
-      <Section tone="white" aria-labelledby="brand-heading">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHeading id="brand-heading" eyebrow="Our story" heading="Named for country that tests everything." />
-          </div>
-          <div className="flex flex-col gap-7 lg:col-span-7 lg:pt-9">
-            <div data-reveal className="flex flex-col gap-5 border-l-[3px] border-banff-red pl-6">
-              <p className="font-display text-2xl font-semibold leading-snug text-ink md:text-[1.75rem]">
-                The BANFF name comes from rugged alpine country, the kind of terrain that demands grip, durability and
-                confidence in every condition. That is the standard every BANFF tyre is built to.
-              </p>
-              <p className="text-base leading-relaxed text-stone-600 md:text-lg">
-                Today the BANFF line-up covers passenger touring, 4x4 & SUV and commercial tyres, supplied to workshops,
-                fleets and retailers across Australia. BANFF Wheels is in development and will join the range soon.
-              </p>
-            </div>
-            <div data-reveal className="flex flex-wrap items-center gap-3">
-              <Button href="/tyres" arrow>
-                Explore BANFF tyres
-              </Button>
-              <Link
-                href="/wheels"
-                className="inline-flex h-12 items-center gap-2.5 rounded-full border border-stone-300 px-6 font-display text-[15px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-charcoal-900"
-              >
-                BANFF Wheels
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] tracking-[0.12em] text-stone-600">
-                  Coming soon
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Section>
-
       {/* At a glance: image cards */}
       <Section tone="stone" aria-labelledby="facts-heading">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
