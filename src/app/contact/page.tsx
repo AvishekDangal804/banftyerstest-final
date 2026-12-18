@@ -208,8 +208,8 @@ export default function ContactPage() {
         <div className="grid lg:grid-cols-2">
           <div className="relative aspect-[16/9] lg:order-2 lg:aspect-auto">
             <Image
-              src="/images/about/retail.jpg"
-              alt="Wall of new tyres displayed in a tyre retail store"
+              src="/images/about/partner.jpg"
+              alt="Tyres being loaded for delivery at a warehouse dock"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
