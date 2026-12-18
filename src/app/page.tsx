@@ -105,11 +105,11 @@ export default function Home() {
         >
           <div className="relative w-28 shrink-0 overflow-hidden sm:w-64">
             <Image
-              src="/images/wheels/teaser.jpg"
-              alt="Alloy wheel in shadow, lit by a thin blue rim light"
+              src="/images/wheels/wheel-studio.jpg"
+              alt="Gunmetal ten-spoke alloy wheel on a dark studio floor with a red rim light"
               fill
               sizes="(min-width: 640px) 256px, 112px"
-              className="object-cover object-[78%_50%] transition-transform duration-[1200ms] ease-out-soft group-hover:scale-105"
+              className="object-contain object-[51%_50%] transition-transform sm:object-cover duration-[1200ms] ease-out-soft group-hover:scale-105"
             />
           </div>
           <div className="flex flex-1 flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-6">
