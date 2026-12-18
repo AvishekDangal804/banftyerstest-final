@@ -19,8 +19,25 @@ In the code, every sample block is marked with a `SAMPLE CONTENT` comment.
 
 Shown in the footer and on the Contact page.
 
-**The contact form does not send email yet.** `src/app/api/contact/route.ts`
-only logs enquiries. Connect an email provider and the receiving inbox before launch.
+**Contact form email delivery needs manual setup.** `src/app/api/contact/route.ts`
+emails each enquiry through Resend (https://resend.com). Until the three
+variables below are set, the form tells visitors their enquiry was NOT sent
+(it never shows a false success message).
+
+1. Create a Resend account and verify the sending domain (e.g. banfftyres.com.au)
+   under Domains, adding the DNS records Resend gives you.
+2. Create an API key under API Keys.
+3. In Vercel, Project, Settings, Environment Variables, add:
+   - `RESEND_API_KEY`: the API key
+   - `CONTACT_TO_EMAIL`: the inbox that should receive enquiries (confirm with management)
+   - `CONTACT_FROM_EMAIL`: e.g. `BANFF Website <enquiries@banfftyres.com.au>` (must use the verified domain)
+4. Redeploy, then send a test enquiry from the live Contact page.
+
+See `.env.example`. For local testing, copy it to `.env.local`.
+
+**Privacy page (`/privacy`) needs review.** It only describes what the form
+collects and how it is used. Management or a legal adviser should approve or
+replace it before launch (`src/app/privacy/page.tsx`).
 
 ## 2. Product data: `src/data/products.ts`
 
@@ -75,5 +92,6 @@ printed over the tyres and the factory brand on the sidewall, so they can't be u
 ## 7. Before launch (technical)
 
 - [ ] Connect contact form email delivery (see section 1)
+- [ ] Approve or replace the privacy page `/privacy` (see section 1)
 - [ ] Confirm `https://banfftyres.com.au` as the production domain
 - [ ] BANFF Wheels: when ready, add wheel products with `kind: "wheel"` in `src/data/products.ts`
