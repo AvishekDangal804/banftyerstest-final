@@ -86,7 +86,7 @@ export default function ContactPage() {
       {cards.length > 0 && (
         <section aria-label="Contact information" className="bg-charcoal-950 text-white">
           <div className="mx-auto w-full max-w-content px-5 py-8 sm:px-8 md:py-10 lg:px-12">
-            <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+            <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-4 ${cards.length >= 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
               {cards.map((c) => {
                 const inner = (
                   <>
@@ -105,10 +105,10 @@ export default function ContactPage() {
                       </svg>
                     </span>
                     <span className="flex min-w-0 flex-col gap-1">
-                      <span className="font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                      <span className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/70">
                         {c.label}
                       </span>
-                      <span className="whitespace-pre-line text-[17px] font-semibold leading-snug text-white">
+                      <span className="whitespace-pre-line text-[17px] leading-snug text-white">
                         {c.key === "email" ? (
                           // Let a long address wrap after the @ rather than mid-word.
                           <>
@@ -157,7 +157,7 @@ export default function ContactPage() {
               <Eyebrow>Enquiry form</Eyebrow>
               <h2
                 id="enquiry-heading"
-                className="mt-3 font-display text-[2.25rem] font-extrabold uppercase leading-[0.95] text-ink sm:text-[2.75rem]"
+                className="mt-3 font-display text-[2rem] font-extrabold uppercase leading-[0.98] text-ink sm:text-[2.5rem] lg:text-[2.75rem]"
               >
                 <RedStop>Send an enquiry.</RedStop>
               </h2>
@@ -186,8 +186,13 @@ export default function ContactPage() {
                   <li key={t.value} className="flex gap-3 py-3.5">
                     <span aria-hidden className="mt-[0.55rem] h-[3px] w-3 shrink-0 bg-banff-red" />
                     <span>
-                      <span className="block font-display text-[17px] font-bold uppercase tracking-[0.02em]">
+                      <span className="flex flex-wrap items-center gap-2 font-display text-[17px] font-bold uppercase tracking-[0.02em]">
                         {t.label}
+                        {t.group === "trade" && (
+                          <span className="rounded-full bg-banff-red px-2 py-0.5 font-body text-[11px] font-medium tracking-[0.14em]">
+                            Trade
+                          </span>
+                        )}
                       </span>
                       <span className="block text-sm leading-relaxed text-white/70">{t.hint}</span>
                     </span>
@@ -224,7 +229,7 @@ export default function ContactPage() {
             <Eyebrow surface="dark">Wholesale · Distribution · Fleet</Eyebrow>
             <h2
               id="grow-heading"
-              className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.95] text-balance sm:text-5xl lg:text-[3.75rem]"
+              className="font-display text-[2.125rem] font-extrabold uppercase leading-[0.98] text-balance sm:text-[2.625rem] lg:text-[2.875rem]"
             >
               <RedStop>Grow with BANFF.</RedStop>
             </h2>

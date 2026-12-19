@@ -116,7 +116,7 @@ export default function Home() {
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-display text-2xl font-extrabold uppercase sm:text-[1.75rem]">BANFF Wheels</span>
-                <span className="rounded-full border border-white/35 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.16em]">
+                <span className="rounded-full border border-white/35 px-2.5 py-1 font-body text-[11px] font-medium uppercase tracking-[0.14em]">
                   Coming soon
                 </span>
               </div>
@@ -141,7 +141,7 @@ export default function Home() {
             id="showcase-heading"
             eyebrow="The BANFF line-up"
             heading="Tyres for every vehicle."
-            description={`${tyres.length} tyre patterns across ${ranges.length} ranges, from passenger cars to light trucks.`}
+            description={`${tyres.length} tyre patterns across ${ranges.length} ranges: passenger, 4x4 & SUV, light truck & commercial and winter.`}
           />
           <Button href="/tyres" variant="link" className="shrink-0">
             View all tyres

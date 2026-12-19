@@ -29,7 +29,7 @@ export const hero = {
   headline: ["Built for the road", "Ready for anything"],
   subheadline: "Confidence in every terrain.",
   /** `{count}` is replaced with the live number of tyre models. */
-  lead: "Explore the BANFF tyre range: {count} models across 4x4 & SUV, passenger and commercial, each with its own intended application.",
+  lead: "Explore the BANFF tyre range: {count} models across 4x4 & SUV, passenger, light truck & commercial and winter, each with its own intended application.",
 };
 
 export type HeroMedia = {

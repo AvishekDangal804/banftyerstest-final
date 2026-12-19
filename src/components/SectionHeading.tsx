@@ -24,7 +24,7 @@ export function Eyebrow({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-3 font-display text-[13px] font-semibold uppercase tracking-[0.2em] ${
+      className={`inline-flex items-center gap-3 font-body text-[12px] font-medium uppercase tracking-[0.14em] ${
         surface === "dark" ? "text-white/70" : "text-stone-600"
       } ${className}`}
     >
@@ -64,10 +64,10 @@ export default function SectionHeading({
       {eyebrow && <Eyebrow surface={surface}>{eyebrow}</Eyebrow>}
       <Tag
         id={id}
-        className={`font-display font-extrabold uppercase leading-[0.95] tracking-[-0.005em] text-balance ${
+        className={`font-display font-extrabold uppercase leading-[0.98] tracking-[-0.005em] text-balance ${
           size === "lg"
-            ? "text-[2.6rem] sm:text-5xl lg:text-[4rem]"
-            : "text-[2.25rem] sm:text-[2.75rem] lg:text-[3.35rem]"
+            ? "text-[2.125rem] sm:text-[2.625rem] lg:text-[2.875rem]"
+            : "text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem]"
         } ${isDark ? "text-white" : "text-ink"}`}
       >
         {typeof heading === "string" ? <RedStop>{heading}</RedStop> : heading}

@@ -26,7 +26,7 @@ export default function Footer() {
             </div>
 
             <nav aria-label="Explore" className="md:col-span-4 lg:col-span-2">
-              <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-white/45">Explore</h2>
+              <h2 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/45">Explore</h2>
               <ul className="mt-5 flex flex-col gap-3">
                 {mainNav.map((link) => (
                   <li key={link.href}>
@@ -39,7 +39,7 @@ export default function Footer() {
             </nav>
 
             <nav aria-label="Tyre ranges" className="md:col-span-4 lg:col-span-3">
-              <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-white/45">Tyres</h2>
+              <h2 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/45">Tyres</h2>
               <ul className="mt-5 flex flex-col gap-3">
                 <li>
                   <Link href="/tyres" className="text-[15px] text-white/75 transition-colors hover:text-white">
@@ -72,7 +72,7 @@ export default function Footer() {
             </nav>
 
             <div className="md:col-span-4 lg:col-span-3">
-              <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-white/45">Contact</h2>
+              <h2 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/45">Contact</h2>
               {hasContact ? (
                 <ul className="mt-5 flex flex-col gap-3 text-[15px] text-white/75">
                   {email && (

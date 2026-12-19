@@ -44,22 +44,22 @@ export default function HomeHero({
 
         <Container className="pb-36 pt-20 sm:pb-44 lg:pb-44">
           <div className="max-w-[920px]">
-            <p className="animate-fade-up flex items-center gap-3 font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-white/80">
+            <p className="animate-fade-up flex items-center gap-3 font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/80">
               <span aria-hidden className="h-[3px] w-7 bg-banff-red" />
               {eyebrow}
             </p>
             <h1
               id="hero-heading"
-              className="animate-fade-up mt-5 font-display text-[3rem] font-extrabold uppercase leading-[0.88] tracking-[-0.01em] [animation-delay:80ms] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)] sm:text-[4.25rem] lg:text-[4.85rem] xl:text-[5.35rem]"
+              className="animate-fade-up mt-5 font-display text-[2.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.005em] [animation-delay:80ms] [text-shadow:0_2px_30px_rgba(0,0,0,0.35)] sm:text-[3.75rem] lg:text-[4.25rem] xl:text-[4.75rem]"
             >
               {headline.map((line) => (
-                <span key={line} className="block">
+                <span key={line} className="block text-balance">
                   {line}
                   <span className="text-banff-red">.</span>
                 </span>
               ))}
             </h1>
-            <p className="animate-fade-up mt-5 font-display text-2xl font-bold [animation-delay:160ms] sm:text-[2rem]">
+            <p className="animate-fade-up mt-5 font-display text-xl font-semibold text-white/90 [animation-delay:160ms] sm:text-2xl">
               {subheadline}
             </p>
             <span aria-hidden className="animate-fade-up mt-4 block h-1 w-16 bg-banff-red [animation-delay:200ms]" />
@@ -69,14 +69,14 @@ export default function HomeHero({
             <div className="animate-fade-up mt-8 flex flex-wrap gap-3 [animation-delay:300ms]">
               <Link
                 href={primaryCta.href}
-                className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-banff-red px-7 font-display text-base font-bold uppercase tracking-[0.08em] text-white shadow-[0_12px_28px_-12px_rgba(215,25,32,0.9)] transition-colors duration-300 hover:bg-banff-red-dark"
+                className="group inline-flex h-14 items-center gap-2.5 rounded-full bg-banff-red px-7 font-body text-[15px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_12px_28px_-12px_rgba(215,25,32,0.9)] transition-colors duration-300 hover:bg-banff-red-dark"
               >
                 {primaryCta.label}
                 <ArrowIcon />
               </Link>
               <Link
                 href={secondaryCta.href}
-                className="inline-flex h-14 items-center rounded-full border-[1.5px] border-white/55 bg-white/5 px-7 font-display text-base font-bold uppercase tracking-[0.08em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
+                className="inline-flex h-14 items-center rounded-full border-[1.5px] border-white/55 bg-white/5 px-7 font-body text-[15px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-white hover:bg-white hover:text-ink"
               >
                 {secondaryCta.label}
               </Link>

@@ -42,8 +42,8 @@ export function buttonClasses(
       surface === "dark" ? "text-white hover:text-white/75" : "text-ink hover:text-banff-red"
     }`;
   }
-  const base = `group inline-flex items-center justify-center gap-2.5 rounded-full font-display font-bold uppercase tracking-[0.08em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98] ${
-    size === "lg" ? "h-14 px-8 text-base" : "h-12 px-6 text-[15px]"
+  const base = `group inline-flex items-center justify-center gap-2.5 rounded-full font-body font-semibold uppercase tracking-[0.06em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98] ${
+    size === "lg" ? "h-14 px-8 text-[15px]" : "h-12 px-6 text-[14px]"
   }`;
   if (variant === "accent") {
     return `${base} bg-banff-red text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] hover:bg-banff-red-dark`;

@@ -4,11 +4,17 @@
  */
 
 export const enquiryTypes = [
-  { value: "general", label: "General enquiry", hint: "Anything else about BANFF Tyres." },
-  { value: "product", label: "Product enquiry", hint: "A BANFF model, its sizes or specifications." },
-  { value: "wholesale", label: "Wholesale partnership", hint: "Stocking BANFF tyres in your store or workshop." },
-  { value: "distribution", label: "Distribution enquiry", hint: "Distributing the BANFF range in your region." },
-  { value: "fleet", label: "Fleet enquiry", hint: "BANFF tyres for a vehicle fleet." },
+  { value: "general", label: "General enquiry", hint: "Anything else about BANFF Tyres.", group: "general" },
+  { value: "product", label: "Product enquiry", hint: "A BANFF model, its sizes or specifications.", group: "general" },
+  { value: "wholesale", label: "Wholesale partnership", hint: "Stocking BANFF tyres in your store or workshop.", group: "trade" },
+  { value: "distribution", label: "Distribution enquiry", hint: "Distributing the BANFF range in your region.", group: "trade" },
+  { value: "fleet", label: "Fleet enquiry", hint: "BANFF tyres for a vehicle fleet.", group: "trade" },
+] as const;
+
+/** Enquiry types are shown in two groups so trade enquiries are easy to find. */
+export const enquiryGroups = [
+  { key: "general", label: "General" },
+  { key: "trade", label: "Trade: wholesale, distribution & fleet" },
 ] as const;
 
 export type EnquiryType = (typeof enquiryTypes)[number]["value"];

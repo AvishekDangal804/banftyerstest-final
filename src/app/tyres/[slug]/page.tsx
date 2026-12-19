@@ -132,8 +132,8 @@ export default async function TyreDetailPage({ params }: Props) {
                       i === 1 ? "border-t border-stone-200 sm:border-l sm:border-t-0" : ""
                     }`}
                   >
-                    <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">{item.label}</dt>
-                    <dd className="mt-1.5 font-semibold text-ink">{item.value}</dd>
+                    <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">{item.label}</dt>
+                    <dd className="mt-1.5 text-ink">{item.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -171,7 +171,7 @@ export default async function TyreDetailPage({ params }: Props) {
             ))}
           </div>
           <div className="lg:col-span-7">
-            <h3 className="font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-stone-500">
+            <h3 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">
               Key features
             </h3>
             {product.features.length > 0 ? (
@@ -204,7 +204,7 @@ export default async function TyreDetailPage({ params }: Props) {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {product.images.tread && (
             <div className="flex min-w-0 flex-col gap-5 lg:col-span-4 lg:row-span-2">
-              <h2 className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">Tread pattern</h2>
+              <h2 className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">Tread pattern</h2>
               <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100 sm:aspect-[16/9] lg:aspect-[3/4]">
                 <Image
                   src={product.images.tread.src}
@@ -218,7 +218,7 @@ export default async function TyreDetailPage({ params }: Props) {
           )}
 
           <div className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-12"}`}>
-            <h2 id="sizes-heading" className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">
+            <h2 id="sizes-heading" className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">
               Available sizes
             </h2>
             {product.sizes.length > 0 ? (
@@ -244,7 +244,7 @@ export default async function TyreDetailPage({ params }: Props) {
           <div
             className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-7"}`}
           >
-            <h2 className="font-display text-3xl font-bold tracking-[-0.01em] text-ink">Technical specifications</h2>
+            <h2 className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">Technical specifications</h2>
             {product.specs.length > 0 ? (
               <SpecList rows={product.specs} />
             ) : (

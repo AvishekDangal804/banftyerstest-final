@@ -5,7 +5,7 @@ import { ArrowIcon } from "./Button";
 
 type Item = { label: string; href: string; image: { src: string; alt: string } };
 
-/** Grid of tyre photos (four per row on desktop) on the stone studio backdrop, each linking to a range. */
+/** Grid of tyre photos (four per row on desktop) on the stone studio backdrop, each linking to its range. */
 export default function HomeShowcase({ items }: { items: Item[] }) {
   return (
     <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
@@ -25,14 +25,11 @@ export default function HomeShowcase({ items }: { items: Item[] }) {
                 sizes="(min-width: 1320px) 310px, (min-width: 1024px) 24vw, 50vw"
                 className="object-cover transition-transform duration-[900ms] ease-out-soft group-hover:scale-[1.05]"
               />
-            </div>
-            <div className="flex flex-1 items-center justify-between gap-3 p-3.5 sm:p-[18px]">
-              <span className="font-display text-[15px] font-bold uppercase leading-tight tracking-[0.04em] text-ink sm:text-lg">
-                {item.label}
-              </span>
+              {/* No repeated range names under the photos: the link is named for screen readers only. */}
+              <span className="sr-only">View {item.label} tyres</span>
               <span
                 aria-hidden
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-banff-red text-white transition-colors duration-300 group-hover:bg-banff-red-dark sm:h-10 sm:w-10"
+                className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-banff-red text-white shadow-[0_8px_18px_-8px_rgba(215,25,32,0.8)] transition-colors duration-300 group-hover:bg-banff-red-dark sm:bottom-4 sm:right-4 sm:h-10 sm:w-10"
               >
                 <ArrowIcon />
               </span>

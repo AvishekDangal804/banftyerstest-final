@@ -255,7 +255,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className="group hidden h-11 items-center gap-2 rounded-full bg-banff-red px-5 font-display text-[15px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors duration-300 hover:bg-banff-red-dark sm:inline-flex"
+              className="group hidden h-11 items-center gap-2 rounded-full bg-banff-red px-5 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors duration-300 hover:bg-banff-red-dark sm:inline-flex"
             >
               Product enquiry
               <ArrowIcon className="h-3.5 w-3.5" />

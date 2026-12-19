@@ -94,16 +94,22 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
         <h2 id={`${id}-title`} className="font-display text-2xl font-extrabold uppercase leading-none tracking-[0.01em] sm:text-[1.75rem]">
           Find your BANFF tyre<span className="text-banff-red">.</span>
         </h2>
-        <p className="text-sm text-white/55">Choose a range, then a model.</p>
+        <p className="text-sm text-white/60">Two steps: pick a range, then a model.</p>
       </div>
 
       <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-6">
         {/* Step 1: range */}
         <fieldset className="lg:col-span-4">
-          <legend className="mb-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-white/55">
-            <span className="text-banff-red">01</span> · Range
+          <legend className="mb-3 flex items-center gap-2.5 text-[15px] font-semibold text-white">
+            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-banff-red text-[13px] font-semibold">
+              1
+            </span>
+            <span>
+              <span className="sr-only">Step 1: </span>
+              Choose a range
+            </span>
           </legend>
-          <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1">
             {ranges.map((r) => (
               <label
                 key={r.slug}
@@ -137,8 +143,14 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
 
         {/* Step 2: model */}
         <fieldset className="lg:col-span-5">
-          <legend className="mb-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.18em] text-white/55">
-            <span className="text-banff-red">02</span> · Model
+          <legend className="mb-3 flex items-center gap-2.5 text-[15px] font-semibold text-white">
+            <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-banff-red text-[13px] font-semibold">
+              2
+            </span>
+            <span>
+              <span className="sr-only">Step 2: </span>
+              Choose a model
+            </span>
           </legend>
           <div key={rangeSlug} className="grid animate-fade-up grid-cols-2 gap-2 [animation-duration:0.3s]">
             {models.map((m) => (
@@ -191,7 +203,7 @@ export default function TyreFinder({ ranges }: { ranges: FinderRange[] }) {
             )}
             <button
               type="submit"
-              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-banff-red px-5 font-display text-[15px] font-bold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-banff-red-dark"
+              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-banff-red px-5 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-300 hover:bg-banff-red-dark"
             >
               View tyre
               <ArrowIcon />

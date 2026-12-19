@@ -28,9 +28,9 @@ export const site = {
   url: "https://banfftyres.com.au",
   /** Short, factual description used for default meta tags and the footer. */
   description:
-    "BANFF Tyres: passenger, 4x4 & SUV and commercial tyres developed for Australian roads. Explore every model, its sizes and specifications.",
+    "BANFF Tyres: passenger, 4x4 & SUV, light truck & commercial and winter tyres developed for Australian roads. Explore every model, its sizes and specifications.",
   footerBlurb:
-    "BANFF Tyres develops passenger, 4x4 & SUV and commercial tyres for Australian roads, with BANFF Wheels coming soon.",
+    "BANFF Tyres develops passenger, 4x4 & SUV, light truck & commercial and winter tyres for Australian roads, with BANFF Wheels coming soon.",
   ogImage: {
     src: "/images/social/og-banff-tyres.jpg",
     width: 1200,

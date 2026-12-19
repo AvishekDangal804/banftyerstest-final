@@ -56,12 +56,12 @@ export default async function RangePage({ params }: Props) {
       >
         <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-4 border-t border-stone-300 pt-6">
           <div>
-            <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Models</dt>
+            <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">Models</dt>
             <dd className="mt-1 font-display text-4xl font-bold leading-none text-ink">{models.length}</dd>
           </div>
           <div>
-            <dt className="font-display text-[12px] font-semibold uppercase tracking-[0.16em] text-stone-500">Vehicle types</dt>
-            <dd className="mt-1 font-display text-4xl font-bold leading-none text-ink">{range.vehicleTypes.join(" · ")}</dd>
+            <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">Vehicle types</dt>
+            <dd className="mt-1.5 font-display text-2xl font-bold leading-tight text-ink md:text-[1.75rem]">{range.vehicleTypes.join(" · ")}</dd>
           </div>
         </dl>
       </PageHero>

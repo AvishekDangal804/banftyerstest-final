@@ -6,6 +6,7 @@ import { FormEvent, ReactNode, useRef, useState } from "react";
 import {
   EMAIL_RE,
   PHONE_RE,
+  enquiryGroups,
   PRIVACY_PATH,
   enquiryTypes,
   limits,
@@ -30,9 +31,20 @@ function inputClass(error?: string) {
  * `?type=<enquiry type>` (from the partner call to action) to pre-fill
  * itself. Remounts whenever those change so the pre-fill always applies.
  */
-export default function ContactForm(props: { products: ProductOption[]; categories: Option[]; contactEmail?: string | null }) {
+export default function ContactForm(props: {
+  products: ProductOption[];
+  categories: Option[];
+  contactEmail?: string | null;
+}) {
   const params = useSearchParams();
-  return <EnquiryForm key={params.toString()} {...props} productParam={params.get("product")} typeParam={params.get("type")} />;
+  return (
+    <EnquiryForm
+      key={params.toString()}
+      {...props}
+      productParam={params.get("product")}
+      typeParam={params.get("type")}
+    />
+  );
 }
 
 function EnquiryForm({
@@ -69,7 +81,8 @@ function EnquiryForm({
     if (!data.email?.trim()) e.email = "Please enter your email address.";
     else if (!EMAIL_RE.test(data.email.trim())) e.email = "Please enter a valid email address.";
     if (data.phone?.trim() && !PHONE_RE.test(data.phone.trim())) e.phone = "Please enter a valid phone number.";
-    if ((data.message?.trim().length ?? 0) < limits.messageMin) e.message = "Please tell us a little more about your enquiry.";
+    if ((data.message?.trim().length ?? 0) < limits.messageMin)
+      e.message = "Please tell us a little more about your enquiry.";
     if (data.privacy !== "on") e.privacy = "Please agree to the privacy policy so we can reply.";
     return e;
   }
@@ -102,7 +115,11 @@ function EnquiryForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: Errors } | null;
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        fields?: Errors;
+      } | null;
       if (!response.ok || !result?.ok) {
         setErrors(result?.fields ?? {});
         setFormError(
@@ -136,7 +153,8 @@ function EnquiryForm({
           </svg>
         </span>
         <h3 className="font-display text-3xl font-extrabold uppercase leading-none text-ink">
-          Thank you{sentName ? `, ${sentName}` : ""}<span className="text-banff-red">.</span>
+          Thank you{sentName ? `, ${sentName}` : ""}
+          <span className="text-banff-red">.</span>
         </h3>
         <p className="max-w-lg text-base leading-relaxed text-stone-600">
           Your enquiry has been sent to the BANFF team. We&apos;ll reply to the email address you gave us.
@@ -161,25 +179,39 @@ function EnquiryForm({
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
       {/* Enquiry type */}
       <fieldset>
-        <legend className="font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-stone-600">
+        <legend className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">
           Enquiry type
         </legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-          {enquiryTypes.map((t) => (
-            <label
-              key={t.value}
-              className="cursor-pointer rounded-xl border text-center sm:rounded-full border-stone-300 bg-white px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-charcoal-900 has-[:checked]:border-charcoal-900 has-[:checked]:bg-charcoal-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2"
+        <div className="mt-3 flex flex-col gap-4 md:flex-row md:gap-6">
+          {enquiryGroups.map((g) => (
+            <div
+              key={g.key}
+              className={`flex flex-col gap-2 ${g.key === "trade" ? "md:border-l md:border-stone-200 md:pl-6" : "md:shrink-0"}`}
             >
-              <input
-                type="radio"
-                name="enquiryType"
-                value={t.value}
-                checked={type === t.value}
-                onChange={() => setType(t.value)}
-                className="sr-only"
-              />
-              {t.label}
-            </label>
+              <span className={`text-[13px] font-semibold ${g.key === "trade" ? "text-banff-red" : "text-stone-600"}`}>
+                {g.label}
+              </span>
+              <div className={`grid grid-cols-2 gap-2 sm:flex ${g.key === "trade" ? "sm:flex-wrap" : ""}`}>
+                {enquiryTypes
+                  .filter((t) => t.group === g.key)
+                  .map((t) => (
+                    <label
+                      key={t.value}
+                      className="cursor-pointer rounded-xl border text-center sm:rounded-full border-stone-300 bg-white px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-charcoal-900 has-[:checked]:border-charcoal-900 has-[:checked]:bg-charcoal-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2"
+                    >
+                      <input
+                        type="radio"
+                        name="enquiryType"
+                        value={t.value}
+                        checked={type === t.value}
+                        onChange={() => setType(t.value)}
+                        className="sr-only"
+                      />
+                      {t.label}
+                    </label>
+                  ))}
+              </div>
+            </div>
           ))}
         </div>
         <p className="mt-2.5 text-sm text-stone-600">{enquiryTypes.find((t) => t.value === type)?.hint}</p>
@@ -203,19 +235,59 @@ function EnquiryForm({
       <Group title="Your details">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Full name" name="name" error={err("name")} required>
-            <input id="name" name="name" required type="text" autoComplete="name" maxLength={limits.name} {...a11y("name", err)} className={inputClass(err("name"))} />
+            <input
+              id="name"
+              name="name"
+              required
+              type="text"
+              autoComplete="name"
+              maxLength={limits.name}
+              {...a11y("name", err)}
+              className={inputClass(err("name"))}
+            />
           </Field>
           <Field label="Business name" name="business" optional error={err("business")}>
-            <input id="business" name="business" type="text" autoComplete="organization" maxLength={limits.business} {...a11y("business", err)} className={inputClass(err("business"))} />
+            <input
+              id="business"
+              name="business"
+              type="text"
+              autoComplete="organization"
+              maxLength={limits.business}
+              {...a11y("business", err)}
+              className={inputClass(err("business"))}
+            />
           </Field>
           <Field label="Business email" name="email" error={err("email")} required>
-            <input id="email" name="email" required type="email" autoComplete="email" maxLength={limits.email} {...a11y("email", err)} className={inputClass(err("email"))} />
+            <input
+              id="email"
+              name="email"
+              required
+              type="email"
+              autoComplete="email"
+              maxLength={limits.email}
+              {...a11y("email", err)}
+              className={inputClass(err("email"))}
+            />
           </Field>
           <Field label="Phone number" name="phone" optional error={err("phone")}>
-            <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={limits.phone} {...a11y("phone", err)} className={inputClass(err("phone"))} />
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              maxLength={limits.phone}
+              {...a11y("phone", err)}
+              className={inputClass(err("phone"))}
+            />
           </Field>
           <Field label="State / territory" name="state" optional error={err("state")}>
-            <select id="state" name="state" defaultValue="" {...a11y("state", err)} className={inputClass(err("state"))}>
+            <select
+              id="state"
+              name="state"
+              defaultValue=""
+              {...a11y("state", err)}
+              className={inputClass(err("state"))}
+            >
               <option value="">Select</option>
               {states.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -293,7 +365,10 @@ function EnquiryForm({
           />
           <span>
             I agree to BANFF Tyres using my details to respond to this enquiry, as set out in the{" "}
-            <Link href={PRIVACY_PATH} className="font-semibold text-ink underline underline-offset-4 hover:text-banff-red">
+            <Link
+              href={PRIVACY_PATH}
+              className="font-semibold text-ink underline underline-offset-4 hover:text-banff-red"
+            >
               privacy policy
             </Link>
             .
@@ -307,7 +382,10 @@ function EnquiryForm({
       </div>
 
       {status === "error" && formError && (
-        <p role="alert" className="rounded-xl border border-banff-red/25 bg-banff-red-50 px-4 py-3 text-[15px] text-banff-red-dark">
+        <p
+          role="alert"
+          className="rounded-xl border border-banff-red/25 bg-banff-red-50 px-4 py-3 text-[15px] text-banff-red-dark"
+        >
           {formError}
         </p>
       )}
@@ -315,7 +393,7 @@ function EnquiryForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-banff-red px-9 font-display text-base font-bold uppercase tracking-[0.08em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors hover:bg-banff-red-dark disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-banff-red px-9 font-body text-[15px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors hover:bg-banff-red-dark disabled:cursor-wait disabled:opacity-60"
       >
         {status === "submitting" ? "Sending…" : "Send enquiry"}
       </button>
@@ -325,13 +403,16 @@ function EnquiryForm({
 
 function a11y(name: string, err: (n: string) => string | undefined) {
   const e = err(name);
-  return { "aria-invalid": e ? true : undefined, "aria-describedby": e ? `${name}-error` : undefined };
+  return {
+    "aria-invalid": e ? true : undefined,
+    "aria-describedby": e ? `${name}-error` : undefined,
+  };
 }
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-5">
-      <h3 className="flex items-center gap-3 font-display text-[13px] font-semibold uppercase tracking-[0.18em] text-stone-600">
+      <h3 className="flex items-center gap-3 font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">
         {title}
         <span aria-hidden className="h-px flex-1 bg-stone-200" />
       </h3>

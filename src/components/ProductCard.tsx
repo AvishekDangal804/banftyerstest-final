@@ -6,6 +6,21 @@ import { productHref } from "@/lib/products";
 import TyrePlaceholder from "./TyrePlaceholder";
 import { ArrowIcon } from "./Button";
 
+/**
+ * Card label: the tyre's own catalogue classification (the factory catalogue
+ * codes spelled out), so cards in the same range don't all repeat the range name.
+ */
+const CLASSIFICATION: Record<string, string> = {
+  AT: "All-terrain",
+  HP: "High performance",
+  UHP: "Ultra-high performance",
+  LTR: "Light truck radial",
+  ST: "Special trailer",
+  SUV: "SUV",
+  TAXI: "Taxi",
+  WINTER: "Winter",
+};
+
 type ProductCardProps = {
   product: Product;
   rangeName?: string;
@@ -22,6 +37,7 @@ type ProductCardProps = {
 export default function ProductCard({ product, rangeName, headingLevel: Heading = "h3", index = 0 }: ProductCardProps) {
   const image = product.images.studio ?? product.images.main;
   const href = productHref(product);
+  const label = (product.category && CLASSIFICATION[product.category]) || rangeName;
 
   return (
     <article
@@ -45,12 +61,12 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
 
       <div className="flex flex-1 items-center justify-between gap-3 p-3.5 sm:p-[18px]">
         <div className="min-w-0">
-          {rangeName && (
-            <span className="block font-display text-[10.5px] font-bold uppercase leading-tight tracking-[0.14em] text-banff-red sm:text-[11px]">
-              {rangeName}
+          {label && (
+            <span className="mb-1 block font-body text-[11px] font-medium uppercase leading-tight tracking-[0.14em] text-banff-red">
+              {label}
             </span>
           )}
-          <Heading className="font-display text-[15px] font-bold uppercase leading-tight tracking-[0.04em] text-ink sm:text-lg">
+          <Heading className="font-display text-[17px] font-bold uppercase leading-tight tracking-[0.02em] text-ink sm:text-[22px]">
             <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {product.name}
             </Link>

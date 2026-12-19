@@ -126,7 +126,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About BANFF"
         title="A tyre brand of its own."
-        description="BANFF Tyres develops passenger, 4×4 & SUV and commercial tyres for Australian roads, and backs them with real, local support."
+        description="BANFF Tyres develops passenger, 4×4 & SUV, light truck & commercial and winter tyres for Australian roads, and backs them with real, local support."
         image={{ ...photos.hero, position: "50% 55%" }}
       >
         <div className="flex flex-wrap gap-3">
@@ -150,10 +150,10 @@ export default function AboutPage() {
                   i < 2 ? "border-b border-white/10 md:border-b-0" : ""
                 } ${i % 2 === 0 ? "pr-4" : "pl-4 md:pl-8"}`}
               >
-                <dt className="order-2 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                <dt className="order-2 font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/70">
                   {s.label}
                 </dt>
-                <dd className="order-1 font-display text-[2.6rem] font-extrabold leading-none md:text-[3.25rem]">
+                <dd className="order-1 font-display text-[2.25rem] font-extrabold leading-none md:text-[2.75rem]">
                   {s.value}
                   <span className="text-banff-red">.</span>
                 </dd>
@@ -191,7 +191,7 @@ export default function AboutPage() {
               </div>
               <div className="flex flex-1 flex-col gap-3 p-6 md:p-7">
                 <span className="font-display text-sm font-bold text-banff-red">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-ink">{fact.title}</h3>
+                <h3 className="font-display text-[1.375rem] font-extrabold uppercase leading-none text-ink lg:text-2xl">{fact.title}</h3>
                 <p className="text-[15px] leading-relaxed text-stone-600">{fact.description}</p>
               </div>
             </article>
@@ -227,7 +227,7 @@ export default function AboutPage() {
                 />
               </div>
               <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
-                <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-ink">
+                <h3 className="font-display text-[1.375rem] font-extrabold uppercase leading-none text-ink lg:text-2xl">
                   <RedStop>{`${a.title}.`}</RedStop>
                 </h3>
                 <ul className="flex flex-col gap-2.5">
@@ -262,7 +262,7 @@ export default function AboutPage() {
               className="flex flex-col gap-3 rounded-[1.25rem] border-t-[3px] border-banff-red bg-white p-6 shadow-[var(--shadow-card)] md:p-7"
             >
               <span className="font-display text-sm font-bold text-banff-red">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-display text-2xl font-extrabold uppercase leading-none text-ink">{value.title}</h3>
+              <h3 className="font-display text-[1.375rem] font-extrabold uppercase leading-none text-ink lg:text-2xl">{value.title}</h3>
               <p className="text-[15px] leading-relaxed text-stone-600">{value.description}</p>
             </div>
           ))}
@@ -290,7 +290,7 @@ export default function AboutPage() {
             <Eyebrow surface="dark">Retailers · Workshops · Fleets</Eyebrow>
             <h2
               id="partner-heading"
-              className="font-display text-[2.6rem] font-extrabold uppercase leading-[0.95] text-balance sm:text-5xl lg:text-[3.75rem]"
+              className="font-display text-[2.125rem] font-extrabold uppercase leading-[0.98] text-balance sm:text-[2.625rem] lg:text-[2.875rem]"
             >
               <RedStop>Become a BANFF partner.</RedStop>
             </h2>

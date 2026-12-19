@@ -37,7 +37,7 @@ export default function PageHero({ eyebrow, title, description, image, children,
             </div>
             <h1
               className={`animate-fade-up font-display font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-ink text-balance [animation-delay:60ms] ${
-                compact ? "text-5xl md:text-6xl" : "text-[2.9rem] sm:text-6xl lg:text-[4.5rem]"
+                compact ? "text-[2.5rem] sm:text-[3.25rem] lg:text-[4rem]" : "text-[2.625rem] sm:text-[3.5rem] lg:text-[4.5rem]"
               }`}
             >
               {typeof title === "string" ? <RedStop>{title}</RedStop> : title}
