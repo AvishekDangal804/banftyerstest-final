@@ -55,7 +55,7 @@ export default function HomeHero({
               {headline.map((line) => (
                 <span key={line} className="block text-balance">
                   {line}
-                  <span className="text-banff-red">.</span>
+                  <span className="text-banff-red">.</span>{" "}
                 </span>
               ))}
             </h1>

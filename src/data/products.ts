@@ -245,7 +245,7 @@ export const products: Product[] = [
     features: [
       { title: "Asymmetric pattern", description: "Asymmetric pattern design: a continuous, sturdy outer shoulder provides good turning performance, with good drainage on the inner side." },
       { title: "Wet braking", description: "Shorter wet braking distance and good wet handling." },
-      { title: "Optimised tread compound", description: "Optimised tread rubber formula reduces rolling resistance, saves fuel and is more economical. It provides super strong grip, excellent anti-slip performance, greatly improved high-speed cornering, low noise and good wear resistance." },
+      { title: "Optimised tread compound", description: "Optimised tread rubber lowers rolling resistance and fuel use, with strong grip, stable high-speed cornering, low noise and good wear resistance." },
     ],
     sizes: [
       { size: "225/45ZR19", loadIndex: "92", speedRating: "W,V", rim: "7.5J", sectionWidth: "225", outerDiameter: "685", maxLoadKg: "630", maxLoadLbs: "1389", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -283,8 +283,8 @@ export const products: Product[] = [
     vehicleTypes: ["Passenger cars"],
     features: [
       { title: "Asymmetric pattern", description: "Mainstream asymmetric pattern design with excellent grip and anti-skid performance, greatly improving high-speed turning performance." },
-      { title: "3D sidewall design", description: "Unique three-dimensional mountain-peak design on the sidewall showcases high-end product performance, highlighting individuality without losing stability." },
-      { title: "Stable at speed", description: "Anti-slip and stable high-speed performance, effective noise reduction through the tread groove design, and a silicon-containing formula that improves wear resistance." },
+      { title: "3D sidewall design", description: "Three-dimensional mountain-peak sidewall design gives a distinctive look without losing stability." },
+      { title: "Stable at speed", description: "Stable, anti-slip high-speed performance. The groove design reduces noise and a silicon-containing compound improves wear resistance." },
     ],
     sizes: [
       { size: "195/50R16", loadIndex: "84", speedRating: "V", rim: "6.0J", sectionWidth: "201", outerDiameter: "602", maxLoadKg: "500", maxLoadLbs: "1102", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -319,7 +319,7 @@ export const products: Product[] = [
     features: [
       { title: "Advanced asymmetric pattern", description: "Advanced asymmetric pattern: the outer pattern uses a horizontal pattern design for extremely strong grip." },
       { title: "Racing-line sidewall", description: "Sidewall designed with a unique F1-inspired racing line that showcases a high-end look." },
-      { title: "Streamlined inner pattern", description: "The inner pattern uses a streamlined design, greatly improving high-speed turning performance and wear resistance, with excellent high-speed performance, anti-slip performance and low rolling resistance." },
+      { title: "Streamlined inner pattern", description: "A streamlined inner pattern improves high-speed turning and wear resistance, with good grip and low rolling resistance." },
     ],
     sizes: [
       { size: "205/45ZR17", loadIndex: "84", speedRating: "W,V", rim: "7J", sectionWidth: "206", outerDiameter: "616", maxLoadKg: "500", maxLoadLbs: "1102", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -386,12 +386,12 @@ export const products: Product[] = [
     range: "passenger-touring",
     name: "BANFF DK518",
     category: "UHP",
-    summary: "Excellent dry and wet handling fully uses the tyre's sporty performance, with superior driving and braking performance, safe driving and good wear resistance.",
+    summary: "Sporty dry and wet handling with good driving and braking performance and good wear resistance.",
     overview: ["The BANFF DK518 is a UHP (ultra-high performance) tyre for passenger cars, listed in 2 sizes for 17- to 18-inch rims."],
     application: "UHP (ultra-high performance)",
     vehicleTypes: ["Passenger cars"],
     features: [
-      { title: "Dry and wet handling", description: "Excellent dry and wet handling fully uses the tyre's sporty performance, with superior driving and braking performance, safe driving and good wear resistance." },
+      { title: "Dry and wet handling", description: "Sporty dry and wet handling with good driving and braking performance and good wear resistance." },
     ],
     sizes: [
       { size: "205/40ZR17 XL", loadIndex: "84", speedRating: "W,V", plyRating: "Extra load", rim: "7 1/2J", sectionWidth: "212", outerDiameter: "596", maxLoadKg: "500", maxLoadLbs: "1102", maxPressureKpa: "340", maxPressurePsi: "49" },
@@ -418,7 +418,7 @@ export const products: Product[] = [
     features: [
       { title: "Symmetrical pattern", description: "Symmetrical pattern design: elegant, dynamic, fashionable and technological." },
       { title: "Four drainage grooves", description: "Four upright drainage grooves effectively enhance drainage, improving wet grip." },
-      { title: "High-density grooves", description: "The tread uses a high-density groove pattern that gives closer contact between tread and road, effectively breaking the water film and significantly reducing noise for more comfortable driving." },
+      { title: "High-density grooves", description: "High-density grooves keep the tread in close contact with the road, break up the water film and reduce noise." },
     ],
     sizes: [
       { size: "215/55R18", loadIndex: "95", speedRating: "H", rim: "7J", sectionWidth: "226", outerDiameter: "693", maxLoadKg: "690", maxLoadLbs: "1521", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -464,7 +464,7 @@ export const products: Product[] = [
     features: [
       { title: "Comfortable pattern", description: "Mainstream comfortable pattern design provides good usability." },
       { title: "Inclined grooves", description: "The unique inclined groove design of the tread effectively increases drainage and reduces rolling resistance." },
-      { title: "Optimised tread compound", description: "Optimised tread rubber formula reduces rolling resistance, saves fuel and is more economical. It has super strong grip, excellent anti-slip performance, greatly improved high-speed turning performance, lower noise and good wear resistance." },
+      { title: "Optimised tread compound", description: "Optimised tread rubber lowers rolling resistance and fuel use, with strong grip, better high-speed turning, lower noise and good wear resistance." },
     ],
     sizes: [
       { size: "165/60R14", loadIndex: "75", speedRating: "H", rim: "5J", sectionWidth: "170", outerDiameter: "554", maxLoadKg: "387", maxLoadLbs: "853", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -589,12 +589,12 @@ export const products: Product[] = [
     range: "4x4-suv",
     name: "BANFF Gripper R/T A11",
     category: "AT",
-    summary: "Balances multiple aspects of driving performance in all road conditions and environments. The unique corner-cutting design performs well in quietness and grip.",
+    summary: "Balanced performance across road conditions. The corner-cutting block design helps quietness and grip.",
     overview: ["The BANFF Gripper R/T A11 is an AT (all terrain) tyre for 4x4s and SUVs, listed in 8 sizes for 16- to 18-inch rims."],
     application: "AT (all terrain)",
     vehicleTypes: ["4x4", "SUV"],
     features: [
-      { title: "All-road balance", description: "Balances multiple aspects of driving performance in all road conditions and environments. The unique corner-cutting design performs well in quietness and grip." },
+      { title: "All-road balance", description: "Balanced performance across road conditions. The corner-cutting block design helps quietness and grip." },
       { title: "Smooth pattern", description: "Smooth pattern provides excellent comfort." },
     ],
     sizes: [
@@ -621,12 +621,12 @@ export const products: Product[] = [
     range: "4x4-suv",
     name: "BANFF DK301",
     category: "AT",
-    summary: "The pattern design concept comes from top-level international all-terrain pattern characteristics. The \"vertical and horizontal\" intersecting design creates distinct muscle lines and a strong sense of technology.",
+    summary: "Based on leading international all-terrain patterns, with intersecting vertical and horizontal grooves.",
     overview: ["The BANFF DK301 is an AT (all terrain) tyre for 4x4s and SUVs, listed in 1 size for 15-inch rims."],
     application: "AT (all terrain)",
     vehicleTypes: ["4x4", "SUV"],
     features: [
-      { title: "All-terrain pattern", description: "The pattern design concept comes from top-level international all-terrain pattern characteristics. The \"vertical and horizontal\" intersecting design creates distinct muscle lines and a strong sense of technology." },
+      { title: "All-terrain pattern", description: "Based on leading international all-terrain patterns, with intersecting vertical and horizontal grooves." },
       { title: "Central drainage grooves", description: "Central vertical drainage grooves effectively enhance drainage, improving wet grip." },
     ],
     sizes: [
@@ -710,8 +710,8 @@ export const products: Product[] = [
     application: "AT (all terrain)",
     vehicleTypes: ["4x4", "SUV"],
     features: [
-      { title: "Tiger-tooth blocks", description: "All-terrain AT product. A \"tiger tooth\" pattern block combination ensures the stability of the pattern blocks, preventing them from breaking off or trapping stones." },
-      { title: "Rugged, deep tread", description: "Rugged tread pattern and deepened grooves create excellent grip and outstanding performance on muddy roads, ensuring good traction and wear resistance in all road conditions." },
+      { title: "Tiger-tooth blocks", description: "A \"tiger tooth\" block combination keeps the tread blocks stable and helps prevent chipping and trapped stones." },
+      { title: "Rugged, deep tread", description: "Rugged tread and deeper grooves for grip and traction on muddy roads, with good wear resistance." },
     ],
     sizes: [
       { size: "225/75R16 LT/C", loadIndex: "110/107", speedRating: "R,Q", plyRating: "8PR", rim: "6J", sectionWidth: "223", outerDiameter: "744", maxLoadKg: "1060/975", maxLoadLbs: "2335/2150", maxPressureKpa: "450", maxPressurePsi: "65" },
@@ -778,7 +778,7 @@ export const products: Product[] = [
     vehicleTypes: ["Light trucks"],
     features: [
       { title: "All-season light truck", description: "Light-duty truck tyre. All-season light truck tyre with good braking and drainage performance." },
-      { title: "Vertical and horizontal pattern", description: "The \"vertical and horizontal\" pattern design effectively balances wear resistance and load-bearing performance, improves vehicle handling, helps heat dissipation and has good wear resistance." },
+      { title: "Vertical and horizontal pattern", description: "A vertical and horizontal pattern balances wear resistance and load-bearing, improves handling and helps heat dissipation." },
     ],
     sizes: [
       { size: "165/70R14 LT/C", loadIndex: "90/87", speedRating: "R", plyRating: "8PR", rim: "5J", sectionWidth: "170", outerDiameter: "588", maxLoadKg: "600/540", maxLoadLbs: "1323/1202", maxPressureKpa: "450", maxPressurePsi: "65" },
@@ -838,7 +838,7 @@ export const products: Product[] = [
     vehicleTypes: ["Light trucks"],
     features: [
       { title: "All-season light truck", description: "Light-duty truck tyre. All-season light truck tyre with good braking and drainage performance." },
-      { title: "Vertical and horizontal pattern", description: "The \"vertical and horizontal\" pattern design effectively balances wear resistance and load-bearing performance, improves vehicle handling, helps heat dissipation and has good wear resistance." },
+      { title: "Vertical and horizontal pattern", description: "A vertical and horizontal pattern balances wear resistance and load-bearing, improves handling and helps heat dissipation." },
     ],
     sizes: [
       { size: "6.50R16 LT/C", loadIndex: "107/102", speedRating: "N", plyRating: "10PR", rim: "5.50F", sectionWidth: "185", outerDiameter: "750", maxLoadKg: "975/850", maxLoadLbs: "2150/1874", maxPressureKpa: "560", maxPressurePsi: "81" },
@@ -945,7 +945,7 @@ export const products: Product[] = [
     application: "LTR (light truck radial)",
     vehicleTypes: ["Light trucks"],
     features: [
-      { title: "Thickened tread", description: "Light-duty truck tyre. All-season light truck tyre: the thickened tread design gives stable steering, and sturdy tread blocks effectively reduce groove tearing and avoid blocks breaking off." },
+      { title: "Thickened tread", description: "All-season light truck tyre. A thickened tread gives stable steering, and sturdy blocks reduce groove tearing and chipping." },
       { title: "Shoulder fine lines", description: "Embedded fine lines on the shoulder prevent irregular (eccentric) wear, making the tyre more wear-resistant with longer mileage." },
     ],
     sizes: [
@@ -978,7 +978,7 @@ export const products: Product[] = [
     vehicleTypes: ["Light trucks"],
     features: [
       { title: "All-season light truck", description: "Light-duty truck tyre. All-season light truck tyre with good braking and drainage performance." },
-      { title: "Longitudinal pattern", description: "Delicate longitudinal pattern design, suitable for a variety of roads. Low noise and anti-skid features make driving more comfortable, with good wear resistance." },
+      { title: "Longitudinal pattern", description: "A fine longitudinal pattern suits a variety of roads, with low noise, anti-skid grip and good wear resistance." },
     ],
     sizes: [
       { size: "185R14 LT/C", loadIndex: "97/95", speedRating: "S", plyRating: "6PR", rim: "5.5J", sectionWidth: "189", outerDiameter: "652", maxLoadKg: "730/690", maxLoadLbs: "1610/1520", maxPressureKpa: "350", maxPressurePsi: "50" },
@@ -1125,12 +1125,12 @@ export const products: Product[] = [
     range: "winter",
     name: "BANFF DK606",
     category: "WINTER",
-    summary: "New tread formula with a double-layer crown structure: the soft outer layer gives excellent grip and anti-skid performance, and the solid base layer makes handling more responsive.",
+    summary: "Double-layer crown: a soft outer layer for grip and anti-skid performance, and a firm base layer for responsive handling.",
     overview: ["The BANFF DK606 is a winter tyre for passenger cars, listed in 7 sizes for 14- to 15-inch rims."],
     application: "Winter",
     vehicleTypes: ["Passenger cars"],
     features: [
-      { title: "Grip and anti-skid", description: "New tread formula with a double-layer crown structure: the soft outer layer gives excellent grip and anti-skid performance, and the solid base layer makes handling more responsive." },
+      { title: "Grip and anti-skid", description: "Double-layer crown: a soft outer layer for grip and anti-skid performance, and a firm base layer for responsive handling." },
       { title: "Anti-skid on ice and snow", description: "A maximised tread design effectively prevents the tyre from sliding on ice and snow." },
     ],
     sizes: [
@@ -1221,7 +1221,7 @@ export const products: Product[] = [
     vehicleTypes: ["SUV"],
     features: [
       { title: "Serrated block edges", description: "Serrated pattern block edges lock in snow to improve handling." },
-      { title: "Wider driving surface", description: "A wider driving surface increases grip area and absorption of the water film on the contact surface, with an anti-snow-melting design for the shoulders." },
+      { title: "Wider driving surface", description: "A wider contact surface increases grip area and helps clear the water film, with an anti-snow-melting shoulder design." },
     ],
     sizes: [
       { size: "215/60R17", loadIndex: "96", speedRating: "S", rim: "6.5J", sectionWidth: "221", outerDiameter: "690", maxLoadKg: "710", maxLoadLbs: "1565", maxPressureKpa: "300", maxPressurePsi: "44" },
@@ -1368,7 +1368,7 @@ export const products: Product[] = [
     application: "HP (high performance)",
     vehicleTypes: ["Passenger cars"],
     features: [
-      { title: "Streamlined grooves", description: "HP economy tyre. A large number of streamlined grooves bring the tread into closer contact with the road, improving water resistance and noise performance, with good wear resistance." },
+      { title: "Streamlined grooves", description: "HP economy tyre. Streamlined grooves keep the tread in close road contact, improving wet performance and noise, with good wear resistance." },
       { title: "Open shoulder", description: "Open shoulder design enhances wet drainage performance." },
     ],
     sizes: [
