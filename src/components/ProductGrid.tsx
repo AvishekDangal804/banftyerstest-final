@@ -43,7 +43,7 @@ export default function ProductGrid({
                 }`}
               >
                 {t.name}
-                <span className={`text-xs font-medium ${on ? "text-white/60" : "text-stone-500"}`}>{count}</span>
+                <span className={`text-xs font-medium ${on ? "text-white/60" : "text-stone-600"}`}>{count}</span>
               </button>
             );
           })}

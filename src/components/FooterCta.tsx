@@ -15,6 +15,29 @@ export default function FooterCta() {
   // On a tyre page (/tyres/<model>, not a range page) the prompt is about that model.
   const parts = pathname.split("/").filter(Boolean);
   const productSlug = parts.length === 2 && parts[0] === "tyres" ? parts[1] : null;
+  // The homepage's closing call to action leads with wholesale enquiries.
+  const isHome = pathname === "/";
+
+  const copy = productSlug
+    ? {
+        heading: "Interested in this tyre?",
+        text: "Send a product enquiry with your vehicle and tyre size, and the BANFF team will get back to you.",
+        primary: { href: `/contact?product=${productSlug}`, label: "Enquire about this tyre" },
+        secondary: { href: "/tyres", label: "Explore tyres" },
+      }
+    : isHome
+      ? {
+          heading: "Bring BANFF to your business.",
+          text: "Retailers, workshops and fleet operators: talk to the BANFF team about wholesale supply.",
+          primary: { href: "/contact?type=wholesale#enquiry", label: "Wholesale enquiry" },
+          secondary: { href: "/contact", label: "Product enquiry" },
+        }
+      : {
+          heading: "Need help choosing a BANFF tyre?",
+          text: "Tell us your vehicle and current tyre size, and the BANFF team will point you to the right model.",
+          primary: { href: "/contact", label: "Product enquiry" },
+          secondary: { href: "/tyres", label: "Explore tyres" },
+        };
 
   return (
     <section aria-labelledby="footer-cta-heading" className="relative isolate overflow-hidden bg-banff-red text-white">
@@ -29,26 +52,16 @@ export default function FooterCta() {
               id="footer-cta-heading"
               className="font-display text-[1.4rem] font-extrabold uppercase leading-[1] text-balance sm:text-[1.7rem]"
             >
-              {productSlug ? "Interested in this tyre?" : "Need help choosing a BANFF tyre?"}
+              {copy.heading}
             </h2>
-            <p className="max-w-2xl text-[14px] leading-relaxed text-white/85 md:text-[15px]">
-              {productSlug
-                ? "Send a product enquiry with your vehicle and tyre size, and the BANFF team will get back to you."
-                : "Tell us your vehicle and current tyre size, and the BANFF team will point you to the right model."}
-            </p>
+            <p className="max-w-2xl text-[14px] leading-relaxed text-white/85 md:text-[15px]">{copy.text}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5">
-            <Button
-              href={productSlug ? `/contact?product=${productSlug}` : "/contact"}
-              variant="primary"
-              surface="dark"
-              arrow
-              className="h-11! px-5! text-[14px]!"
-            >
-              {productSlug ? "Enquire about this tyre" : "Product enquiry"}
+            <Button href={copy.primary.href} variant="primary" surface="dark" arrow className="h-11! px-5! text-[14px]!">
+              {copy.primary.label}
             </Button>
-            <Button href="/tyres" variant="secondary" surface="dark" className="h-11! px-5! text-[14px]!">
-              Explore tyres
+            <Button href={copy.secondary.href} variant="secondary" surface="dark" className="h-11! px-5! text-[14px]!">
+              {copy.secondary.label}
             </Button>
           </div>
         </div>

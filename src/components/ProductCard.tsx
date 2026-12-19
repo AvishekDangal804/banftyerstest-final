@@ -59,7 +59,7 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
         )}
       </div>
 
-      <div className="flex flex-1 items-center justify-between gap-3 p-3.5 sm:p-[18px]">
+      <div className="flex flex-1 flex-col gap-3 p-3.5 sm:p-[18px]">
         <div className="min-w-0">
           {label && (
             <span className="mb-1 block font-body text-[11px] font-medium uppercase leading-tight tracking-[0.14em] text-banff-red">
@@ -71,13 +71,23 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
               {product.name}
             </Link>
           </Heading>
+          <p className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-stone-600 sm:text-sm">{product.summary}</p>
         </div>
-        <span
-          aria-hidden
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-banff-red text-white transition-colors duration-300 group-hover:bg-banff-red-dark sm:h-10 sm:w-10"
-        >
-          <ArrowIcon />
-        </span>
+        <div className="mt-auto flex items-center justify-between gap-2">
+          {/* Sits above the card-wide link so it opens the enquiry form instead of the tyre page. */}
+          <Link
+            href={`/contact?product=${encodeURIComponent(product.slug)}`}
+            className="relative z-[1] inline-flex h-10 items-center rounded-full border border-stone-300 px-3.5 font-body text-[13px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors hover:border-banff-red hover:text-banff-red sm:px-4 sm:text-[14px]"
+          >
+            Enquire
+          </Link>
+          <span
+            aria-hidden
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-banff-red text-white transition-colors duration-300 group-hover:bg-banff-red-dark"
+          >
+            <ArrowIcon />
+          </span>
+        </div>
       </div>
     </article>
   );

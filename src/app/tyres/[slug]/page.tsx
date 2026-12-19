@@ -110,7 +110,7 @@ export default async function TyreDetailPage({ params }: Props) {
                 {range && <Eyebrow>{range.name}</Eyebrow>}
                 <h1 className="font-display font-extrabold uppercase leading-[0.92] tracking-[-0.005em] text-ink">
                   {/* Full model name, with "BANFF" on its own line so the model never breaks at its hyphen */}
-                  <span className="block text-[1.6rem] tracking-[0.06em] text-stone-500 sm:text-[2rem]">
+                  <span className="block text-[1.6rem] tracking-[0.06em] text-stone-600 sm:text-[2rem]">
                     {product.name.startsWith("BANFF ") ? "BANFF" : ""}
                   </span>
                   <span className="block whitespace-nowrap text-[2.6rem] sm:text-6xl lg:text-[clamp(2.75rem,4.3vw,3.9rem)]">
@@ -132,7 +132,7 @@ export default async function TyreDetailPage({ params }: Props) {
                       i === 1 ? "border-t border-stone-200 sm:border-l sm:border-t-0" : ""
                     }`}
                   >
-                    <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">{item.label}</dt>
+                    <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">{item.label}</dt>
                     <dd className="mt-1.5 text-ink">{item.value}</dd>
                   </div>
                 ))}
@@ -171,7 +171,7 @@ export default async function TyreDetailPage({ params }: Props) {
             ))}
           </div>
           <div className="lg:col-span-7">
-            <h3 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-500">
+            <h3 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">
               Key features
             </h3>
             {product.features.length > 0 ? (
@@ -227,7 +227,7 @@ export default async function TyreDetailPage({ params }: Props) {
               <PendingData>Contact us for the current size list.</PendingData>
             )}
             {product.sizes.length > 0 && (
-              <p className="text-sm text-stone-500">
+              <p className="text-sm text-stone-600">
                 Load index and max load show single/dual figures where two are listed. Max pressure is the maximum
                 inflation pressure, not a recommended running pressure.
               </p>

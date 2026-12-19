@@ -48,7 +48,7 @@ export default function TyresPage() {
                   <Image src={range.image.src} alt="" fill sizes="28px" className="object-cover" />
                 </span>
                 {range.name}
-                <span className="text-xs font-medium text-stone-500">{n}</span>
+                <span className="text-xs font-medium text-stone-600">{n}</span>
               </a>
             );
           })}

@@ -41,8 +41,8 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
         className="absolute inset-0 -z-10 bg-[radial-gradient(120%_140%_at_25%_40%,#30333a_0%,#1d1f24_45%,#0e0f11_100%)]"
       />
       <Container>
-        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-14">
-          <div data-reveal className="overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-12 lg:gap-12">
+          <div data-reveal className="overflow-hidden rounded-[1.5rem] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] lg:col-span-7">
             {/* Every featured image stays mounted and cross-fades, so switching on hover is smooth with no reload flicker. */}
             <div className="relative aspect-[6/5]">
               {items.map((it, i) =>
@@ -53,7 +53,7 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                     alt={i === active ? it.image.alt : ""}
                     aria-hidden={i !== active}
                     fill
-                    sizes="(min-width: 1320px) 620px, (min-width: 768px) 48vw, 100vw"
+                    sizes="(min-width: 1320px) 720px, (min-width: 1024px) 56vw, (min-width: 768px) 48vw, 100vw"
                     className={`object-cover transition-opacity duration-300 ${i === active ? "opacity-100" : "opacity-0"}`}
                   />
                 ) : null,
@@ -61,7 +61,7 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
             </div>
           </div>
 
-          <div className="flex flex-col">
+          <div className="flex flex-col lg:col-span-5">
             <Eyebrow surface="dark">
               Featured model · {item.rangeName}
             </Eyebrow>
@@ -82,24 +82,9 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                 </span>
               </h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 md:text-lg">{item.summary}</p>
-
-              <dl className="mt-6 grid grid-cols-2 border-y border-white/20 sm:grid-cols-3">
-                <div className="py-4 pr-4">
-                  <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Application</dt>
-                  <dd className="mt-1 text-[15px] text-white">{item.application}</dd>
-                </div>
-                <div className="border-l border-white/20 py-4 pl-4 pr-2">
-                  <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Vehicles</dt>
-                  <dd className="mt-1 text-[15px] text-white">{item.vehicleTypes.join(", ")}</dd>
-                </div>
-                <div className="col-span-2 border-t border-white/20 py-4 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4">
-                  <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Sizes listed</dt>
-                  <dd className="mt-1 text-[15px] text-white">{item.sizeCount}</dd>
-                </div>
-              </dl>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={item.href}
                 className="group inline-flex h-[52px] items-center gap-2.5 rounded-full bg-white px-6 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors duration-300 hover:bg-stone-100"
@@ -113,6 +98,20 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
                 Product enquiry
               </Link>
             </div>
+            <dl className="mt-7 grid grid-cols-2 border-y border-white/20 sm:grid-cols-3">
+              <div className="py-4 pr-4">
+                <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Application</dt>
+                <dd className="mt-1 text-[15px] text-white">{item.application}</dd>
+              </div>
+              <div className="border-l border-white/20 py-4 pl-4 pr-2">
+                <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Vehicles</dt>
+                <dd className="mt-1 text-[15px] text-white">{item.vehicleTypes.join(", ")}</dd>
+              </div>
+              <div className="col-span-2 border-t border-white/20 py-4 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4">
+                <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Sizes listed</dt>
+                <dd className="mt-1 text-[15px] text-white">{item.sizeCount}</dd>
+              </div>
+            </dl>
 
             {items.length > 1 && (
               <div className="mt-7 grid grid-cols-3 gap-2" role="group" aria-label="Featured models">

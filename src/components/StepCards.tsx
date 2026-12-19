@@ -59,7 +59,7 @@ export default function StepCards({ steps }: { steps: Step[] }) {
                 {ICONS[i % ICONS.length]}
               </svg>
             </span>
-            <span className="font-display text-sm font-semibold tabular-nums text-white/35">
+            <span className="font-display text-sm font-semibold tabular-nums text-white/55">
               {String(i + 1).padStart(2, "0")}
             </span>
           </div>

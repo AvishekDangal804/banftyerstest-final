@@ -38,7 +38,7 @@ export function buttonClasses(
   size: "md" | "lg" = "md",
 ) {
   if (variant === "link") {
-    return `group inline-flex items-center gap-2 text-[15px] font-semibold transition-colors duration-200 ${
+    return `group inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold transition-colors duration-200 ${
       surface === "dark" ? "text-white hover:text-white/75" : "text-ink hover:text-banff-red"
     }`;
   }

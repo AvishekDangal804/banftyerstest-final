@@ -55,3 +55,20 @@ catalogue page. Every row was also checked automatically:
 - **Photos.** Only the Gripper A/T A33 photo is clear of the catalogue's zoom
   circles. It is shown on the light stone studio backdrop. Its top edge is cut off in
   the catalogue, so it is framed as a close-up.
+
+## Section width above nominal width (please confirm with the factory)
+
+The catalogue prints a section width 4–5% above the nominal width for 29
+sizes, always with the same values: 205 → 214 mm, 215 → 226 mm, 235 → 245 mm
+(also 165 → 172, 185 → 194, 285 → 297). Example: DK718 235/50R19 lists
+245 mm on a 7 1/2J rim, while 225/45ZR19 on the same rim lists 225 mm.
+The website shows these figures exactly as printed. Ask the factory whether
+the column is overall width or section width, and whether these rows are
+correct.
+
+Affected: DK316 165/70R13 LT; DK365 215/55R18, 235/55R17, 235/55R18;
+DK558 185/55R15, 205/55R16, 215/55R16; DK569 205/55R16; DK609 205/55R16,
+215/50R17, 215/55R16, 215/55R17, 235/55R17; DK679 235/55R18, 235/55R19;
+DK718 235/50R19, 235/55R19 XL, 285/50R20 XL; DK728 205/50R16, 205/50ZR17,
+205/55R16, 215/50ZR17, 215/55ZR17, 215/55ZR17 XL; DK769 215/55ZR17,
+215/55ZR17 XL; DK778 205/55R16; DK798 235/50ZR17, 235/50ZR18.

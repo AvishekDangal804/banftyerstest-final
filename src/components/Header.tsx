@@ -172,7 +172,7 @@ export default function Header() {
                           aria-controls="tyres-menu"
                           onClick={() => setTyresOpen((o) => !o)}
                           className={`mr-2 inline-flex h-8 w-6 items-center justify-center ${
-                            overlay ? "text-white/70 hover:text-white" : "text-stone-500 hover:text-ink"
+                            overlay ? "text-white/70 hover:text-white" : "text-stone-600 hover:text-ink"
                           }`}
                         >
                           <svg
@@ -216,7 +216,7 @@ export default function Header() {
                                     <span className="block font-display text-[17px] font-bold leading-tight text-ink">
                                       {r.name}
                                     </span>
-                                    <span className="text-xs text-stone-500">
+                                    <span className="text-xs text-stone-600">
                                       {r.count} {r.count === 1 ? "model" : "models"}
                                     </span>
                                   </div>
@@ -313,7 +313,7 @@ export default function Header() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={`flex items-center justify-between py-4 font-display text-[2rem] font-bold leading-tight ${
-                        active ? "text-ink" : "text-stone-500"
+                        active ? "text-ink" : "text-stone-600"
                       }`}
                     >
                       {link.label}

@@ -17,11 +17,11 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
 
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-stone-500">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] font-medium text-stone-600">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">
             {item.href && i < items.length - 1 ? (
-              <Link href={item.href} className="transition-colors hover:text-ink">
+              <Link href={item.href} className="inline-flex min-h-8 items-center transition-colors hover:text-ink">
                 {item.label}
               </Link>
             ) : (

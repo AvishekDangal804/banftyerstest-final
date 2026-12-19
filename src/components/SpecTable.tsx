@@ -48,7 +48,7 @@ export default function SpecTable<Row extends Record<string, string | undefined>
                 <th
                   key={col.key}
                   scope="col"
-                  className={`whitespace-nowrap font-body text-[11px] font-medium uppercase text-stone-500 ${
+                  className={`whitespace-nowrap font-body text-[11px] font-medium uppercase text-stone-600 ${
                     dense ? "px-2.5 py-3 tracking-[0.06em] sm:px-3 sm:py-3.5" : "px-2.5 py-3 tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em]"
                   } ${col.numeric ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] bg-stone-50" : ""}`}
                 >

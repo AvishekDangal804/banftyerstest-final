@@ -61,7 +61,7 @@ export default function TyrePlaceholder({
       </svg>
       <span
         className={`text-center text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px] ${
-          studio ? "text-[#77706a]" : dark ? "text-white/45" : "text-stone-500"
+          studio ? "text-[#77706a]" : dark ? "text-white/45" : "text-stone-600"
         }`}
       >
         {label}
