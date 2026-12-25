@@ -42,9 +42,9 @@ export default function TyresPage() {
               <a
                 key={range.slug}
                 href={`#${range.slug}`}
-                className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-stone-300 bg-white pl-2 pr-4 text-sm font-semibold text-ink transition-colors duration-300 hover:border-charcoal-900"
+                className="group inline-flex h-11 items-center gap-2.5 rounded-btn border border-stone-300 bg-white pl-2 pr-4 text-sm font-semibold text-ink transition-colors duration-300 hover:border-charcoal-900"
               >
-                <span className="relative h-7 w-7 overflow-hidden rounded-full bg-stone-200">
+                <span className="relative h-7 w-7 overflow-hidden rounded-[2px] bg-stone-200">
                   <Image src={range.image.src} alt="" fill sizes="28px" className="object-cover" />
                 </span>
                 {range.name}

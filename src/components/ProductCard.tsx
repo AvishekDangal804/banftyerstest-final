@@ -77,13 +77,13 @@ export default function ProductCard({ product, rangeName, headingLevel: Heading 
           {/* Sits above the card-wide link so it opens the enquiry form instead of the tyre page. */}
           <Link
             href={`/contact?product=${encodeURIComponent(product.slug)}`}
-            className="relative z-[1] inline-flex h-10 items-center rounded-full border border-stone-300 px-3.5 font-body text-[13px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors hover:border-banff-red hover:text-banff-red sm:px-4 sm:text-[14px]"
+            className="relative z-[1] inline-flex h-10 items-center rounded-btn border border-stone-300 px-3.5 font-body text-[14px] font-semibold text-ink transition-colors hover:border-banff-red hover:text-banff-red sm:px-4"
           >
             Enquire
           </Link>
           <span
             aria-hidden
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-banff-red text-white transition-colors duration-300 group-hover:bg-banff-red-dark"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-btn bg-banff-red text-white transition-colors duration-300 group-hover:bg-banff-red-dark"
           >
             <ArrowIcon />
           </span>

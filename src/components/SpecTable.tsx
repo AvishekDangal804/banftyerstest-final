@@ -39,7 +39,12 @@ export default function SpecTable<Row extends Record<string, string | undefined>
           Swipe the table sideways to see every column <span className="text-banff-red">→</span>
         </p>
       )}
-      <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+      <div
+        role="region"
+        aria-label={caption}
+        tabIndex={0}
+        className="overflow-x-auto rounded-2xl border border-stone-200 bg-white"
+      >
         <table className="w-full min-w-[340px] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead className="bg-stone-50">
@@ -49,7 +54,9 @@ export default function SpecTable<Row extends Record<string, string | undefined>
                   key={col.key}
                   scope="col"
                   className={`whitespace-nowrap font-body text-[11px] font-medium uppercase text-stone-600 ${
-                    dense ? "px-2.5 py-3 tracking-[0.06em] sm:px-3 sm:py-3.5" : "px-2.5 py-3 tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em]"
+                    dense
+                      ? "px-2.5 py-3 tracking-[0.06em] sm:px-3 sm:py-3.5"
+                      : "px-2.5 py-3 tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em]"
                   } ${col.numeric ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] bg-stone-50" : ""}`}
                 >
                   {col.label}

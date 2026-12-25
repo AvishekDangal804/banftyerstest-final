@@ -22,14 +22,31 @@ export type HeroSlide = {
   tone?: "light" | "dark";
 };
 
-export const heroEyebrow = "BANFF Tyres & Wheels";
-
-/** Homepage hero copy. Each headline line ends with a red full stop. */
+/** Homepage hero copy. The last headline line ends with a red full stop. */
 export const hero = {
-  headline: ["Built for the road", "Ready for anything"],
-  subheadline: "Confidence in every terrain.",
-  /** `{count}` is replaced with the live number of tyre models. */
-  lead: "Explore the BANFF tyre range: {count} models across 4x4 & SUV, passenger, light truck & commercial and winter, each with its own intended application.",
+  headline: ["Built for the", "road ahead"],
+  lead: "4x4 & SUV, passenger, light truck and winter tyres for Australian roads.",
+};
+
+export type HeroPhoto = {
+  src: string;
+  alt: string;
+  /** CSS object-position on tablets and desktop. */
+  position: string;
+  /** CSS object-position on phones, where the photo is cropped to 4:3. */
+  phonePosition: string;
+};
+
+/**
+ * Homepage hero photo (AI-generated scene, no badges or lettering). To swap it,
+ * use a 16:9 photo at least 2000px wide with open sky at the top left and the
+ * vehicle on the right, save it under a new name and update `src` and `alt`.
+ */
+export const heroPhoto: HeroPhoto = {
+  src: "/images/hero/hero-red-dirt.jpg",
+  alt: "Dark grey dual-cab 4x4 ute on a red dirt road in outback Australia, dust rising behind its all-terrain tyres",
+  position: "50% 60%",
+  phonePosition: "98% 50%",
 };
 
 export type HeroMedia = {
@@ -45,7 +62,8 @@ export type HeroMedia = {
 };
 
 /**
- * Homepage hero background.
+ * Previous homepage hero (background video). Not shown in the redesign, which
+ * uses `heroPhoto` above; kept until the redesign is approved.
  *
  * Current video: AI-generated placeholder (Dreamina), still carrying the
  * "Dreamina AI" watermark. Replace it before launch:

@@ -61,7 +61,7 @@ export default function RangeCard({
             {models.length > 7 ? `${models.slice(0, 6).join(" · ")} + ${models.length - 6} more` : models.join(" · ")}
           </p>
         )}
-        <span className="mt-4 inline-flex w-fit items-center gap-2.5 rounded-full bg-banff-red px-5 py-2.5 font-body text-[14px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 group-hover:bg-banff-red-dark">
+        <span className="mt-4 inline-flex w-fit items-center gap-2.5 rounded-btn bg-banff-red px-5 py-2.5 font-body text-[15px] font-semibold transition-colors duration-300 group-hover:bg-banff-red-dark">
           Explore range
           <ArrowIcon />
         </span>

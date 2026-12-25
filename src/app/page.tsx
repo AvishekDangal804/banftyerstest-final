@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import HomeHero from "@/components/HomeHero";
+import Container from "@/components/Container";
 import Section from "@/components/Section";
 import SectionHeading from "@/components/SectionHeading";
 import RangeCard from "@/components/RangeCard";
 import ProductSpotlight from "@/components/ProductSpotlight";
 import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
-import { hero, heroEyebrow, heroMedia, showcase, whyBanff } from "@/data/home";
+import { hero, heroPhoto, showcase, whyBanff } from "@/data/home";
+import TyreFinder from "@/components/TyreFinder";
 import HomeShowcase from "@/components/HomeShowcase";
 import { site } from "@/data/site";
 import {
@@ -15,6 +17,7 @@ import {
   getRanges,
   getTyres,
   productHref,
+  rangeHref,
 } from "@/lib/products";
 
 export default function Home() {
@@ -25,6 +28,7 @@ export default function Home() {
   const finder = ranges.map((range) => ({
     slug: range.slug,
     name: range.name,
+    href: rangeHref(range),
     models: getProductsInRange(range.slug).map((p) => {
       const img = p.images.studio ?? p.images.main;
       return {
@@ -32,6 +36,7 @@ export default function Home() {
         name: p.name,
         href: productHref(p),
         application: p.application,
+        rims: p.specs.find((spec) => spec.label === "Rim diameters")?.value,
         image: img ? { src: img.src, alt: img.alt } : undefined,
       };
     }),
@@ -61,15 +66,20 @@ export default function Home() {
   return (
     <>
       <HomeHero
-        eyebrow={heroEyebrow}
         headline={hero.headline}
-        subheadline={hero.subheadline}
-        lead={hero.lead.replace("{count}", String(tyres.length))}
-        media={heroMedia}
-        primaryCta={{ label: "Explore tyres", href: "/tyres" }}
-        secondaryCta={{ label: "Product enquiry", href: "/contact" }}
-        finder={finder}
+        lead={hero.lead}
+        photo={heroPhoto}
+        primaryCta={{ label: "Find your tyre", href: "#finder" }}
+        secondaryCta={{ label: `View all ${tyres.length} models`, href: "/tyres" }}
+        ranges={ranges.map((r) => ({ name: r.name, href: rangeHref(r), count: getProductsInRange(r.slug).length }))}
       />
+
+      {/* Tyre finder */}
+      <section id="finder" className="scroll-mt-header bg-stone-50 py-8 md:py-10 lg:py-12">
+        <Container>
+          <TyreFinder ranges={finder} />
+        </Container>
+      </section>
 
       {/* Product categories */}
       <Section tone="white" id="ranges" aria-labelledby="ranges-heading">

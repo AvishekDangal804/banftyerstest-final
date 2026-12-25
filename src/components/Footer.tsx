@@ -38,7 +38,7 @@ export default function Footer() {
               </ul>
             </nav>
 
-            <nav aria-label="Tyre ranges" className="md:col-span-4 lg:col-span-3">
+            <nav aria-label="Footer: tyres" className="md:col-span-4 lg:col-span-3">
               <h2 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-white/60">Tyres</h2>
               <ul className="mt-4 flex flex-col gap-1">
                 <li>

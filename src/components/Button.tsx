@@ -42,18 +42,18 @@ export function buttonClasses(
       surface === "dark" ? "text-white hover:text-white/75" : "text-ink hover:text-banff-red"
     }`;
   }
-  const base = `group inline-flex items-center justify-center gap-2.5 rounded-full font-body font-semibold uppercase tracking-[0.06em] transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out-soft active:scale-[0.98] ${
-    size === "lg" ? "h-14 px-8 text-[15px]" : "h-12 px-6 text-[14px]"
+  const base = `group inline-flex items-center justify-center gap-2.5 rounded-btn font-body text-[15px] font-semibold transition-colors duration-200 ${
+    size === "lg" ? "h-[52px] px-6" : "h-12 px-5"
   }`;
   if (variant === "accent") {
-    return `${base} bg-banff-red text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] hover:bg-banff-red-dark`;
+    return `${base} bg-banff-red text-white hover:bg-banff-red-dark`;
   }
   if (variant === "primary") {
     return surface === "dark"
       ? `${base} bg-white text-ink hover:bg-stone-100`
       : `${base} bg-charcoal-900 text-white hover:bg-charcoal-700`;
   }
-  return `${base} border ${
+  return `${base} border-[1.5px] ${
     surface === "dark"
       ? "border-white/30 text-white hover:border-white hover:bg-white/10"
       : "border-stone-300 bg-white/60 text-ink hover:border-charcoal-900 hover:bg-white"

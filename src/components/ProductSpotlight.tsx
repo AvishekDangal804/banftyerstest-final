@@ -87,13 +87,13 @@ export default function ProductSpotlight({ items }: { items: SpotlightItem[] }) 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href={item.href}
-                className="group inline-flex h-[52px] items-center gap-2.5 rounded-full bg-white px-6 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-ink transition-colors duration-300 hover:bg-stone-100"
+                className="group inline-flex h-[52px] items-center gap-2.5 rounded-btn bg-white px-6 font-body text-[15px] font-semibold text-ink transition-colors duration-300 hover:bg-stone-100"
               >
                 View details <ArrowIcon />
               </Link>
               <Link
                 href={`/contact?product=${encodeURIComponent(item.slug)}`}
-                className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-white/50 px-6 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-300 hover:border-white hover:bg-white/10"
+                className="inline-flex h-[52px] items-center rounded-btn border-[1.5px] border-white/50 px-6 font-body text-[15px] font-semibold text-white transition-colors duration-300 hover:border-white hover:bg-white/10"
               >
                 Product enquiry
               </Link>

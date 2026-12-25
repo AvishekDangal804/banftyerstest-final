@@ -197,7 +197,7 @@ function EnquiryForm({
                   .map((t) => (
                     <label
                       key={t.value}
-                      className="cursor-pointer rounded-xl border text-center sm:rounded-full border-stone-300 bg-white px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-charcoal-900 has-[:checked]:border-charcoal-900 has-[:checked]:bg-charcoal-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2"
+                      className="cursor-pointer rounded-btn border text-center border-stone-300 bg-white px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:border-charcoal-900 has-[:checked]:border-charcoal-900 has-[:checked]:bg-charcoal-900 has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-banff-red has-[:focus-visible]:ring-offset-2"
                     >
                       <input
                         type="radio"
@@ -393,7 +393,7 @@ function EnquiryForm({
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-banff-red px-9 font-body text-[15px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors hover:bg-banff-red-dark disabled:cursor-wait disabled:opacity-60"
+        className="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-btn bg-banff-red px-9 font-body text-base font-semibold text-white transition-colors hover:bg-banff-red-dark disabled:cursor-wait disabled:opacity-60"
       >
         {status === "submitting" ? "Sending…" : "Send enquiry"}
       </button>

@@ -36,7 +36,7 @@ export default function ProductGrid({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(t.slug)}
-                className={`inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors duration-300 ${
+                className={`inline-flex h-11 items-center gap-2 rounded-btn border px-5 text-sm font-semibold transition-colors duration-300 ${
                   on
                     ? "border-charcoal-900 bg-charcoal-900 text-white"
                     : "border-stone-300 bg-white text-ink hover:border-charcoal-900"

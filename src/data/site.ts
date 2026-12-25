@@ -7,7 +7,7 @@
  * before launch. Setting a value to `null` hides it everywhere.
  */
 
-export type NavLink = { href: string; label: string };
+export type NavLink = { href: string; label: string; /** Small tag shown after the label. */ note?: string };
 
 /**
  * BANFF Tyres logo. `onDark` is the supplied artwork (white wordmark, red
@@ -54,6 +54,15 @@ export const site = {
   social: [] as { label: string; href: string }[],
 } as const;
 
+/** Header menu, on desktop and in the mobile menu. */
+export const headerNav: NavLink[] = [
+  { href: "/tyres", label: "Tyres" },
+  { href: "/wheels", label: "BANFF Wheels", note: "Coming soon" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** Footer "Explore" list. */
 export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About BANFF" },

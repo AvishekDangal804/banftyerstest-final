@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { logo, mainNav } from "@/data/site";
+import { headerNav, logo } from "@/data/site";
 import { getProductsInRange, getRanges, rangeHref } from "@/lib/products";
 import { ArrowIcon } from "./Button";
 import Container from "./Container";
@@ -20,6 +20,8 @@ const ranges = getRanges("tyre").map((r) => ({
   image: r.image,
   count: getProductsInRange(r.slug).length,
 }));
+const tyreCount = ranges.reduce((total, r) => total + r.count, 0);
+const wholesaleHref = "/contact?type=wholesale#enquiry";
 
 export default function Header() {
   const pathname = usePathname();
@@ -51,7 +53,11 @@ export default function Header() {
     if (!menuOpen) return;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
-    const behind = [document.getElementById("main"), document.querySelector("body > footer"), ...document.querySelectorAll("body > section")];
+    const behind = [
+      document.getElementById("main"),
+      document.querySelector("body > footer"),
+      ...document.querySelectorAll("body > section"),
+    ];
     behind.forEach((el) => el?.setAttribute("inert", ""));
     // Move focus into the menu once its fade-in transition has finished.
     const focusTimer = window.setTimeout(() => {
@@ -93,22 +99,16 @@ export default function Header() {
   };
 
   const solid = scrolled || menuOpen || tyresOpen;
-  // On the homepage the header sits over the dark hero photo until it turns solid.
-  const overlay = pathname === "/" && !solid;
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
-          solid
-            ? "border-b border-stone-200 bg-white/90 shadow-[0_10px_30px_-20px_rgba(27,29,32,0.25)] backdrop-blur-xl"
-            : overlay
-            ? "border-b border-white/10 bg-gradient-to-b from-black/55 to-transparent"
-            : "border-b border-transparent bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+          solid ? "border-stone-200 bg-stone-50/95 backdrop-blur-md" : "border-transparent bg-transparent"
         }`}
       >
-        <Container className="flex h-header items-center justify-between gap-6">
-          <Link href="/" className="relative flex shrink-0 items-center" aria-label="BANFF Tyres — home">
+        <Container className="relative flex h-header items-center justify-between gap-6">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="BANFF Tyres — home">
             <Image
               src={logo.onLight}
               alt={logo.alt}
@@ -116,131 +116,112 @@ export default function Header() {
               height={logo.height}
               preload
               sizes="200px"
-              className={`h-10 w-auto transition-opacity duration-300 md:h-12 ${overlay ? "opacity-0" : "opacity-100"}`}
-            />
-            <Image
-              src={logo.onDark}
-              alt=""
-              aria-hidden
-              width={logo.width}
-              height={logo.height}
-              preload
-              sizes="200px"
-              className={`absolute inset-0 h-10 w-auto transition-opacity duration-300 md:h-12 ${overlay ? "opacity-100" : "opacity-0"}`}
+              className="h-10 w-auto md:h-12"
             />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
-              {mainNav.map((link) => {
+            <ul className="flex h-header items-center">
+              {headerNav.map((link) => {
                 const active = isActive(pathname, link.href);
                 const isTyres = link.href === "/tyres";
                 return (
                   <li
                     key={link.href}
-                    className="relative"
+                    className="flex h-full items-center"
                     onMouseEnter={isTyres ? openTyres : undefined}
                     onMouseLeave={isTyres ? closeTyresSoon : undefined}
                   >
-                    <div className="flex items-center">
-                      <Link
-                        href={link.href}
-                        aria-current={active ? "page" : undefined}
-                        className={`relative block px-4 py-2.5 text-[15px] font-medium transition-colors ${
-                          overlay
-                            ? active
-                              ? "text-white"
-                              : "text-white/75 hover:text-white"
-                            : active
-                              ? "text-ink"
-                              : "text-stone-600 hover:text-ink"
-                        } ${isTyres ? "pr-1.5" : ""}`}
-                      >
-                        {link.label}
-                        <span
-                          aria-hidden
-                          className={`absolute bottom-0.5 left-4 h-[2px] bg-banff-red transition-all duration-300 ease-out-soft ${
-                            isTyres ? "right-1.5" : "right-4"
-                          } ${active ? "scale-x-100" : "scale-x-0"} origin-left`}
-                        />
-                      </Link>
-                      {isTyres && (
-                        <button
-                          type="button"
-                          aria-label="Show tyre ranges"
-                          aria-expanded={tyresOpen}
-                          aria-controls="tyres-menu"
-                          onClick={() => setTyresOpen((o) => !o)}
-                          className={`mr-2 inline-flex h-8 w-6 items-center justify-center ${
-                            overlay ? "text-white/70 hover:text-white" : "text-stone-600 hover:text-ink"
-                          }`}
-                        >
-                          <svg
-                            aria-hidden
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            className={`h-3.5 w-3.5 transition-transform duration-300 ${tyresOpen ? "rotate-180" : ""}`}
-                          >
-                            <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        </button>
+                    <Link
+                      href={link.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative flex items-center gap-2 py-2.5 pl-4 text-[15px] font-medium text-ink ${isTyres ? "pr-1" : "pr-4"}`}
+                    >
+                      {link.label}
+                      {link.note && (
+                        <span className="rounded-btn border border-ink/25 px-1.5 py-0.5 text-[11px] font-medium leading-none text-ink/80">
+                          {link.note}
+                        </span>
                       )}
-                    </div>
+                      <span
+                        aria-hidden
+                        className={`absolute bottom-1 left-4 h-[2px] origin-left bg-banff-red transition-transform duration-300 ease-out-soft group-hover:scale-x-100 ${
+                          isTyres ? "right-1" : "right-4"
+                        } ${active ? "scale-x-100" : "scale-x-0"}`}
+                      />
+                    </Link>
+                    {isTyres && (
+                      <button
+                        type="button"
+                        aria-label="Show tyre ranges"
+                        aria-expanded={tyresOpen}
+                        aria-controls="tyres-menu"
+                        onClick={() => setTyresOpen((o) => !o)}
+                        className="mr-1.5 inline-flex h-8 w-7 items-center justify-center text-ink"
+                      >
+                        <svg
+                          aria-hidden
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          className={`h-3.5 w-3.5 transition-transform duration-300 ${tyresOpen ? "rotate-180" : ""}`}
+                        >
+                          <path
+                            d="M4 6l4 4 4-4"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    )}
 
+                    {/* Range menu: centred on the header (not on the link), so it never runs off the screen */}
                     {isTyres && (
                       <div
                         id="tyres-menu"
-                        className={`absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-300 ease-out-soft ${
+                        className={`absolute inset-x-0 top-full mx-auto w-[min(880px,calc(100%-6rem))] transition-[opacity,transform,visibility] duration-300 ease-out-soft ${
                           tyresOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
                         }`}
                       >
-                        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[var(--shadow-float)]">
-                          <ul className="grid grid-cols-4 gap-3 p-3">
+                        <div className="overflow-hidden rounded-b-md border border-t-0 border-stone-200 bg-white shadow-[var(--shadow-float)]">
+                          <ul className="grid grid-cols-4 gap-3 p-4">
                             {ranges.map((r) => (
                               <li key={r.href}>
-                                <Link
-                                  href={r.href}
-                                  className="group block overflow-hidden rounded-xl bg-stone-100"
-                                  tabIndex={tyresOpen ? 0 : -1}
-                                >
-                                  <div className="relative aspect-[4/3] overflow-hidden">
+                                <Link href={r.href} className="group block" tabIndex={tyresOpen ? 0 : -1}>
+                                  <span className="relative block aspect-square overflow-hidden rounded-btn bg-stone-100">
                                     <Image
                                       src={r.image.src}
                                       alt=""
                                       fill
-                                      sizes="200px"
-                                      className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                                      sizes="210px"
+                                      className="object-cover object-[50%_32%] transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
                                     />
-                                  </div>
-                                  <div className="px-3.5 py-3">
-                                    <span className="block font-display text-[17px] font-bold leading-tight text-ink">
-                                      {r.name}
-                                    </span>
-                                    <span className="text-xs text-stone-600">
-                                      {r.count} {r.count === 1 ? "model" : "models"}
-                                    </span>
-                                  </div>
+                                  </span>
+                                  <span className="mt-2.5 block font-display text-[17px] font-bold leading-tight text-ink group-hover:text-banff-red">
+                                    {r.name}
+                                  </span>
+                                  <span className="text-[13px] text-stone-600">
+                                    {r.count} {r.count === 1 ? "model" : "models"}
+                                  </span>
                                 </Link>
                               </li>
                             ))}
                           </ul>
-                          <div className="flex items-center justify-between border-t border-stone-200 bg-stone-50 px-5 py-3.5 text-sm">
+                          <div className="flex items-center justify-between border-t border-stone-200 bg-stone-50 px-4 py-3 text-sm">
                             <Link
                               href="/tyres"
                               tabIndex={tyresOpen ? 0 : -1}
-                              className="group inline-flex items-center gap-2 font-semibold text-ink hover:text-banff-red"
+                              className="group inline-flex min-h-9 items-center gap-2 font-semibold text-ink hover:text-banff-red"
                             >
-                              View all BANFF tyres <ArrowIcon />
+                              View all {tyreCount} models <ArrowIcon />
                             </Link>
                             <Link
-                              href="/wheels"
+                              href="/contact"
                               tabIndex={tyresOpen ? 0 : -1}
-                              className="inline-flex items-center gap-2 text-stone-600 hover:text-ink"
+                              className="inline-flex min-h-9 items-center text-stone-600 hover:text-ink"
                             >
-                              BANFF Wheels
-                              <span className="rounded-full bg-stone-200 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-600">
-                                Coming soon
-                              </span>
+                              Product enquiry
                             </Link>
                           </div>
                         </div>
@@ -254,17 +235,16 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/contact"
-              className="group hidden h-11 items-center gap-2 rounded-full bg-banff-red px-5 font-body text-[14px] font-semibold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition-colors duration-300 hover:bg-banff-red-dark sm:inline-flex"
+              href={wholesaleHref}
+              className="hidden h-11 items-center rounded-btn bg-charcoal-900 px-5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-banff-red sm:inline-flex"
             >
-              Product enquiry
-              <ArrowIcon className="h-3.5 w-3.5" />
+              Wholesale enquiry
             </Link>
 
             <button
               ref={menuButtonRef}
               type="button"
-              className={`-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden ${overlay ? "text-white" : "text-ink"}`}
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-btn text-ink lg:hidden"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -291,14 +271,14 @@ export default function Header() {
           would otherwise become the containing block for this fixed panel. */}
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto bg-white transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-header z-40 overflow-y-auto bg-stone-50 transition-[opacity,visibility] duration-300 lg:hidden ${
           menuOpen ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <Container className="flex min-h-full flex-col gap-10 pb-10 pt-4">
+        <Container className="flex min-h-full flex-col gap-8 pb-8 pt-2">
           <nav aria-label="Mobile">
             <ul className="flex flex-col">
-              {mainNav.map((link, i) => {
+              {[{ href: "/", label: "Home" } as (typeof headerNav)[number], ...headerNav].map((link, i) => {
                 const active = isActive(pathname, link.href);
                 return (
                   <li
@@ -312,37 +292,30 @@ export default function Header() {
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-center justify-between py-4 font-display text-[2rem] font-bold leading-tight ${
-                        active ? "text-ink" : "text-stone-600"
-                      }`}
+                      className="flex items-center justify-between py-3.5 font-display text-[1.75rem] font-bold leading-tight text-ink"
                     >
                       {link.label}
-                      {active && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-banff-red" />}
+                      {active && <span aria-hidden className="h-2 w-6 bg-banff-red" />}
+                      {!active && link.note && (
+                        <span className="rounded-btn border border-ink/25 px-2 py-1 font-body text-[12px] font-medium leading-none text-stone-600">
+                          {link.note}
+                        </span>
+                      )}
                     </Link>
                     {link.href === "/tyres" && (
-                      <ul className="-mt-1 flex flex-col gap-1 pb-4">
+                      <ul className="-mt-1 flex flex-col pb-3.5">
                         {ranges.map((r) => (
                           <li key={r.href}>
                             <Link
                               href={r.href}
                               onClick={() => setMenuOpen(false)}
-                              className="flex items-center justify-between py-1.5 text-base text-stone-600"
+                              className="flex min-h-10 items-center justify-between text-base text-stone-600"
                             >
                               {r.name}
-                              <span className="text-xs text-stone-400">{r.count} models</span>
+                              <span className="text-[13px]">{r.count} models</span>
                             </Link>
                           </li>
                         ))}
-                        <li>
-                          <Link
-                            href="/wheels"
-                            onClick={() => setMenuOpen(false)}
-                            className="flex items-center justify-between py-1.5 text-base text-stone-600"
-                          >
-                            BANFF Wheels
-                            <span className="text-xs text-stone-400">Coming soon</span>
-                          </Link>
-                        </li>
                       </ul>
                     )}
                   </li>
@@ -350,13 +323,22 @@ export default function Header() {
               })}
             </ul>
           </nav>
-          <Link
-            href="/contact"
-            onClick={() => setMenuOpen(false)}
-            className="mt-auto inline-flex h-14 items-center justify-center rounded-full bg-banff-red px-6 text-base font-semibold text-white"
-          >
-            Product enquiry
-          </Link>
+          <div className="mt-auto grid gap-3 sm:grid-cols-2">
+            <Link
+              href={wholesaleHref}
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex h-[52px] items-center justify-center rounded-btn bg-banff-red px-5 text-[15px] font-semibold text-white"
+            >
+              Wholesale enquiry
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex h-[52px] items-center justify-center rounded-btn border-[1.5px] border-charcoal-900 px-5 text-[15px] font-semibold text-ink"
+            >
+              Product enquiry
+            </Link>
+          </div>
         </Container>
       </div>
     </>
