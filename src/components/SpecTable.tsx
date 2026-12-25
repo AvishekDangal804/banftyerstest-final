@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { ReactNode } from "react";
 
 /** Labelled empty state used wherever verified data has not been supplied yet. */
 export function PendingData({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-stone-200 bg-stone-50 px-5 py-6 text-sm text-stone-600">
+    <div className="border border-dashed border-stone-200 bg-stone-50 px-5 py-6 text-sm text-stone-600">
       <span className="pending">{children}</span>
     </div>
   );
@@ -23,10 +24,13 @@ export default function SpecTable<Row extends Record<string, string | undefined>
   caption,
   columns,
   rows,
+  firstCellHref,
 }: {
   caption: string;
   columns: Column<Row>[];
   rows: Row[];
+  /** Turns the first cell of each row into a link. */
+  firstCellHref?: (row: Row) => string;
 }) {
   const visible = columns.filter((col) => rows.some((row) => row[col.key]));
   // Wide tables (the full catalogue size list) use tighter cells so more columns fit.
@@ -43,21 +47,19 @@ export default function SpecTable<Row extends Record<string, string | undefined>
         role="region"
         aria-label={caption}
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-stone-200 bg-white"
+        className="overflow-x-auto border-b border-stone-300 bg-white"
       >
         <table className="w-full min-w-[340px] border-collapse text-left text-sm">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-stone-50">
+          <thead className="bg-charcoal-900 text-white">
             <tr>
               {visible.map((col, c) => (
                 <th
                   key={col.key}
                   scope="col"
-                  className={`whitespace-nowrap font-body text-[11px] font-medium uppercase text-stone-600 ${
-                    dense
-                      ? "px-2.5 py-3 tracking-[0.06em] sm:px-3 sm:py-3.5"
-                      : "px-2.5 py-3 tracking-[0.06em] sm:px-5 sm:py-4 sm:text-[12px] sm:tracking-[0.14em]"
-                  } ${col.numeric ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] bg-stone-50" : ""}`}
+                  className={`whitespace-nowrap font-body text-[13px] font-semibold ${
+                    dense ? "px-2.5 py-3 sm:px-3 sm:py-3.5" : "px-2.5 py-3 sm:px-5 sm:py-4"
+                  } ${col.numeric ? "text-right" : ""} ${c === 0 ? "sticky left-0 z-[1] bg-charcoal-900" : ""}`}
                 >
                   {col.label}
                 </th>
@@ -79,7 +81,17 @@ export default function SpecTable<Row extends Record<string, string | undefined>
                           : "text-stone-600"
                       } ${col.numeric ? "text-right tabular-nums" : ""}`}
                     >
-                      {row[col.key] ?? "—"}
+                      {c === 0 && firstCellHref ? (
+                        <Link
+                          href={firstCellHref(row)}
+                          className="-my-2.5 inline-flex min-h-11 items-center underline decoration-stone-400 underline-offset-4 transition-colors hover:text-banff-red hover:decoration-banff-red"
+                        >
+                          {row[col.key]}
+                          <span className="sr-only">: enquire about this size</span>
+                        </Link>
+                      ) : (
+                        (row[col.key] ?? "—")
+                      )}
                     </Cell>
                   );
                 })}
@@ -95,7 +107,7 @@ export default function SpecTable<Row extends Record<string, string | undefined>
 /** Two-column label / value list for technical specifications. */
 export function SpecList({ rows }: { rows: { label: string; value: string }[] }) {
   return (
-    <dl className="divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white">
+    <dl className="divide-y divide-stone-200 border-y border-stone-200">
       {rows.map((row) => (
         <div key={row.label} className="grid grid-cols-2 gap-4 px-4 py-3.5 text-sm sm:px-6 sm:py-4 sm:text-[15px]">
           <dt className="text-stone-600">{row.label}</dt>

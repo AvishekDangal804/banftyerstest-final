@@ -15,7 +15,7 @@ import {
 } from "@/data/enquiry";
 
 type Status = "idle" | "submitting" | "success" | "error";
-type ProductOption = { slug: string; name: string; range: string };
+type ProductOption = { slug: string; name: string; range: string; sizes: string[] };
 type Option = { value: string; label: string };
 type Errors = Record<string, string>;
 
@@ -44,6 +44,7 @@ export default function ContactForm(props: {
       productParam={params.get("product")}
       typeParam={params.get("type")}
       stateParam={params.get("state")}
+      sizeParam={params.get("size")}
     />
   );
 }
@@ -55,6 +56,7 @@ function EnquiryForm({
   productParam,
   typeParam,
   stateParam,
+  sizeParam,
 }: {
   products: ProductOption[];
   categories: Option[];
@@ -62,8 +64,11 @@ function EnquiryForm({
   productParam: string | null;
   typeParam: string | null;
   stateParam: string | null;
+  sizeParam: string | null;
 }) {
   const initialProduct = products.find((p) => p.slug === productParam) ?? null;
+  // Only a size this model is listed in can be filled in from the link.
+  const initialSize = sizeParam && initialProduct?.sizes.includes(sizeParam) ? `Tyre size ${sizeParam}` : "";
   const initialType: EnquiryType = enquiryTypes.some((t) => t.value === typeParam)
     ? (typeParam as EnquiryType)
     : initialProduct
@@ -324,6 +329,7 @@ function EnquiryForm({
             <input
               id="vehicle"
               name="vehicle"
+              defaultValue={initialSize}
               type="text"
               maxLength={limits.vehicle}
               placeholder="e.g. Toyota HiLux, 265/70R16"

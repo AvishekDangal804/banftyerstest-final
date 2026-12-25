@@ -40,7 +40,7 @@ const icons: Record<string, ReactNode> = {
 
 export default function ContactPage() {
   const ranges = getRanges("tyre");
-  const products = getTyres().map((p) => ({ slug: p.slug, name: p.name, range: p.range }));
+  const products = getTyres().map((p) => ({ slug: p.slug, name: p.name, range: p.range, sizes: p.sizes.map((s) => s.size) }));
   const categories = [...ranges.map((r) => ({ value: r.slug, label: r.name })), ...extraTyreCategories];
   const { email, phone, address, hours } = site.contact;
 

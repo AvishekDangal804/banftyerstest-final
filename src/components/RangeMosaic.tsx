@@ -20,20 +20,22 @@ const POSITION: Record<string, string> = {
 };
 
 /**
- * The four tyre ranges as one block of photographs in two uneven rows.
- * Order: wide, narrow / narrow, wide.
+ * Tyre ranges as one block of photographs. Four make two uneven rows (wide,
+ * narrow / narrow, wide); three sit side by side.
  */
 export default function RangeMosaic({ ranges }: { ranges: MosaicRange[] }) {
+  const three = ranges.length === 3;
+
   return (
     <ul className="grid gap-1 md:grid-cols-12">
       {ranges.map((range, i) => {
         const wide = i === 0 || i === 3;
         return (
-          <li key={range.slug} className={wide ? "md:col-span-7" : "md:col-span-5"}>
+          <li key={range.slug} className={three ? "md:col-span-4" : wide ? "md:col-span-7" : "md:col-span-5"}>
             <Link href={range.href} className="group flex h-full flex-col bg-charcoal-900 text-white">
               {/* Captions sit under the photos, so no tyre or vehicle is covered. */}
               <span
-                className={`relative block overflow-hidden md:h-[min(33vw,425px)] ${range.slug === "winter" ? "aspect-[6/5]" : "aspect-[3/2]"} md:aspect-auto`}
+                className={`relative block overflow-hidden ${three ? "md:h-[min(25vw,335px)]" : "md:h-[min(33vw,425px)]"} ${range.slug === "winter" ? "aspect-[6/5]" : "aspect-[3/2]"} md:aspect-auto`}
               >
                 <Image
                   src={range.image.src}
@@ -48,7 +50,9 @@ export default function RangeMosaic({ ranges }: { ranges: MosaicRange[] }) {
                   className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
                 />
               </span>
-              <div className="flex flex-1 items-start justify-between gap-4 md:flex-col md:gap-2 lg:flex-row lg:gap-4 px-5 py-4 transition-colors duration-200 group-hover:bg-banff-red">
+              <div
+                className={`flex flex-1 items-start justify-between gap-4 md:flex-col md:gap-2 ${three ? "" : "lg:flex-row lg:gap-4"} px-5 py-4 transition-colors duration-200 group-hover:bg-banff-red`}
+              >
                 <div>
                   <h3 className="font-display text-2xl font-extrabold uppercase leading-none lg:text-[1.75rem]">
                     {range.name}

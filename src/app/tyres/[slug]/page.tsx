@@ -1,25 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Button from "@/components/Button";
 import Container from "@/components/Container";
-import FeatureBlock from "@/components/FeatureBlock";
 import ProductCard from "@/components/ProductCard";
 import ProductGallery from "@/components/ProductGallery";
 import Section from "@/components/Section";
-import SectionHeading, { Eyebrow } from "@/components/SectionHeading";
-import SpecTable, { PendingData, SpecList } from "@/components/SpecTable";
-import type { ProductSize } from "@/data/products";
+import SectionHeading from "@/components/SectionHeading";
+import SizeTable from "@/components/SizeTable";
+import { PendingData } from "@/components/SpecTable";
 import { site } from "@/data/site";
-import {
-  getProductBySlug,
-  getRangeBySlug,
-  getRelatedProducts,
-  getTyres,
-  productHref,
-  rangeHref,
-} from "@/lib/products";
+import { getProductBySlug, getRangeBySlug, getRelatedProducts, getTyres, productHref, rangeHref } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -43,21 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-const sizeColumns: { key: keyof ProductSize & string; label: string; numeric?: boolean }[] = [
-  { key: "size", label: "Size" },
-  { key: "loadIndex", label: "Load index", numeric: true },
-  { key: "speedRating", label: "Speed", numeric: true },
-  { key: "plyRating", label: "PR / Load" },
-  { key: "rim", label: "Std rim", numeric: true },
-  { key: "sectionWidth", label: "Width mm", numeric: true },
-  { key: "outerDiameter", label: "OD mm", numeric: true },
-  { key: "maxLoadKg", label: "Max load kg", numeric: true },
-  { key: "maxLoadLbs", label: "Max load lbs", numeric: true },
-  { key: "maxPressureKpa", label: "Max kPa", numeric: true },
-  { key: "maxPressurePsi", label: "Max psi", numeric: true },
-  { key: "notes", label: "Notes" },
-];
-
 export default async function TyreDetailPage({ params }: Props) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
@@ -70,6 +46,12 @@ export default async function TyreDetailPage({ params }: Props) {
     (img): img is NonNullable<typeof img> => Boolean(img),
   );
   const enquiryHref = `/contact?product=${encodeURIComponent(product.slug)}`;
+  const shortName = product.name.replace(/^BANFF\s+/, "");
+  const facts = [
+    { label: "Range", value: range?.name },
+    { label: "Vehicles", value: product.vehicleTypes.join(", ") },
+    ...product.specs,
+  ].filter((f) => f.value);
   const pending = product.placeholder ? "pending" : "";
 
   const productJsonLd = product.placeholder
@@ -87,185 +69,118 @@ export default async function TyreDetailPage({ params }: Props) {
 
   return (
     <>
-      {/* Product showcase */}
-      <section className="bg-stone-50 pb-section-mobile pt-[calc(var(--spacing-header)+1.5rem)] md:pb-section-tablet md:pt-[calc(var(--spacing-header)+2.5rem)] lg:pb-24">
-        <Container>
-          <Breadcrumbs
-            items={[
-              { label: "Home", href: "/" },
-              { label: "Tyres", href: "/tyres" },
-              ...(range ? [{ label: range.name, href: rangeHref(range) }] : []),
-              { label: product.name, href: productHref(product) },
-            ]}
-          />
-          <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-14">
-            <div className="animate-fade-up lg:col-span-7">
-              <div className="lg:sticky lg:top-[calc(var(--spacing-header)+1.5rem)]">
-                <ProductGallery images={gallery} />
-              </div>
+      {/* The tyre: photo to the edge of the screen, every fact beside it */}
+      <section className="bg-stone-50 pt-header">
+        <div className="mx-auto max-w-[1920px] lg:grid lg:grid-cols-2">
+          <ProductGallery images={gallery} />
+          <div className="flex flex-col justify-center px-5 py-7 sm:px-8 md:py-10 lg:pl-12 lg:pr-[max(3rem,calc((min(100vw,1920px)-1320px)/2+3rem))]">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Tyres", href: "/tyres" },
+                ...(range ? [{ label: range.name, href: rangeHref(range) }] : []),
+                { label: product.name, href: productHref(product) },
+              ]}
+            />
+            <h1 className="mt-4 font-display text-[2.875rem] font-extrabold uppercase leading-[0.95] tracking-[-0.005em] text-ink sm:text-[3.75rem] xl:text-[4.5rem]">
+              <span className="sr-only">BANFF </span>
+              {shortName}
+            </h1>
+            {product.overview.map((p) => (
+              <p key={p} className={`mt-3 max-w-xl text-base leading-relaxed text-stone-600 md:text-lg ${pending}`}>
+                {p}
+              </p>
+            ))}
+            <dl className="mt-6 grid grid-cols-2 gap-x-6">
+              {facts.map((f) => (
+                <div key={f.label} className="border-t border-stone-300 py-2.5">
+                  <dt className="text-[13px] text-stone-600">{f.label}</dt>
+                  <dd className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button href={enquiryHref} variant="accent" size="lg" arrow>
+                Enquire about this tyre
+              </Button>
+              <Button href="#sizes" variant="secondary" size="lg">
+                View sizes
+              </Button>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="flex flex-col gap-8 lg:col-span-5 lg:pt-4">
-              <div className="animate-fade-up flex flex-col gap-5 [animation-delay:80ms]">
-                {range && <Eyebrow>{range.name}</Eyebrow>}
-                <h1 className="font-display font-extrabold uppercase leading-[0.92] tracking-[-0.005em] text-ink">
-                  {/* Full model name, with "BANFF" on its own line so the model never breaks at its hyphen */}
-                  <span className="block text-[1.6rem] tracking-[0.06em] text-stone-600 sm:text-[2rem]">
-                    {product.name.startsWith("BANFF ") ? "BANFF" : ""}
-                  </span>
-                  <span className="block whitespace-nowrap text-[2.6rem] sm:text-6xl lg:text-[clamp(2.75rem,4.3vw,3.9rem)]">
-                    {product.name.replace(/^BANFF\s+/, "")}
-                  </span>
-                </h1>
-                <p className={`text-lg leading-relaxed text-stone-600 md:text-xl ${pending}`}>{product.summary}</p>
-              </div>
-
-              <dl className="animate-fade-up grid overflow-hidden rounded-2xl border border-stone-200 bg-white [animation-delay:140ms] sm:grid-cols-2">
-                {[
-                  { label: "Tyre category", value: range?.name ?? "—" },
-                  { label: "Intended vehicles", value: product.vehicleTypes.join(", ") || "—" },
-                  { label: "Application", value: product.application, wide: true },
-                ].map((item, i) => (
+      {/* Key features */}
+      <section aria-labelledby="features-heading" className="bg-charcoal-900 py-10 text-white md:py-12 lg:py-14">
+        <Container className="grid gap-5 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="features-heading" heading="Key features." surface="dark" />
+          </div>
+          <div className="lg:col-span-8">
+            {product.features.length > 0 ? (
+              <dl className="border-b border-white/20">
+                {product.features.map((feature) => (
                   <div
-                    key={item.label}
-                    className={`p-5 ${item.wide ? "border-t border-stone-200 sm:col-span-2" : ""} ${
-                      i === 1 ? "border-t border-stone-200 sm:border-l sm:border-t-0" : ""
-                    }`}
+                    key={feature.title}
+                    className="grid gap-x-8 gap-y-1 border-t border-white/20 py-4 md:grid-cols-[2fr_3fr]"
                   >
-                    <dt className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">{item.label}</dt>
-                    <dd className="mt-1.5 text-ink">{item.value}</dd>
+                    <dt className="font-display text-[22px] font-bold leading-tight lg:text-2xl lg:leading-tight">
+                      {feature.title}
+                    </dt>
+                    <dd className="text-base leading-relaxed text-white/85">{feature.description}</dd>
                   </div>
                 ))}
               </dl>
-
-              <div className="animate-fade-up flex flex-wrap gap-3 [animation-delay:200ms]">
-                <Button href={enquiryHref} variant="accent" arrow>
-                  Enquire about this tyre
-                </Button>
-                <Button href="#sizes" variant="secondary">
-                  Sizes &amp; specifications
-                </Button>
-              </div>
-            </div>
+            ) : (
+              <PendingData>Key features pending verified product information.</PendingData>
+            )}
           </div>
         </Container>
       </section>
 
-      {/* Overview + key features, side by side (no half-empty bands) */}
-      <Section tone="white" aria-labelledby="overview-heading">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <SectionHeading id="overview-heading" eyebrow="Overview" heading={`About the ${product.name}.`} />
-            {product.overview.map((p, i) => (
-              <p
-                key={p}
-                data-reveal
-                className={`${
-                  i === 0
-                    ? "font-display text-xl font-semibold leading-snug text-ink md:text-[1.4rem]"
-                    : "text-base leading-relaxed text-stone-600"
-                } ${pending}`}
+      {/* Sizes */}
+      <Section tone="white" id="sizes" aria-labelledby="sizes-heading">
+        <div className="mb-6 grid gap-x-12 gap-y-3 lg:grid-cols-2 lg:items-end">
+          <SectionHeading id="sizes-heading" heading={`${shortName} sizes.`} />
+          {product.sizes.length > 0 && (
+            <p className="text-base leading-relaxed text-stone-600">
+              Choose a size to enquire about it. Can&apos;t see yours?{" "}
+              <a
+                href={enquiryHref}
+                className="font-semibold text-ink underline decoration-stone-400 underline-offset-4 hover:text-banff-red hover:decoration-banff-red"
               >
-                {p}
-              </p>
-            ))}
-          </div>
-          <div className="lg:col-span-7">
-            <h3 className="font-body text-[12px] font-medium uppercase tracking-[0.14em] text-stone-600">
-              Key features
-            </h3>
-            {product.features.length > 0 ? (
-              <div
-                className={`mt-5 grid gap-x-8 gap-y-8 ${
-                  product.features.length % 2 === 0 ? "sm:grid-cols-2" : ""
-                }`}
-              >
-                {product.features.map((feature, i) => (
-                  <FeatureBlock
-                    key={feature.title}
-                    index={i}
-                    title={feature.title}
-                    description={feature.description}
-                    headingLevel="h4"
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="mt-5">
-                <PendingData>Key features pending verified product information.</PendingData>
-              </div>
-            )}
-          </div>
-        </div>
-      </Section>
-
-      {/* Sizes + specs (with the tread close-up alongside when one exists) */}
-      <Section tone="stone" id="sizes" aria-labelledby="sizes-heading">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {product.images.tread && (
-            <div className="flex min-w-0 flex-col gap-5 lg:col-span-4 lg:row-span-2">
-              <h2 className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">Tread pattern</h2>
-              <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-stone-100 sm:aspect-[16/9] lg:aspect-[3/4]">
-                <Image
-                  src={product.images.tread.src}
-                  alt={product.images.tread.alt}
-                  fill
-                  sizes="(min-width: 1024px) 380px, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8" : "lg:col-span-12"}`}>
-            <h2 id="sizes-heading" className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">
-              Available sizes
-            </h2>
-            {product.sizes.length > 0 ? (
-              <SpecTable caption={`${product.name} available sizes`} columns={sizeColumns} rows={product.sizes} />
-            ) : (
-              <PendingData>Contact us for the current size list.</PendingData>
-            )}
-            {product.sizes.length > 0 && (
-              <p className="text-sm text-stone-600">
-                Load index and max load show single/dual figures where two are listed. Max pressure is the maximum
-                inflation pressure, not a recommended running pressure.
-              </p>
-            )}
-            <p className="text-sm text-stone-600">
-              Need a size that isn&apos;t listed?{" "}
-              <a href={enquiryHref} className="font-semibold text-ink underline decoration-banff-red decoration-2 underline-offset-4 hover:text-banff-red">
-                Send us an enquiry
+                Ask the BANFF team
               </a>
               .
             </p>
-          </div>
-
-          <div
-            className={`flex min-w-0 flex-col gap-5 ${product.images.tread ? "lg:col-span-8 lg:col-start-5" : "lg:col-span-7"}`}
-          >
-            <h2 className="font-display text-[1.75rem] font-extrabold uppercase leading-none text-ink md:text-[2rem]">Technical specifications</h2>
-            {product.specs.length > 0 ? (
-              <SpecList rows={product.specs} />
-            ) : (
-              <PendingData>Contact us for full technical specifications.</PendingData>
-            )}
-          </div>
+          )}
         </div>
+        {product.sizes.length > 0 ? (
+          <>
+            <SizeTable name={product.name} slug={product.slug} sizes={product.sizes} />
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone-600">
+              Load index and max load show single/dual figures where two are listed. Max pressure is the maximum
+              inflation pressure, not a recommended running pressure.
+            </p>
+          </>
+        ) : (
+          <PendingData>Contact us for the current size list.</PendingData>
+        )}
       </Section>
 
       {/* Related */}
       {related.length > 0 && (
-        <Section tone="white" aria-labelledby="related-heading">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading id="related-heading" eyebrow="Keep exploring" heading="More BANFF tyres." />
-            <Button href="/tyres" variant="link" className="shrink-0">
+        <Section tone="stone" aria-labelledby="related-heading">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <SectionHeading id="related-heading" heading="More BANFF tyres." />
+            <Button href="/tyres" variant="link">
               View all tyres
             </Button>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-            {related.map((p, i) => (
-              <ProductCard key={p.slug} index={i} product={p} rangeName={getRangeBySlug(p.range)?.name} />
+          <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-4 lg:grid-cols-4 lg:gap-x-5">
+            {related.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         </Section>
