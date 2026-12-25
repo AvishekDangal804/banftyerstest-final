@@ -9,6 +9,7 @@ import StepCards from "@/components/StepCards";
 import Button, { ArrowIcon } from "@/components/Button";
 import { hero, heroEyebrow, heroMedia, showcase, whyBanff } from "@/data/home";
 import HomeShowcase from "@/components/HomeShowcase";
+import { site } from "@/data/site";
 import {
   getProductsInRange,
   getRanges,
@@ -162,6 +163,40 @@ export default function Home() {
         </div>
         <StepCards steps={whyBanff.points} />
       </Section>
+
+      {/* Map. Shows Australia until BANFF's address is confirmed (site.contact.mapQuery). */}
+      {site.contact.mapQuery && (
+        <Section tone="white" aria-labelledby="map-heading">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col gap-6 lg:col-span-5">
+              <SectionHeading id="map-heading" eyebrow="Find BANFF" heading="Tyres for Australian roads." />
+              <p data-reveal className="text-base leading-relaxed text-stone-600 md:text-lg">
+                Get in touch with the BANFF team about choosing, fitting or stocking BANFF tyres.
+              </p>
+              <div data-reveal className="flex flex-wrap gap-3">
+                <Button href="/contact" arrow>
+                  Contact BANFF
+                </Button>
+                <Button href="/contact?type=wholesale#enquiry" variant="secondary">
+                  Wholesale enquiry
+                </Button>
+              </div>
+            </div>
+            <div
+              data-reveal
+              className="overflow-hidden rounded-[1.5rem] border border-stone-200 bg-stone-100 shadow-[var(--shadow-card)] lg:col-span-7"
+            >
+              <iframe
+                title={`Map of ${site.contact.mapQuery}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery)}&z=${site.contact.mapZoom}&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-[300px] w-full border-0 sm:h-[380px] lg:h-[440px]"
+              />
+            </div>
+          </div>
+        </Section>
+      )}
     </>
   );
 }
