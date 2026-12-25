@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Button from "./Button";
 import Container from "./Container";
@@ -39,12 +40,51 @@ export default function FooterCta() {
           secondary: { href: "/tyres", label: "Explore tyres" },
         };
 
+  // Homepage: a larger close, with the tyre wall beside the red panel.
+  if (isHome) {
+    return (
+      <section aria-labelledby="footer-cta-heading" className="bg-banff-red text-white">
+        <div className="mx-auto grid max-w-[1920px] md:grid-cols-2">
+          <div className="flex flex-col items-start justify-center px-5 py-10 sm:px-8 lg:py-14 lg:pl-[max(3rem,calc((min(100vw,1920px)-1320px)/2+3rem))]">
+            <h2
+              id="footer-cta-heading"
+              className="max-w-[12ch] font-display text-[2.25rem] font-extrabold uppercase leading-[0.98] lg:text-[3.25rem]"
+            >
+              {copy.heading}
+            </h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed md:text-lg">{copy.text}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href={copy.primary.href} surface="dark" size="lg" arrow>
+                {copy.primary.label}
+              </Button>
+              <Button
+                href={copy.secondary.href}
+                variant="secondary"
+                surface="dark"
+                size="lg"
+                className="border-white/70!"
+              >
+                {copy.secondary.label}
+              </Button>
+            </div>
+          </div>
+          <div className="relative">
+            <div aria-hidden className="aspect-[16/10]" />
+            <Image
+              src="/images/about/retail.jpg"
+              alt="Tyre store with rows of tyres on lit shelves"
+              fill
+              sizes="(min-width: 1920px) 960px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="footer-cta-heading" className="relative isolate overflow-hidden bg-banff-red text-white">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(90%_160%_at_85%_50%,#e8333a_0%,#d71920_40%,#a8121a_100%)]"
-      />
       <Container className="py-6 md:py-9">
         <div data-reveal className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
           <div className="flex flex-col gap-1">
@@ -54,10 +94,16 @@ export default function FooterCta() {
             >
               {copy.heading}
             </h2>
-            <p className="max-w-2xl text-[14px] leading-relaxed text-white/85 md:text-[15px]">{copy.text}</p>
+            <p className="max-w-2xl text-[14px] leading-relaxed md:text-[15px]">{copy.text}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2.5">
-            <Button href={copy.primary.href} variant="primary" surface="dark" arrow className="h-11! px-5! text-[14px]!">
+            <Button
+              href={copy.primary.href}
+              variant="primary"
+              surface="dark"
+              arrow
+              className="h-11! px-5! text-[14px]!"
+            >
               {copy.primary.label}
             </Button>
             <Button href={copy.secondary.href} variant="secondary" surface="dark" className="h-11! px-5! text-[14px]!">

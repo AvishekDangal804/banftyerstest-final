@@ -52,7 +52,8 @@ export default async function RangePage({ params }: Props) {
         eyebrow="Tyre range"
         title={range.name}
         description={<span className={range.confirmed ? "" : "pending"}>{range.intro}</span>}
-        image={{ src: range.image.src, alt: range.image.alt, position: "60% 55%" }}
+        image={{ src: range.image.src, alt: range.image.alt, position: "50% 36%" }}
+        tall
       >
         <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-4 border-t border-stone-300 pt-6">
           <div>

@@ -42,14 +42,6 @@ export const site = {
     phone: "(03) 5550 4120" as string | null,
     address: "Melbourne, Victoria\nAustralia" as string | null,
     hours: "Monday – Friday, 8:00am – 5:00pm AEST" as string | null,
-    /**
-     * What the homepage map shows. BANFF's location is not confirmed yet, so
-     * the map shows Australia as a whole. Once the street address is
-     * confirmed, put it here and set mapZoom to about 15 to pin it. Set to
-     * null to hide the map.
-     */
-    mapQuery: "Australia" as string | null,
-    mapZoom: 4,
   },
   social: [] as { label: string; href: string }[],
 } as const;

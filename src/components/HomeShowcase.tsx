@@ -1,28 +1,32 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowIcon } from "./Button";
 
-type Item = { image: { src: string; alt: string } };
+type Item = { label: string; href: string; image: { src: string; alt: string } };
 
 /**
- * The BANFF line-up: a grid of tyre photos (four per row on desktop) on the
- * stone studio backdrop. The photos are not links: the range cards above
- * already link each range once, and the section has its own "View all tyres".
+ * The BANFF line-up: eight tyre photos set edge to edge as one wall (four per
+ * row on desktop). Each photo opens its range.
  */
-export default function HomeShowcase({ items }: { items: Pick<Item, "image">[] }) {
+export default function HomeShowcase({ items }: { items: Item[] }) {
   return (
-    <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-      {items.map((item, i) => (
-        <li key={item.image.src} data-reveal style={{ "--reveal-delay": `${(i % 4) * 90}ms` } as CSSProperties}>
-          {/* Gentle lift on hover. Kept on an inner element so it doesn't clash with the scroll reveal. */}
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[1.25rem] border border-stone-200 bg-stone-200 shadow-[var(--shadow-card)] transition-[translate,box-shadow] duration-500 ease-out-soft hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)]">
-            <Image
-              src={item.image.src}
-              alt={item.image.alt}
-              fill
-              sizes="(min-width: 1320px) 310px, (min-width: 1024px) 24vw, 50vw"
-              className="object-cover"
-            />
-          </div>
+    <ul className="grid grid-cols-2 gap-px bg-stone-300 lg:grid-cols-4">
+      {items.map((item) => (
+        <li key={item.image.src} className="bg-white">
+          <Link href={item.href} className="group flex h-full flex-col focus-visible:-outline-offset-4">
+            <span className="relative block aspect-[6/5] overflow-hidden bg-stone-200">
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-[1.05]"
+              />
+            </span>
+            <span className="flex flex-1 items-center justify-between gap-2 px-4 py-3 text-sm font-semibold leading-tight text-ink transition-colors duration-200 group-hover:bg-banff-red group-hover:text-white sm:text-[15px] lg:px-5">
+              {item.label} <ArrowIcon />
+            </span>
+          </Link>
         </li>
       ))}
     </ul>

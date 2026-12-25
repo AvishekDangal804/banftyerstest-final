@@ -43,6 +43,7 @@ export default function ContactForm(props: {
       {...props}
       productParam={params.get("product")}
       typeParam={params.get("type")}
+      stateParam={params.get("state")}
     />
   );
 }
@@ -53,12 +54,14 @@ function EnquiryForm({
   contactEmail,
   productParam,
   typeParam,
+  stateParam,
 }: {
   products: ProductOption[];
   categories: Option[];
   contactEmail?: string | null;
   productParam: string | null;
   typeParam: string | null;
+  stateParam: string | null;
 }) {
   const initialProduct = products.find((p) => p.slug === productParam) ?? null;
   const initialType: EnquiryType = enquiryTypes.some((t) => t.value === typeParam)
@@ -284,7 +287,7 @@ function EnquiryForm({
             <select
               id="state"
               name="state"
-              defaultValue=""
+              defaultValue={states.some((s) => s.value === stateParam) ? (stateParam ?? "") : ""}
               {...a11y("state", err)}
               className={inputClass(err("state"))}
             >
