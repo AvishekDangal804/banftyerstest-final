@@ -7,7 +7,7 @@ import RangeMosaic from "@/components/RangeMosaic";
 import ProductSpotlight from "@/components/ProductSpotlight";
 import AustraliaMap from "@/components/AustraliaMap";
 import Button from "@/components/Button";
-import { hero, heroPhoto, intro, showcase, whyBanff } from "@/data/home";
+import { heroSlides, intro, showcase, whyBanff } from "@/data/home";
 import TyreFinder from "@/components/TyreFinder";
 import HomeShowcase from "@/components/HomeShowcase";
 import { getProductsInRange, getRanges, getTyres, productHref, rangeHref } from "@/lib/products";
@@ -56,6 +56,13 @@ export default function Home() {
   });
 
   const sizeCount = tyres.reduce((total, p) => total + p.sizes.length, 0);
+  const fill = (text: string) => text.replace("{models}", String(tyres.length)).replace("{sizes}", String(sizeCount));
+  const slides = heroSlides.map((s) => ({
+    ...s,
+    headline: s.headline.map(fill),
+    lead: fill(s.lead),
+    secondaryCta: { ...s.secondaryCta, label: fill(s.secondaryCta.label) },
+  }));
   // Two uneven rows: the landscape photos take the wide panels, so Winter sits third.
   const mosaic = ["4x4-suv", "passenger-touring", "winter", "commercial"].flatMap((slug) => {
     const r = ranges.find((range) => range.slug === slug);
@@ -75,13 +82,7 @@ export default function Home() {
 
   return (
     <>
-      <HomeHero
-        headline={hero.headline}
-        lead={hero.lead}
-        photo={heroPhoto}
-        primaryCta={{ label: "Find your tyre", href: "#finder" }}
-        secondaryCta={{ label: `View all ${tyres.length} models`, href: "/tyres" }}
-      />
+      <HomeHero slides={slides} />
 
       {/* Tyre finder */}
       <section id="finder" className="scroll-mt-header bg-stone-50 py-8 md:py-10 lg:py-12">

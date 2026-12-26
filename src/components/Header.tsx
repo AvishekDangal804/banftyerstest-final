@@ -103,6 +103,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-clear={solid ? undefined : ""}
         className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
           solid ? "border-stone-200 bg-stone-50/95 backdrop-blur-md" : "border-transparent bg-transparent"
         }`}
@@ -116,7 +117,15 @@ export default function Header() {
               height={logo.height}
               preload
               sizes="200px"
-              className="h-10 w-auto md:h-12"
+              className="h-10 w-auto on-dark:hidden md:h-12"
+            />
+            <Image
+              src={logo.onDark}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              sizes="200px"
+              className="hidden h-12 w-auto on-dark:block"
             />
           </Link>
 
@@ -135,11 +144,11 @@ export default function Header() {
                     <Link
                       href={link.href}
                       aria-current={active ? "page" : undefined}
-                      className={`group relative flex items-center gap-2 py-2.5 pl-4 text-[15px] font-medium text-ink ${isTyres ? "pr-1" : "pr-4"}`}
+                      className={`group relative flex items-center gap-2 py-2.5 pl-4 text-[15px] font-medium text-ink on-dark:text-white ${isTyres ? "pr-1" : "pr-4"}`}
                     >
                       {link.label}
                       {link.note && (
-                        <span className="rounded-btn border border-ink/25 px-1.5 py-0.5 text-[11px] font-medium leading-none text-ink/80">
+                        <span className="rounded-btn border border-ink/25 px-1.5 py-0.5 text-[11px] font-medium leading-none text-ink/80 on-dark:border-white/50 on-dark:text-white">
                           {link.note}
                         </span>
                       )}
@@ -157,7 +166,7 @@ export default function Header() {
                         aria-expanded={tyresOpen}
                         aria-controls="tyres-menu"
                         onClick={() => setTyresOpen((o) => !o)}
-                        className="mr-1.5 inline-flex h-8 w-7 items-center justify-center text-ink"
+                        className="mr-1.5 inline-flex h-8 w-7 items-center justify-center text-ink on-dark:text-white"
                       >
                         <svg
                           aria-hidden
@@ -236,7 +245,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href={wholesaleHref}
-              className="hidden h-11 items-center rounded-btn bg-charcoal-900 px-5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-banff-red sm:inline-flex"
+              className="hidden h-11 items-center rounded-btn bg-charcoal-900 px-5 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-banff-red on-dark:bg-white on-dark:text-ink on-dark:hover:bg-banff-red on-dark:hover:text-white sm:inline-flex"
             >
               Wholesale enquiry
             </Link>

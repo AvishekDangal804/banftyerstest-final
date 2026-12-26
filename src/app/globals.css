@@ -7,6 +7,15 @@
  * hero and feature bands, and BANFF red marks actions, accents and the
  * deep-red product studio. Roughly 60% light, 25% charcoal, 15% red.
  */
+/* Desktop header while it is clear (not scrolled, no menu open) over a dark hero photo. */
+@custom-variant on-dark {
+  @media (min-width: 64rem) {
+    html[data-hero-tone="dark"] header[data-clear] & {
+      @slot;
+    }
+  }
+}
+
 @theme {
   /* Surfaces: white + warm stone greys */
   --color-stone-50: #f8f7f4;

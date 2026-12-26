@@ -6,31 +6,24 @@
 
 export type HeroSlide = {
   id: string;
+  /** Two short lines. The last one ends with a red full stop. */
+  headline: string[];
+  lead: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  image: { src: string; alt: string; width: number; height: number };
   /**
-   * Each line renders on its own row, followed by a red full stop. The first
-   * slide's lines are the homepage headline ("One name. Twelve tyres.") and
-   * its description is the lead paragraph beside the carousel.
+   * Optional silent video that plays over the photo. Its first frame must match
+   * `image`, which shows first and stays if the video cannot play.
    */
-  titleLines: string[];
-  description: string;
-  /** Short caption shown on the photo while this slide is visible. */
-  caption: string;
-  image: { src: string; alt: string };
-  /** CSS object-position, so the subject stays in frame. */
-  position: string;
-  /** Light studio photos are toned down so they sit on the navy panel. */
-  tone?: "light" | "dark";
-};
-
-/** Homepage hero copy. The last headline line ends with a red full stop. */
-export const hero = {
-  headline: ["Built for the", "road ahead"],
-  lead: "4x4 & SUV, passenger, light truck and winter tyres for Australian roads.",
-};
-
-export type HeroPhoto = {
-  src: string;
-  alt: string;
+  video?: { desktop: string; mobile: string; seconds: number };
+  /** "full" fills the hero on desktop; "right" sits in the right 70% on the background colour. */
+  layout: "full" | "right";
+  /** Light photos carry a dark headline, dark photos a white one (desktop). */
+  tone: "light" | "dark";
+  background: string;
+  /** "contain" shows the whole photo on phones and tablets instead of filling the box. */
+  fit?: "contain";
   /** CSS object-position on tablets and desktop. */
   position: string;
   /** CSS object-position on phones, where the photo is cropped to 4:3. */
@@ -38,16 +31,86 @@ export type HeroPhoto = {
 };
 
 /**
- * Homepage hero photo (AI-generated scene, no badges or lettering). To swap it,
- * use a 16:9 photo at least 2000px wide with open sky at the top left and the
- * vehicle on the right, save it under a new name and update `src` and `alt`.
+ * Homepage hero slides, in order. `{models}` and `{sizes}` are replaced with
+ * the live totals. All four photos are AI-generated scenes without badges or
+ * lettering. To swap one, save the new photo under a new name and update `image`.
  */
-export const heroPhoto: HeroPhoto = {
-  src: "/images/hero/hero-red-dirt.jpg",
-  alt: "Dark grey dual-cab 4x4 ute on a red dirt road in outback Australia, dust rising behind its all-terrain tyres",
-  position: "50% 60%",
-  phonePosition: "98% 50%",
-};
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "road",
+    headline: ["Built for the", "road ahead"],
+    lead: "4x4 & SUV, passenger, light truck and winter tyres for Australian roads.",
+    primaryCta: { label: "Find your tyre", href: "#finder" },
+    secondaryCta: { label: "View all {models} models", href: "/tyres" },
+    image: {
+      src: "/images/hero/hero-outback.jpg",
+      alt: "Dark grey dual-cab 4x4 tray ute driving away on a red dirt road in outback Australia, dust rising behind its tyres",
+      width: 1920,
+      height: 1080,
+    },
+    video: { desktop: "/videos/hero-outback-1080.mp4", mobile: "/videos/hero-outback-720.mp4", seconds: 8 },
+    layout: "full",
+    tone: "light",
+    background: "#8a4a2c",
+    position: "50% 60%",
+    phonePosition: "98% 50%",
+  },
+  {
+    id: "range",
+    headline: ["One name", "{models} tyres"],
+    lead: "The BANFF range covers 4x4 & SUV, passenger, light truck and winter tyres.",
+    primaryCta: { label: "View all tyres", href: "/tyres" },
+    secondaryCta: { label: "Find your tyre", href: "#finder" },
+    image: {
+      src: "/images/hero/hero-ute-hd.jpg",
+      alt: "Dark grey dual-cab 4x4 ute on all-terrain tyres in a dark studio",
+      width: 2816,
+      height: 1536,
+    },
+    layout: "full",
+    tone: "dark",
+    background: "#070b10",
+    position: "50% 50%",
+    phonePosition: "62% 50%",
+  },
+  {
+    id: "4x4",
+    headline: ["Made to go", "off the road"],
+    lead: "All-terrain, rugged-terrain and SUV tyres for 4x4s, SUVs and pickups.",
+    primaryCta: { label: "4x4 & SUV range", href: "/tyres/range/4x4-suv" },
+    secondaryCta: { label: "Find your tyre", href: "#finder" },
+    image: {
+      src: "/images/hero/hero-mud.jpg",
+      alt: "Off-road tyre with mud flying off the tread",
+      width: 1408,
+      height: 768,
+    },
+    layout: "right",
+    tone: "dark",
+    background: "#05090e",
+    position: "50% 100%",
+    phonePosition: "60% 100%",
+  },
+  {
+    id: "touring",
+    headline: ["Touring to", "light truck"],
+    lead: "Passenger, SUV, light truck and trailer tyres, listed in {sizes} sizes.",
+    primaryCta: { label: "Search by size", href: "/tyres" },
+    secondaryCta: { label: "Find your tyre", href: "#finder" },
+    image: {
+      src: "/images/hero/hero-tyres.jpg",
+      alt: "Four tyres in a row, from a passenger touring tyre to a deep-tread truck tyre",
+      width: 1536,
+      height: 1024,
+    },
+    layout: "right",
+    tone: "dark",
+    background: "#030817",
+    fit: "contain",
+    position: "50% 100%",
+    phonePosition: "50% 100%",
+  },
+];
 
 export type HeroMedia = {
   /** Always required: shown on its own, and used as the video's poster and fallback. */
@@ -63,7 +126,7 @@ export type HeroMedia = {
 
 /**
  * Previous homepage hero (background video). Not shown in the redesign, which
- * uses `heroPhoto` above; kept until the redesign is approved.
+ * uses `heroSlides` above; kept until the redesign is approved.
  *
  * Current video: AI-generated placeholder (Dreamina), still carrying the
  * "Dreamina AI" watermark. Replace it before launch:
@@ -88,40 +151,6 @@ export const heroMedia: HeroMedia = {
  * The previous three-slide hero carousel. Not shown while the hero uses a single
  * background image or video; kept so the slides can be restored if needed.
  */
-
-/** `{count}` is replaced with the live number of tyre models, spelled out. */
-export const heroSlides: HeroSlide[] = [
-  {
-    id: "range",
-    titleLines: ["One name", "{count} tyres"],
-    caption: "4x4 & SUV, passenger and commercial",
-    description:
-      "The BANFF range covers 4x4 & SUV, passenger and commercial tyres, each with its own intended application.",
-    image: { src: "/images/hero/hero-ute.jpg", alt: "Dark grey dual-cab 4x4 ute on all-terrain tyres in a dark studio" },
-    position: "50% 50%",
-    tone: "dark",
-  },
-  {
-    id: "4x4",
-    titleLines: ["Highway to", "mud terrain"],
-    caption: "Highway to mud terrain",
-    description:
-      "From the Gripper A/T A33 and Gripper R/T A11 to the DK365 SUV tyre: a BANFF tread for every 4x4 & SUV.",
-    image: { src: "/images/hero/hero-mud.jpg", alt: "Mud-terrain tyre with mud flying off the tread" },
-    position: "50% 50%",
-    tone: "dark",
-  },
-  {
-    id: "commercial",
-    titleLines: ["Touring to", "light truck"],
-    caption: "Touring to light truck",
-    description:
-      "From HP and UHP tyres for passenger cars to LTR light truck and ST trailer tyres for commercial work.",
-    image: { src: "/images/hero/hero-tyres.jpg", alt: "Four tyres in a row, from a passenger touring tyre to a heavy-duty truck tyre" },
-    position: "50% 50%",
-    tone: "dark",
-  },
-];
 
 export const intro = {
   eyebrow: "About BANFF",
